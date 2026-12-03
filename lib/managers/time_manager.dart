@@ -148,11 +148,9 @@ class TimeZoneLocation {
   String get displayUtc {
     var currentOffset = currentTimeZone.offset.abs();
     var offset = "UTC";
-    if (currentTimeZone.offset != 0) {
-      offset += currentTimeZone.offset < 0 ? "-" : "+";
-      offset += DisplayDuration(
-        Duration(milliseconds: currentOffset),
-      ).formatHoursMinutes();
+    if (currentTimeZone.offset != Duration.zero) {
+      offset += currentTimeZone.offset.isNegative ? "-" : "+";
+      offset += DisplayDuration(currentOffset).formatHoursMinutes();
     }
     return offset;
   }

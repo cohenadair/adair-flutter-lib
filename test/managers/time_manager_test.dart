@@ -114,6 +114,15 @@ void main() {
     );
   });
 
+  test("America/Vancouver stays on UTC-7 after November 2026", () {
+    var dateTime = TimeManager.get.dateTime(
+      DateTime.utc(2026, 12, 3, 14).millisecondsSinceEpoch,
+      "America/Vancouver",
+    );
+    expect(dateTime.hour, 7);
+    expect(dateTime.timeZoneOffset, const Duration(hours: -7));
+  });
+
   test("TimeZoneLocation displayUtc with positive offset", () {
     expect(
       TimeZoneLocation.fromName("Africa/Tunis").displayNameUtc,

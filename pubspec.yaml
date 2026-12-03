@@ -45,7 +45,7 @@ dependencies:
   quiver: ^3.2.2                            # https://pub.dev/packages/quiver
   shared_preferences: ^2.5.3                # https://pub.dev/packages/shared_preferences
   syncfusion_flutter_core: ^28.2.5          # https://pub.dev/packages/syncfusion_flutter_core
-  timezone: ^0.10.0                         # https://pub.dev/packages/timezone
+  timezone: ^0.11.2                         # https://pub.dev/packages/timezone
   url_launcher: ^6.3.1                      # https://pub.dev/packages/url_launcher
   material_ui: ^1.11.0
   cupertino_ui: ^1.1.6
@@ -60,3 +60,9 @@ dev_dependencies:
   cloud_functions_platform_interface: any
   flutter_local_notifications_platform_interface: any
   shared_preferences_platform_interface: any
+
+dependency_overrides:
+  # BC's permanent UTC-7 needs tzdata 2026b+, which only timezone 0.11 has.
+  # flutter_local_notifications 19 and syncfusion 28 still ask for 0.10;
+  # remove once both are upgraded.
+  timezone: ^0.11.2
