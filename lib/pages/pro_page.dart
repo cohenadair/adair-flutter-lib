@@ -1,8 +1,10 @@
 import 'package:adair_flutter_lib/app_config.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/widgets/app_color_icon.dart';
 import 'package:adair_flutter_lib/widgets/empty_or.dart';
 import 'package:adair_flutter_lib/widgets/tinted_svg_picture.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quiver/strings.dart';
 
@@ -72,24 +74,29 @@ class ProPageState extends State<ProPage> {
     ];
 
     if (widget.embedsInScrollPage) {
-      return ScrollPage(
-        children: [
-          Stack(
-            children: [
-              Padding(
-                padding: insetsTiny,
-                child: CloseButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  color: AppConfig.get.colorAppTheme,
+      // There's no app bar to set the status bar style, so without this the
+      // previous page's style, such as light text, would carry over.
+      return AnnotatedRegion<SystemUiOverlayStyle>(
+        value: context.statusBarStyle,
+        child: ScrollPage(
+          children: [
+            Stack(
+              children: [
+                Padding(
+                  padding: insetsTiny,
+                  child: CloseButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    color: AppConfig.get.colorAppTheme,
+                  ),
                 ),
-              ),
-              Padding(
-                padding: insetsHorizontalDefaultBottomDefault,
-                child: Column(children: children),
-              ),
-            ],
-          ),
-        ],
+                Padding(
+                  padding: insetsHorizontalDefaultBottomDefault,
+                  child: Column(children: children),
+                ),
+              ],
+            ),
+          ],
+        ),
       );
     } else {
       return Column(children: children);

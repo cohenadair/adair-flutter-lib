@@ -234,4 +234,12 @@ extension BuildContexts on BuildContext {
 
   SystemUiOverlayStyle get appBarSystemStyle =>
       isDarkTheme ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark;
+
+  /// [appBarSystemStyle] without the Android navigation bar fields, for pages
+  /// with no app bar, whose [AnnotatedRegion] also covers the bottom of the
+  /// screen.
+  SystemUiOverlayStyle get statusBarStyle => SystemUiOverlayStyle(
+    statusBarBrightness: appBarSystemStyle.statusBarBrightness,
+    statusBarIconBrightness: appBarSystemStyle.statusBarIconBrightness,
+  );
 }

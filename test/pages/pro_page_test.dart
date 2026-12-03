@@ -3,6 +3,7 @@ import 'package:adair_flutter_lib/pages/pro_page.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
 import 'package:adair_flutter_lib/widgets/empty_or.dart';
 import 'package:adair_flutter_lib/widgets/loading.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mockito/mockito.dart';
@@ -447,5 +448,28 @@ void main() {
       (_) => const ProPage(features: [ProPageFeatureRow("Test description")]),
     );
     expect(findFirst<EmptyOr>(tester).isShowing, isFalse);
+  });
+
+  testWidgets("Status bar text is dark on a light theme", (tester) async {
+    await pumpContext(tester, (_) => const ProPage());
+    var style = findFirst<AnnotatedRegion<SystemUiOverlayStyle>>(tester).value;
+    expect(style.statusBarIconBrightness, Brightness.dark);
+    expect(style.systemNavigationBarIconBrightness, isNull);
+  });
+
+  testWidgets("Status bar style isn't set when embedded", (tester) async {
+    await pumpContext(
+      tester,
+      (_) => const SingleChildScrollView(
+        child: ProPage(embedsInScrollPage: false),
+      ),
+    );
+    expect(
+      find.descendant(
+        of: find.byType(ProPage),
+        matching: find.byType(AnnotatedRegion<SystemUiOverlayStyle>),
+      ),
+      findsNothing,
+    );
   });
 }
