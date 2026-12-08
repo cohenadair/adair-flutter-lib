@@ -2234,6 +2234,15 @@ class MockPurchasesWrapper extends _i1.Mock implements _i57.PurchasesWrapper {
           as _i8.Future<_i9.CustomerInfo>);
 
   @override
+  _i8.Future<void> invalidateCustomerInfoCache() =>
+      (super.noSuchMethod(
+            Invocation.method(#invalidateCustomerInfoCache, []),
+            returnValue: _i8.Future<void>.value(),
+            returnValueForMissingStub: _i8.Future<void>.value(),
+          )
+          as _i8.Future<void>);
+
+  @override
   _i8.Future<_i12.LogInResult> logIn(String? appUserId) =>
       (super.noSuchMethod(
             Invocation.method(#logIn, [appUserId]),
