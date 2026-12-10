@@ -2,9 +2,11 @@ import 'package:adair_flutter_lib/managers/notification_manager_base.dart';
 import 'package:adair_flutter_lib/pages/notification_permission_page.dart';
 import 'package:adair_flutter_lib/widgets/button.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mockito/mockito.dart';
+import 'package:timezone/timezone.dart';
 
 import '../mocks/mocks.mocks.dart';
 import '../test_utils/stubbed_managers.dart';
@@ -108,6 +110,64 @@ void main() {
     await notificationManager.cancel(id: 1);
 
     verify(notificationsPlugin.cancel(1)).called(1);
+  });
+
+  Future<void> schedule() {
+    return notificationManager.zonedSchedule(
+      id: 1,
+      title: "Title",
+      scheduledDate: TZDateTime.utc(2026),
+      details: const NotificationDetails(),
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+    );
+  }
+
+  test(
+    "zonedSchedule does nothing when the plugin isn't initialized",
+    () async {
+      stubInitializeThrows();
+      await notificationManager.init();
+
+      await schedule();
+
+      verifyNever(
+        notificationsPlugin.zonedSchedule(
+          any,
+          any,
+          any,
+          any,
+          any,
+          androidScheduleMode: anyNamed("androidScheduleMode"),
+        ),
+      );
+    },
+  );
+
+  test("zonedSchedule schedules the notification when initialized", () async {
+    when(
+      notificationsPlugin.zonedSchedule(
+        any,
+        any,
+        any,
+        any,
+        any,
+        androidScheduleMode: anyNamed("androidScheduleMode"),
+      ),
+    ).thenAnswer((_) => Future.value());
+    await notificationManager.init();
+
+    await schedule();
+
+    verify(
+      notificationsPlugin.zonedSchedule(
+        1,
+        "Title",
+        any,
+        any,
+        any,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      ),
+    ).called(1);
   });
 
   testWidgets("Permission request returns true if already granted", (

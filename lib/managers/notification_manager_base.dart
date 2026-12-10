@@ -4,6 +4,7 @@ import 'package:adair_flutter_lib/wrappers/local_notifications_wrapper.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:timezone/timezone.dart';
 
 import '../pages/notification_permission_page.dart';
 import '../utils/log.dart';
@@ -110,6 +111,30 @@ abstract class NotificationManagerBase extends Manager {
       body,
       details,
       payload: payload,
+    );
+  }
+
+  /// Schedules a local notification for [scheduledDate]. Wrapper for
+  /// [FlutterLocalNotificationsPlugin.zonedSchedule].
+  Future<void> zonedSchedule({
+    required int id,
+    String? title,
+    String? body,
+    required TZDateTime scheduledDate,
+    required NotificationDetails details,
+    required AndroidScheduleMode androidScheduleMode,
+  }) async {
+    if (!_isInitialized) {
+      _log.w("Can't schedule notification; plugin isn't initialized");
+      return;
+    }
+    return _flutterNotifications.zonedSchedule(
+      id,
+      title,
+      body,
+      scheduledDate,
+      details,
+      androidScheduleMode: androidScheduleMode,
     );
   }
 
