@@ -48,8 +48,8 @@ class TextInput extends StatefulWidget {
   /// See [TextField.focusNode].
   final FocusNode? focusNode;
 
-  /// When true, a button that flips the number's sign is shown at the end of
-  /// the field. Requires a [controller] with an editing controller.
+  /// When true, a button that flips the number's sign is shown after the
+  /// field. Requires a [controller] with an editing controller.
   final bool showsSignButton;
 
   const TextInput({
@@ -199,59 +199,73 @@ class TextInputState extends State<TextInput> {
     return SafeArea(
       top: false,
       bottom: false,
-      child: TextFormField(
-        initialValue: widget.initialValue,
-        controller: widget.controller?.editingController,
-        decoration: InputDecoration(
-          labelText: widget.label,
-          errorText: widget.controller?.error,
-          errorMaxLines: _maxErrorHintLines,
-          suffixText: widget.suffixText,
-          suffixStyle: styleSecondary(context),
-          hintText: widget.hintText,
-          hintMaxLines: _maxErrorHintLines,
-          alignLabelWithHint: widget.expands,
-          suffixIcon: _buildSignButton(),
-          suffixIconConstraints: const BoxConstraints(),
-        ),
-        style: widget.isEnabled ? null : styleDisabled(context),
-        textCapitalization: widget.capitalization,
-        textInputAction: widget.textInputAction,
-        enabled: widget.isEnabled,
-        maxLength: widget.maxLength,
-        maxLines: widget.expands ? null : widget.maxLines,
-        expands: widget.expands,
-        textAlignVertical: widget.expands ? TextAlignVertical.top : null,
-        keyboardType: widget.keyboardType,
-        onChanged: (value) {
-          widget.onChanged?.call(value);
-          setState(_updateError);
-        },
-        onFieldSubmitted: (_) => widget.onSubmitted?.call(),
-        autofocus: widget.isAutofocused,
-        obscureText: widget.obscuresText,
-        focusNode: widget.focusNode,
-      ),
+      child: _buildWithSignButton(_buildTextField()),
     );
   }
 
-  Widget? _buildSignButton() {
+  Widget _buildTextField() {
+    return TextFormField(
+      initialValue: widget.initialValue,
+      controller: widget.controller?.editingController,
+      decoration: InputDecoration(
+        labelText: widget.label,
+        errorText: widget.controller?.error,
+        errorMaxLines: _maxErrorHintLines,
+        suffixText: widget.suffixText,
+        suffixStyle: styleSecondary(context),
+        hintText: widget.hintText,
+        hintMaxLines: _maxErrorHintLines,
+        alignLabelWithHint: widget.expands,
+      ),
+      style: widget.isEnabled ? null : styleDisabled(context),
+      textCapitalization: widget.capitalization,
+      textInputAction: widget.textInputAction,
+      enabled: widget.isEnabled,
+      maxLength: widget.maxLength,
+      maxLines: widget.expands ? null : widget.maxLines,
+      expands: widget.expands,
+      textAlignVertical: widget.expands ? TextAlignVertical.top : null,
+      keyboardType: widget.keyboardType,
+      onChanged: (value) {
+        widget.onChanged?.call(value);
+        setState(_updateError);
+      },
+      onFieldSubmitted: (_) => widget.onSubmitted?.call(),
+      autofocus: widget.isAutofocused,
+      obscureText: widget.obscuresText,
+      focusNode: widget.focusNode,
+    );
+  }
+
+  Widget _buildWithSignButton(Widget textField) {
     var controller = widget.controller?.editingController;
     if (!widget.showsSignButton || controller == null) {
-      return null;
+      return textField;
     }
 
-    return Padding(
-      padding: insetsLeftSmall,
-      // An ElevatedButton, since filled IconButtons need Material 3.
-      child: ElevatedButton(
-        style: ElevatedButton.styleFrom(
-          fixedSize: const Size.square(_signButtonSize),
-          minimumSize: Size.zero,
-          padding: insetsZero,
-          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        ),
-        onPressed: widget.isEnabled ? () => _toggleSign(controller) : null,
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.baseline,
+      textBaseline: TextBaseline.alphabetic,
+      children: [
+        Expanded(child: textField),
+        Padding(padding: insetsLeftSmall, child: _buildSignButton(controller)),
+      ],
+    );
+  }
+
+  Widget _buildSignButton(TextEditingController controller) {
+    // An ElevatedButton, since filled IconButtons need Material 3.
+    return ElevatedButton(
+      style: ElevatedButton.styleFrom(
+        fixedSize: const Size.square(_signButtonSize),
+        minimumSize: Size.zero,
+        padding: insetsZero,
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      ),
+      onPressed: widget.isEnabled ? () => _toggleSign(controller) : null,
+      // The font draws "±" low in its line box; this centers it.
+      child: Padding(
+        padding: insetsBottomTiny,
         child: Text("±", style: Theme.of(context).textTheme.headlineSmall),
       ),
     );
