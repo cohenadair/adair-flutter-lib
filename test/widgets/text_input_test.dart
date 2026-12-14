@@ -217,4 +217,23 @@ void main() {
       isNull,
     );
   });
+
+  testWidgets("Sign button is after the text field, not inside it", (
+    tester,
+  ) async {
+    await pumpContext(
+      tester,
+      (context) =>
+          TextInput.number(context, controller: NumberInputController()),
+    );
+
+    expect(
+      find.descendant(of: find.byType(TextField), matching: find.text("±")),
+      findsNothing,
+    );
+    expect(
+      tester.getTopLeft(find.byType(ElevatedButton)).dx,
+      greaterThan(tester.getTopRight(find.byType(TextField)).dx),
+    );
+  });
 }
