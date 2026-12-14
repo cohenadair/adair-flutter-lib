@@ -12,6 +12,9 @@ void main() {
 
     // Valid input with dot.
     expect(tryParseDouble("10.5"), 10.5);
+    expect(tryParseDouble("-4"), -4);
+    expect(tryParseDouble(" -4,5"), -4.5);
+    expect(tryParseDouble("-"), null);
 
     // Valid input with comma.
     expect(tryParseDouble("10,5"), 10.5);
