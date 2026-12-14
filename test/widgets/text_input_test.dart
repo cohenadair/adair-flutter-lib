@@ -130,4 +130,91 @@ void main() {
       expect(formField.maxLines, isNull);
     },
   );
+
+  testWidgets("Signed number field shows a sign button", (tester) async {
+    await pumpContext(
+      tester,
+      (context) =>
+          TextInput.number(context, controller: NumberInputController()),
+    );
+    expect(find.text("±"), findsOneWidget);
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).keyboardType,
+      const TextInputType.numberWithOptions(decimal: true),
+    );
+  });
+
+  testWidgets("Unsigned number field has no sign button", (tester) async {
+    await pumpContext(
+      tester,
+      (context) => TextInput.number(
+        context,
+        controller: NumberInputController(),
+        signed: false,
+      ),
+    );
+    expect(find.text("±"), findsNothing);
+  });
+
+  testWidgets("Number field without a controller has no sign button", (
+    tester,
+  ) async {
+    await pumpContext(
+      tester,
+      (context) => TextInput.number(context, controller: null),
+    );
+    expect(find.text("±"), findsNothing);
+  });
+
+  testWidgets("Sign button adds and removes the minus sign", (tester) async {
+    var controller = NumberInputController();
+    var changed = <String>[];
+    await pumpContext(
+      tester,
+      (context) => TextInput.number(
+        context,
+        controller: controller,
+        onChanged: changed.add,
+      ),
+    );
+    await tester.enterText(find.byType(TextInput), "4");
+
+    await tester.tap(find.text("±"));
+    await tester.pump();
+    expect(controller.doubleValue, -4);
+
+    await tester.tap(find.text("±"));
+    await tester.pump();
+    expect(controller.doubleValue, 4);
+    expect(changed, ["4", "-4", "4"]);
+  });
+
+  testWidgets("Sign button on an empty field shows no error", (tester) async {
+    var controller = NumberInputController();
+    await pumpContext(
+      tester,
+      (context) => TextInput.number(context, controller: controller),
+    );
+
+    await tester.tap(find.text("±"));
+    await tester.pump();
+
+    expect(controller.value, "-");
+    expect(controller.error, isNull);
+  });
+
+  testWidgets("Sign button is disabled with the field", (tester) async {
+    await pumpContext(
+      tester,
+      (context) => TextInput.number(
+        context,
+        controller: NumberInputController(),
+        isEnabled: false,
+      ),
+    );
+    expect(
+      tester.widget<ElevatedButton>(find.byType(ElevatedButton)).onPressed,
+      isNull,
+    );
+  });
 }

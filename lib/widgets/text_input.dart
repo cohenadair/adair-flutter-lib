@@ -1,4 +1,5 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
+import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/res/style.dart';
 import 'package:adair_flutter_lib/utils/validator.dart';
 import 'package:adair_flutter_lib/widgets/input_controller.dart';
@@ -47,7 +48,12 @@ class TextInput extends StatefulWidget {
   /// See [TextField.focusNode].
   final FocusNode? focusNode;
 
+  /// When true, a button that flips the number's sign is shown at the end of
+  /// the field. Requires a [controller] with an editing controller.
+  final bool showsSignButton;
+
   const TextInput({
+    this.showsSignButton = false,
     this.initialValue,
     this.label,
     this.suffixText,
@@ -135,10 +141,10 @@ class TextInput extends StatefulWidget {
          suffixText: suffixText,
          hintText: hintText,
          controller: controller,
-         keyboardType: TextInputType.numberWithOptions(
-           signed: signed,
-           decimal: decimal,
-         ),
+         // The iOS number pad has no minus key, and asking for one brings up
+         // the full keyboard, so negatives are entered with a button.
+         keyboardType: TextInputType.numberWithOptions(decimal: decimal),
+         showsSignButton: signed,
          isEnabled: isEnabled,
          isAutofocused: isAutofocused,
          maxLength: showMaxLength ? _inputLimitNumber : null,
@@ -177,6 +183,7 @@ class TextInput extends StatefulWidget {
 
 class TextInputState extends State<TextInput> {
   static const _maxErrorHintLines = 2;
+  static const _signButtonSize = 36.0;
 
   ValidationCallback? get _validationCallback =>
       widget.controller?.validator?.run(context, widget.controller!.value);
@@ -204,6 +211,8 @@ class TextInputState extends State<TextInput> {
           hintText: widget.hintText,
           hintMaxLines: _maxErrorHintLines,
           alignLabelWithHint: widget.expands,
+          suffixIcon: _buildSignButton(),
+          suffixIconConstraints: const BoxConstraints(),
         ),
         style: widget.isEnabled ? null : styleDisabled(context),
         textCapitalization: widget.capitalization,
@@ -224,6 +233,48 @@ class TextInputState extends State<TextInput> {
         focusNode: widget.focusNode,
       ),
     );
+  }
+
+  Widget? _buildSignButton() {
+    var controller = widget.controller?.editingController;
+    if (!widget.showsSignButton || controller == null) {
+      return null;
+    }
+
+    return Padding(
+      padding: insetsLeftSmall,
+      // An ElevatedButton, since filled IconButtons need Material 3.
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          fixedSize: const Size.square(_signButtonSize),
+          minimumSize: Size.zero,
+          padding: insetsZero,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        ),
+        onPressed: widget.isEnabled ? () => _toggleSign(controller) : null,
+        child: Text("±", style: Theme.of(context).textTheme.headlineSmall),
+      ),
+    );
+  }
+
+  void _toggleSign(TextEditingController controller) {
+    var text = controller.text.startsWith("-")
+        ? controller.text.substring(1)
+        : "-${controller.text}";
+    controller.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+    widget.onChanged?.call(text);
+
+    // A lone minus sign is a number still being typed, not an error.
+    setState(() {
+      if (text == "-") {
+        widget.controller?.error = null;
+      } else {
+        _updateError();
+      }
+    });
   }
 
   void _updateError() {
