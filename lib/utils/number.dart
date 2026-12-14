@@ -19,8 +19,8 @@ double? tryParseDouble(String? input) {
   return result;
 }
 
-/// Removes all non-digit characters from input, and ensures the decimal
-/// delimiter is a period. This is necessary because on iOS a person's number
+/// Removes all non-digit characters from input, except a leading minus sign,
+/// and ensures the decimal delimiter is a period. This is necessary because on iOS a person's number
 /// format preference can be independent of their locale, so the intl
 /// package's [NumberFormat] parsing doesn't work. For more details, see
 /// https://github.com/dart-lang/i18n/issues/399.
@@ -33,7 +33,7 @@ String _cleanForParsing(String input) {
   final lastPeriod = input.lastIndexOf(".");
   final lastSeparatorIndex = lastComma > lastPeriod ? lastComma : lastPeriod;
 
-  final buffer = StringBuffer();
+  final buffer = StringBuffer(input.trimLeft().startsWith("-") ? "-" : "");
 
   for (int i = 0; i < input.length; i++) {
     final char = input[i];
