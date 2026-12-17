@@ -78,9 +78,9 @@ class ScrollPage extends StatelessWidget {
       // Ensures view is scrollable, even when items don't exceed screen size.
       // This only applies when a persistent footer isn't being used.
       physics: footer.isEmpty ? const AlwaysScrollableScrollPhysics() : null,
-      // Ensures items are not cut off when over-scrolling on iOS. This only
-      // applies when a persistent footer isn't being used.
-      clipBehavior: footer.isEmpty ? Clip.none : Clip.hardEdge,
+      // Must clip. With Clip.none, the page's background disappears while
+      // its route animates out if the page is scrolled away from the top.
+      clipBehavior: Clip.hardEdge,
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       controller: controller,
       child: SafeArea(
