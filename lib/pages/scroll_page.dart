@@ -80,6 +80,9 @@ class ScrollPage extends StatelessWidget {
       physics: footer.isEmpty ? const AlwaysScrollableScrollPhysics() : null,
       // Must clip. With Clip.none, the page's background disappears while
       // its route animates out if the page is scrolled away from the top.
+      // iOS over-scroll stays inside the viewport, so clipping doesn't cut
+      // off items (checked on an iPhone with a page that extends behind its
+      // app bar, the default).
       clipBehavior: Clip.hardEdge,
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       controller: controller,
