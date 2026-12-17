@@ -46,7 +46,7 @@ void main() {
     expect(find.byType(RefreshIndicator), findsNothing);
   });
 
-  testWidgets("Default clip behavior when showing footer", (tester) async {
+  testWidgets("Clips content when showing footer", (tester) async {
     await pumpContext(
       tester,
       (_) => ScrollPage(
@@ -62,7 +62,9 @@ void main() {
     );
   });
 
-  testWidgets("No clip behavior with empty footer", (tester) async {
+  testWidgets("Clips content with empty footer", (tester) async {
+    // Clip.none makes the page's background disappear during a route
+    // transition when the page is scrolled away from the top.
     await pumpContext(
       tester,
       (_) => const ScrollPage(footer: [], children: [Text("Test")]),
@@ -71,7 +73,7 @@ void main() {
       tester
           .widget<SingleChildScrollView>(find.byType(SingleChildScrollView))
           .clipBehavior,
-      Clip.none,
+      Clip.hardEdge,
     );
   });
 
