@@ -30,6 +30,7 @@ import 'package:adair_flutter_lib/wrappers/package_info_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/path_provider_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/permission_handler_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/purchases_wrapper.dart';
+import 'package:adair_flutter_lib/wrappers/share_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/shared_preferences_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/storage_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/url_launcher_wrapper.dart';
@@ -102,6 +103,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 @GenerateMocks([FirestoreWrapper])
 @GenerateMocks([FunctionsWrapper])
 @GenerateMocks([HttpWrapper])
+@GenerateMocks([ShareWrapper])
 @GenerateMocks([HttpsCallable])
 @GenerateMocks([TaskSnapshot])
 @GenerateMocks([UploadTask])

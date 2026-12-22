@@ -16,6 +16,12 @@ class HttpWrapper {
 
   HttpWrapper._();
 
+  http.Client newClient() => http.Client();
+
+  Future<http.Response> httpGet(Uri url, {Map<String, String>? headers}) {
+    return http.get(url, headers: headers);
+  }
+
   Future<http.Response> post(
     Uri url, {
     Map<String, String>? headers,
@@ -23,5 +29,14 @@ class HttpWrapper {
     Encoding? encoding,
   }) {
     return http.post(url, headers: headers, body: body, encoding: encoding);
+  }
+
+  Future<http.Response> put(
+    Uri url, {
+    Map<String, String>? headers,
+    Object? body,
+    Encoding? encoding,
+  }) {
+    return http.put(url, headers: headers, body: body, encoding: encoding);
   }
 }

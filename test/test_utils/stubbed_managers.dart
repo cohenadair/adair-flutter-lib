@@ -28,6 +28,7 @@ import 'package:adair_flutter_lib/wrappers/package_info_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/path_provider_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/permission_handler_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/purchases_wrapper.dart';
+import 'package:adair_flutter_lib/wrappers/share_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/shared_preferences_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/storage_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/url_launcher_wrapper.dart';
@@ -64,6 +65,7 @@ class StubbedManagers {
   late final MockFirestoreWrapper firestoreWrapper;
   late final MockFunctionsWrapper functionsWrapper;
   late final MockHttpWrapper httpWrapper;
+  late final MockShareWrapper shareWrapper;
   late final MockInAppReviewWrapper inAppReviewWrapper;
   late final MockIoWrapper ioWrapper;
   late final MockLocalNotificationsWrapper localNotificationsWrapper;
@@ -193,6 +195,9 @@ class StubbedManagers {
 
     httpWrapper = MockHttpWrapper();
     HttpWrapper.set(httpWrapper);
+
+    shareWrapper = MockShareWrapper();
+    ShareWrapper.set(shareWrapper);
 
     localNotificationsWrapper = MockLocalNotificationsWrapper();
     LocalNotificationsWrapper.set(localNotificationsWrapper);
