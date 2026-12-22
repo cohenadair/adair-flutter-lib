@@ -357,4 +357,42 @@ class AdairFlutterLibLocalizationsEs extends AdairFlutterLibLocalizations {
 
   @override
   String get version => 'Versión';
+
+  @override
+  String get feedbackPageTitle => 'Enviar comentarios';
+
+  @override
+  String get feedbackPageMessage => 'Mensaje';
+
+  @override
+  String get feedbackPageBugType => 'Bicho';
+
+  @override
+  String get feedbackPageSuggestionType => 'Sugerencia';
+
+  @override
+  String get feedbackPageFeedbackType => 'Retroalimentación';
+
+  @override
+  String get feedbackPageSendData => 'Enviar datos';
+
+  @override
+  String get feedbackPageSendDataDescription =>
+      'Los datos de la aplicación, excluyendo fotos, se enviarán para ayudar en nuestra investigación.';
+
+  @override
+  String get feedbackPageSentTitle => 'Enviado';
+
+  @override
+  String get feedbackPageSentMessage =>
+      'Mensaje enviado. Por favor, espera de 1 a 2 días hábiles para recibir una respuesta.';
+
+  @override
+  String get feedbackPageConnectionError =>
+      'Sin conexión a internet. Revisa tu conexión e inténtalo de nuevo.';
+
+  @override
+  String feedbackPageErrorSending(String email) {
+    return 'Error al enviar comentarios. Por favor, inténtalo de nuevo más tarde o envía un correo a $email directamente.';
+  }
 }

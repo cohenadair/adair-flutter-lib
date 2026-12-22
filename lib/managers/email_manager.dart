@@ -78,8 +78,7 @@ class EmailManager {
   /// Sends an email with [text] as its body. [userMessage] is the raw text
   /// entered by the user, and is used for spam filtering when
   /// [isSpamFilterEnabled] is true. Filtered messages are not sent, but
-  /// [EmailSendResult.sent] is still returned. Messages with [attachments]
-  /// are rate limited, but never filtered.
+  /// [EmailSendResult.sent] is still returned.
   Future<EmailSendResult> send({
     required String appName,
     required String replyToEmail,
@@ -107,9 +106,7 @@ class EmailManager {
         return EmailSendResult.rateLimited;
       }
 
-      var blockedReason = attachments.isEmpty
-          ? _spamReason(userMessage.trim())
-          : null;
+      var blockedReason = _spamReason(userMessage.trim());
 
       if (blockedReason != null) {
         _log.d("Email blocked: $blockedReason");

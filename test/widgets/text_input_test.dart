@@ -236,4 +236,16 @@ void main() {
       greaterThan(tester.getTopRight(find.byType(TextField)).dx),
     );
   });
+
+  testWidgets("No error is shown initially when disabled", (tester) async {
+    await pumpContext(
+      tester,
+      (context) => TextInput.email(
+        context,
+        controller: EmailInputController(required: true),
+        validatesInitially: false,
+      ),
+    );
+    expect(find.text("Required"), findsNothing);
+  });
 }

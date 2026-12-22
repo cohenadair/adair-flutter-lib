@@ -10,7 +10,7 @@ class TextInput extends StatefulWidget {
   static const int _inputLimitDefault = 40;
   static const int _inputLimitName = _inputLimitDefault;
   static const int _inputLimitNumber = 10;
-  static const int _inputLimitEmail = 64;
+  static const int _inputLimitEmail = 320;
   static const int _inputLimitDescription = 500;
 
   final String? initialValue;
@@ -52,7 +52,11 @@ class TextInput extends StatefulWidget {
   /// field. Requires a [controller] with an editing controller.
   final bool showsSignButton;
 
+  /// When false, no error is shown until the user changes the value.
+  final bool validatesInitially;
+
   const TextInput({
+    this.validatesInitially = true,
     this.showsSignButton = false,
     this.initialValue,
     this.label,
@@ -163,7 +167,9 @@ class TextInput extends StatefulWidget {
     ValueChanged<String>? onChanged,
     TextInputAction? textInputAction,
     VoidCallback? onSubmitted,
+    bool validatesInitially = true,
   }) : this(
+         validatesInitially: validatesInitially,
          initialValue: initialValue,
          label: L10n.get.lib.inputEmailLabel,
          capitalization: TextCapitalization.none,
@@ -191,7 +197,9 @@ class TextInputState extends State<TextInput> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _updateError();
+    if (widget.validatesInitially) {
+      _updateError();
+    }
   }
 
   @override

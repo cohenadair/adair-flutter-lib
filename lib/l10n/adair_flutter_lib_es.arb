@@ -218,5 +218,16 @@
   "signInPageResetPasswordDialogAction": "Restablecer contraseña",
   "signInPageResetPasswordConfirmation": "Se han enviado las instrucciones para restablecer tu contraseña a tu correo electrónico. Asegúrate de revisar tu carpeta de correo no deseado.",
   "signInPageResetPasswordUnavailableError": "No pudimos enviar el correo para restablecer tu contraseña. Inténtalo de nuevo más tarde.",
-  "version": "Versión"
+  "version": "Versión",
+  "feedbackPageTitle": "Enviar comentarios",
+  "feedbackPageMessage": "Mensaje",
+  "feedbackPageBugType": "Bicho",
+  "feedbackPageSuggestionType": "Sugerencia",
+  "feedbackPageFeedbackType": "Retroalimentación",
+  "feedbackPageSendData": "Enviar datos",
+  "feedbackPageSendDataDescription": "Los datos de la aplicación, excluyendo fotos, se enviarán para ayudar en nuestra investigación.",
+  "feedbackPageSentTitle": "Enviado",
+  "feedbackPageSentMessage": "Mensaje enviado. Por favor, espera de 1 a 2 días hábiles para recibir una respuesta.",
+  "feedbackPageConnectionError": "Sin conexión a internet. Revisa tu conexión e inténtalo de nuevo.",
+  "feedbackPageErrorSending": "Error al enviar comentarios. Por favor, inténtalo de nuevo más tarde o envía un correo a {email} directamente."
 }
