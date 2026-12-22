@@ -8,7 +8,7 @@ void main() {
   late StubbedManagers managers;
 
   setUp(() async {
-    managers = await StubbedManagers.create();
+    managers = StubbedManagers.create();
 
     when(managers.nativeTimeZoneWrapper.getAvailableTimeZones()).thenAnswer((
       _,

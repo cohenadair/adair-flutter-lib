@@ -7,8 +7,8 @@ import '../test_utils/stubbed_managers.dart';
 import '../test_utils/testable.dart';
 
 void main() {
-  setUp(() async {
-    await StubbedManagers.create(); // For theme mode.
+  setUp(() {
+    StubbedManagers.create(); // For theme mode.
   });
 
   testWidgets("WatermarkLogo with title", (tester) async {

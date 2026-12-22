@@ -7,8 +7,8 @@ import '../test_utils/stubbed_managers.dart';
 import '../test_utils/testable.dart';
 
 void main() {
-  setUp(() async {
-    await StubbedManagers.create();
+  setUp(() {
+    StubbedManagers.create();
   });
 
   Future<void> pumpView(WidgetTester tester) => pumpContext(

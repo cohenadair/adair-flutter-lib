@@ -8,8 +8,8 @@ import '../test_utils/stubbed_managers.dart';
 void main() {
   late FocusNode childNode;
 
-  setUp(() async {
-    await StubbedManagers.create();
+  setUp(() {
+    StubbedManagers.create();
     childNode = FocusNode();
   });
 

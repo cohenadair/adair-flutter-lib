@@ -13,7 +13,7 @@ void main() {
   late MockSharedPreferencesAsync sharedPrefsAsync;
 
   setUp(() async {
-    managers = await StubbedManagers.create();
+    managers = StubbedManagers.create();
     AppReviewManager.reset();
 
     sharedPrefsAsync = MockSharedPreferencesAsync();

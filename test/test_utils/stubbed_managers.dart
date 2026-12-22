@@ -79,10 +79,7 @@ class StubbedManagers {
   late final MockStorageWrapper storageWrapper;
   late final MockUrlLauncherWrapper urlLauncherWrapper;
 
-  // TODO: Remove the Future return type.
-  static Future<StubbedManagers> create() async {
-    return StubbedManagers._();
-  }
+  static StubbedManagers create() => StubbedManagers._();
 
   StubbedManagers._() {
     adairFlutterLib = MockAdairFlutterLib();

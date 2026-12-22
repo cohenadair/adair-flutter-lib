@@ -18,8 +18,8 @@ void main() {
   late _NotificationManager notificationManager;
   late MockFlutterLocalNotificationsPlugin notificationsPlugin;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
     notificationManager = _NotificationManager();
 
     notificationsPlugin = MockFlutterLocalNotificationsPlugin();

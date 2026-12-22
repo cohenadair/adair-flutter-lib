@@ -9,8 +9,8 @@ void main() {
   late StubbedManagers managers;
   late MockSharedPreferencesAsync prefs;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
     prefs = MockSharedPreferencesAsync();
     when(prefs.getString(any)).thenAnswer((_) async => null);
     when(prefs.setString(any, any)).thenAnswer((_) async {});
