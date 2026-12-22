@@ -1,4 +1,8 @@
-import 'package:material_ui/material_ui.dart';
+// @internal makes the analyzer warn when an app calls a method directly. It's
+// only meant for files in lib/src, hence the ignore.
+// ignore_for_file: invalid_internal_annotation
+
+import 'package:flutter/foundation.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class PermissionHandlerWrapper {
@@ -25,16 +29,16 @@ class PermissionHandlerWrapper {
   Future<bool> get isLocationAlwaysGranted async =>
       Permission.locationAlways.isGranted;
 
-  // TODO: Make private to adair-flutter-lib, if possible.
   /// Don't call directly. Call `PermissionsManager.requestPhotos()` instead.
+  @internal
   Future<bool> requestAccessMediaLocation() async =>
       (await Permission.accessMediaLocation.request()).isGranted;
 
   Future<bool> requestStorage() async =>
       (await Permission.storage.request()).isGranted;
 
-  // TODO: Make private to adair-flutter-lib, if possible.
   /// Don't call directly. Call `PermissionsManager.requestPhotos()` instead.
+  @internal
   Future<bool> requestPhotos() async =>
       (await Permission.photos.request()).isGranted;
 
@@ -46,9 +50,9 @@ class PermissionHandlerWrapper {
   ///   - User selects "Don't Allow", returns
   ///     [PermissionStatus.permanentlyDenied].
   ///   - User selects "Allow", returns [PermissionStatus.granted].
-  // TODO: Make private to adair-flutter-lib, if possible.
   /// Don't call directly. Call
   /// `PermissionsManager.requestNotification()` instead.
+  @internal
   Future<bool> requestNotification() async =>
       (await _notification.request()).isGranted;
 
