@@ -1,11 +1,7 @@
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:quiver/strings.dart';
-
-// TODO: Remove. Use L10n instead.
-typedef StringCallback = String Function(BuildContext);
 
 int Function(String, String) get ignoreCaseAlphabeticalComparator =>
     (lhs, rhs) => compareIgnoreCase(lhs, rhs);
