@@ -26,15 +26,12 @@ class PropertiesManager extends Manager {
   static const String _keyMailjetSecretKey = "mailjet.secretKey";
 
   static const String _path = "assets/sensitive.properties";
-  static const String _feedbackTemplatePath = "assets/feedback_template";
 
   late PropertiesFile _properties;
-  late String _feedbackTemplate;
 
   @override
   Future<void> init() async {
     _properties = PropertiesFile(await rootBundle.loadString(_path));
-    _feedbackTemplate = await rootBundle.loadString(_feedbackTemplatePath);
   }
 
   String get clientSenderEmail => stringForKey(_keyClientSenderEmail);
@@ -48,8 +45,6 @@ class PropertiesManager extends Manager {
   String get mailjetApiKey => stringForKey(_keyMailjetApiKey);
 
   String get mailjetSecretKey => stringForKey(_keyMailjetSecretKey);
-
-  String get feedbackTemplate => _feedbackTemplate;
 
   String stringForKey(String key) => _properties.stringForKey(key);
 }

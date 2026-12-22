@@ -365,6 +365,44 @@ class AdairFlutterLibLocalizationsEn extends AdairFlutterLibLocalizations {
 
   @override
   String get version => 'Version';
+
+  @override
+  String get feedbackPageTitle => 'Send Feedback';
+
+  @override
+  String get feedbackPageMessage => 'Message';
+
+  @override
+  String get feedbackPageBugType => 'Bug';
+
+  @override
+  String get feedbackPageSuggestionType => 'Suggestion';
+
+  @override
+  String get feedbackPageFeedbackType => 'Feedback';
+
+  @override
+  String get feedbackPageSendData => 'Send Data';
+
+  @override
+  String get feedbackPageSendDataDescription =>
+      'Your app data, excluding photos, will be sent to help our investigation.';
+
+  @override
+  String get feedbackPageSentTitle => 'Sent';
+
+  @override
+  String get feedbackPageSentMessage =>
+      'Message successfully sent. Please allow 1-2 business days for a reply.';
+
+  @override
+  String get feedbackPageConnectionError =>
+      'No internet connection. Please check your connection and try again.';
+
+  @override
+  String feedbackPageErrorSending(String email) {
+    return 'Error sending feedback. Please try again later, or email $email directly.';
+  }
 }
 
 /// The translations for English, as used in the United States (`en_US`).

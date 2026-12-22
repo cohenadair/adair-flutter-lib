@@ -687,6 +687,72 @@ abstract class AdairFlutterLibLocalizations {
   /// In en, this message translates to:
   /// **'Version'**
   String get version;
+
+  /// No description provided for @feedbackPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Feedback'**
+  String get feedbackPageTitle;
+
+  /// No description provided for @feedbackPageMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get feedbackPageMessage;
+
+  /// No description provided for @feedbackPageBugType.
+  ///
+  /// In en, this message translates to:
+  /// **'Bug'**
+  String get feedbackPageBugType;
+
+  /// No description provided for @feedbackPageSuggestionType.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestion'**
+  String get feedbackPageSuggestionType;
+
+  /// No description provided for @feedbackPageFeedbackType.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get feedbackPageFeedbackType;
+
+  /// No description provided for @feedbackPageSendData.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Data'**
+  String get feedbackPageSendData;
+
+  /// No description provided for @feedbackPageSendDataDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your app data, excluding photos, will be sent to help our investigation.'**
+  String get feedbackPageSendDataDescription;
+
+  /// No description provided for @feedbackPageSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get feedbackPageSentTitle;
+
+  /// No description provided for @feedbackPageSentMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message successfully sent. Please allow 1-2 business days for a reply.'**
+  String get feedbackPageSentMessage;
+
+  /// No description provided for @feedbackPageConnectionError.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Please check your connection and try again.'**
+  String get feedbackPageConnectionError;
+
+  /// No description provided for @feedbackPageErrorSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Error sending feedback. Please try again later, or email {email} directly.'**
+  String feedbackPageErrorSending(String email);
 }
 
 class _AdairFlutterLibLocalizationsDelegate

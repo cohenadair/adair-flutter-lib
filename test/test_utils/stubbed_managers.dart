@@ -2,6 +2,7 @@ import 'package:adair_flutter_lib/adair_flutter_lib.dart';
 import 'package:adair_flutter_lib/app_config.dart';
 import 'package:adair_flutter_lib/managers/app_review_manager.dart';
 import 'package:adair_flutter_lib/managers/auth_manager.dart';
+import 'package:adair_flutter_lib/managers/contact_info_manager.dart';
 import 'package:adair_flutter_lib/managers/email_manager.dart';
 import 'package:adair_flutter_lib/managers/permissions_manager.dart';
 import 'package:adair_flutter_lib/managers/properties_manager.dart';
@@ -45,6 +46,7 @@ class StubbedManagers {
   late final MockAppConfig appConfig;
   late final MockAppReviewManager appReviewManager;
   late final MockAuthManager authManager;
+  late final MockContactInfoManager contactInfoManager;
   late final MockEmailManager emailManager;
   late final MockPermissionsManager permissionsManager;
   late final MockPropertiesManager propertiesManager;
@@ -113,6 +115,20 @@ class StubbedManagers {
     authManager = MockAuthManager();
     when(authManager.signOut()).thenAnswer((_) async {});
     AuthManager.set(authManager);
+
+    contactInfoManager = MockContactInfoManager();
+    when(contactInfoManager.init()).thenAnswer((_) => Future.value());
+    when(contactInfoManager.setName(any)).thenAnswer((_) => Future.value());
+    when(contactInfoManager.setEmail(any)).thenAnswer((_) => Future.value());
+    when(
+      contactInfoManager.migrate(
+        name: anyNamed("name"),
+        email: anyNamed("email"),
+      ),
+    ).thenAnswer((_) => Future.value());
+    when(contactInfoManager.name).thenReturn(null);
+    when(contactInfoManager.email).thenReturn(null);
+    ContactInfoManager.set(contactInfoManager);
 
     emailManager = MockEmailManager();
     EmailManager.set(emailManager);

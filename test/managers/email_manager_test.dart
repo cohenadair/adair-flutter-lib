@@ -399,8 +399,7 @@ void main() {
     await expectFiltered("Visit HTTPS://SPAM.EXAMPLE for deals", "link");
   });
 
-  test("send skips content filtering when there are attachments", () async {
-    stubPostSuccess();
+  test("send filters messages that have attachments", () async {
     expect(
       await send(
         userMessage: "",
@@ -414,8 +413,13 @@ void main() {
       ),
       EmailSendResult.sent,
     );
-    verifyPost();
-    verify(sharedPrefsAsync.setInt(_keyLastSentAt, any)).called(1);
+    verifyNever(
+      managers.httpWrapper.post(
+        any,
+        headers: anyNamed("headers"),
+        body: anyNamed("body"),
+      ),
+    );
   });
 
   test("send is not rate limited when the clock moved backwards", () async {

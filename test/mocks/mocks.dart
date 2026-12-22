@@ -2,6 +2,7 @@ import 'package:adair_flutter_lib/adair_flutter_lib.dart';
 import 'package:adair_flutter_lib/app_config.dart';
 import 'package:adair_flutter_lib/managers/app_review_manager.dart';
 import 'package:adair_flutter_lib/managers/auth_manager.dart';
+import 'package:adair_flutter_lib/managers/contact_info_manager.dart';
 import 'package:adair_flutter_lib/managers/email_manager.dart';
 import 'package:adair_flutter_lib/managers/manager.dart';
 import 'package:adair_flutter_lib/managers/permissions_manager.dart';
@@ -50,6 +51,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 @GenerateMocks([AppReviewManager])
 @GenerateMocks([AuthManager])
 @GenerateMocks([ConnectionWrapper])
+@GenerateMocks([ContactInfoManager])
 @GenerateMocks([CrashlyticsWrapper])
 @GenerateMocks([CustomerInfo])
 @GenerateMocks([DeviceInfoWrapper])

@@ -218,5 +218,23 @@
   "signInPageResetPasswordDialogAction": "Reset",
   "signInPageResetPasswordConfirmation": "If an account exists for that email address, you''ll receive a password reset link shortly. Be sure to check your spam or junk folder if it doesn''t arrive.",
   "signInPageResetPasswordUnavailableError": "We couldn''t send the reset email. Please try again later.",
-  "version": "Version"
+  "version": "Version",
+  "feedbackPageTitle": "Send Feedback",
+  "feedbackPageMessage": "Message",
+  "feedbackPageBugType": "Bug",
+  "feedbackPageSuggestionType": "Suggestion",
+  "feedbackPageFeedbackType": "Feedback",
+  "feedbackPageSendData": "Send Data",
+  "feedbackPageSendDataDescription": "Your app data, excluding photos, will be sent to help our investigation.",
+  "feedbackPageSentTitle": "Sent",
+  "feedbackPageSentMessage": "Message successfully sent. Please allow 1-2 business days for a reply.",
+  "feedbackPageConnectionError": "No internet connection. Please check your connection and try again.",
+  "feedbackPageErrorSending": "Error sending feedback. Please try again later, or email {email} directly.",
+  "@feedbackPageErrorSending": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  }
 }
