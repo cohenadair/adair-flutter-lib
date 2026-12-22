@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:quiver/strings.dart';
 
+import '../app_config.dart';
 import '../wrappers/crashlytics_wrapper.dart';
 
 class Log {
@@ -13,8 +14,7 @@ class Log {
 
   const Log(this._className, {bool isDebug = kDebugMode}) : _isDebug = isDebug;
 
-  // TODO: Allow setting per app.
-  String get _prefix => "AL-$_className: ";
+  String get _prefix => "${AppConfig.get.logPrefix}-$_className: ";
 
   void d(String msg) {
     _log("D/$_prefix$msg");

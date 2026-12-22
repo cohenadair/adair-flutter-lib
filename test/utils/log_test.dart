@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:adair_flutter_lib/app_config.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/wrappers/crashlytics_wrapper.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -289,5 +290,16 @@ void main() {
       verify(crashlytics.log(captureAny)).captured.single,
       contains("threshold 1000ms) within run threshold"),
     );
+  });
+
+  test("Messages use the app's log prefix", () async {
+    AppConfig.get.init(appName: () => "Test", logPrefix: "Test App");
+    addTearDown(AppConfig.reset);
+
+    final statements = await capturePrintStatements(() {
+      Log("Test", isDebug: true).w("Message");
+    });
+
+    expect(statements, ["W/Test App-Test: Message"]);
   });
 }

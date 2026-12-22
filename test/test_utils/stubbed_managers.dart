@@ -94,6 +94,7 @@ class StubbedManagers {
     when(appConfig.appName).thenReturn(() => "Test App");
     when(appConfig.companyName).thenReturn(() => "Test, Inc.");
     when(appConfig.themeMode).thenReturn(() => ThemeMode.system);
+    when(appConfig.logPrefix).thenReturn("AL");
     AppConfig.set(appConfig);
 
     propertiesManager = MockPropertiesManager();

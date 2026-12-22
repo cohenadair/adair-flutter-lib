@@ -40,6 +40,10 @@ class AppConfig {
   late final Color Function(bool) colorAppBarContent;
   late final ThemeMode Function() themeMode;
 
+  /// Identifies the app in log messages. Has a default because logging can
+  /// happen before, or without, [init], such as in a background isolate.
+  var logPrefix = "AL";
+
   /// Needs to be called while initializing the main Flutter app, likely in
   /// initState.
   void init({
@@ -51,8 +55,10 @@ class AppConfig {
     MaterialColor? colorAppTheme,
     Color Function(bool)? colorAppBarContent,
     ThemeMode Function()? themeMode,
+    String logPrefix = "AL",
   }) {
     this.appName = appName;
+    this.logPrefix = logPrefix;
     this.companyName = companyName;
     _signInLogo = signInLogo;
     _landingLogo = landingLogo;
