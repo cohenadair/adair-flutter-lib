@@ -60,13 +60,18 @@ void main() {
     expect(findFirst<Button>(tester).onPressed, isNotNull);
   }
 
-  stubSignIn(Future<UserCredential> Function(Invocation) answer) {
+  stubSignIn(Future<String?> Function(Invocation) answer) {
     when(
-      managers.firebaseAuthWrapper.signInWithEmailAndPassword(
+      managers.authManager.signIn(
         email: anyNamed("email"),
         password: anyNamed("password"),
+        verification: anyNamed("verification"),
       ),
     ).thenAnswer(answer);
+  }
+
+  stubVerifyCurrentUser(Future<String?> Function(Invocation) answer) {
+    when(managers.authManager.verifyCurrentUser(any)).thenAnswer(answer);
   }
 
   openResetPasswordDialog(WidgetTester tester) async {
@@ -84,18 +89,14 @@ void main() {
     ).thenAnswer(answer);
   }
 
-  /// Runs [action] and returns everything it printed. [Log.e] falls back to
-  /// `print` in debug mode (tests never reach Crashlytics), so this is the
-  /// only way to verify whether an error was logged.
-  Future<List<String>> capturePrints(Future<void> Function() action) async {
-    final prints = <String>[];
-    await runZoned(
-      action,
-      zoneSpecification: ZoneSpecification(
-        print: (self, parent, zone, line) => prints.add(line),
+  Future<void> pumpSignInPage(WidgetTester tester, [SignInPageInfo? info]) {
+    return pumpContext(
+      tester,
+      (_) => SignInPage(
+        info: info ?? SignInPageInfo(),
+        homeBuilder: (_) => Text("HOME"),
       ),
     );
-    return prints;
   }
 
   Future<void> pumpNotSignedIn(
@@ -143,12 +144,7 @@ void main() {
     await pumpNotSignedIn(tester);
     await enterEmailAndPassword(tester);
 
-    stubSignIn(
-      (_) => Future.delayed(
-        const Duration(seconds: 1),
-        () => MockUserCredential(),
-      ),
-    );
+    stubSignIn((_) => Future.delayed(const Duration(seconds: 1), () => null));
     await tester.tap(find.byType(Button));
     await tester.pump();
 
@@ -164,12 +160,7 @@ void main() {
     await pumpNotSignedIn(tester, SignInPageInfo(), "HOME");
     await enterEmailAndPassword(tester);
 
-    stubSignIn(
-      (_) => Future.delayed(
-        const Duration(seconds: 1),
-        () => MockUserCredential(),
-      ),
-    );
+    stubSignIn((_) => Future.delayed(const Duration(seconds: 1), () => null));
     await tester.tap(find.byType(Button));
     await tester.pump();
 
@@ -196,180 +187,6 @@ void main() {
       tester.widget<TintedSvgPicture>(find.byType(TintedSvgPicture)).asset,
       "assets/logo.svg",
     );
-  });
-
-  testWidgets("Firebase throws invalid-email", (tester) async {
-    await pumpNotSignedIn(tester);
-    await enterEmailAndPassword(tester);
-
-    stubSignIn((_) => throw FirebaseAuthException(code: "invalid-email"));
-    await tester.tap(find.byType(Button));
-    await tester.pump();
-
-    expect(findFirst<Button>(tester).onPressed, isNotNull);
-    expect(find.byType(Loading), findsNothing);
-    expect(find.text("Invalid email address format."), findsOneWidget);
-  });
-
-  testWidgets("Firebase throws user-disabled", (tester) async {
-    await pumpNotSignedIn(tester);
-    await enterEmailAndPassword(tester);
-
-    stubSignIn((_) => throw FirebaseAuthException(code: "user-disabled"));
-    await tester.tap(find.byType(Button));
-    await tester.pump();
-
-    expect(findFirst<Button>(tester).onPressed, isNotNull);
-    expect(find.byType(Loading), findsNothing);
-    expect(find.text("User has been disabled."), findsOneWidget);
-  });
-
-  testWidgets("Firebase throws user-not-found", (tester) async {
-    await pumpNotSignedIn(tester);
-    await enterEmailAndPassword(tester);
-
-    stubSignIn((_) => throw FirebaseAuthException(code: "user-not-found"));
-    await tester.tap(find.byType(Button));
-    await tester.pump();
-
-    expect(findFirst<Button>(tester).onPressed, isNotNull);
-    expect(find.byType(Loading), findsNothing);
-    expect(
-      find.text("No user exists with the given email address."),
-      findsOneWidget,
-    );
-  });
-
-  testWidgets("Firebase throws too-many-requests", (tester) async {
-    await pumpNotSignedIn(tester);
-    await enterEmailAndPassword(tester);
-
-    stubSignIn((_) => throw FirebaseAuthException(code: "too-many-requests"));
-    await tester.tap(find.byType(Button));
-    await tester.pump();
-
-    expect(findFirst<Button>(tester).onPressed, isNotNull);
-    expect(find.byType(Loading), findsNothing);
-    expect(
-      find.text("Sign in has been throttled. Please try again later."),
-      findsOneWidget,
-    );
-  });
-
-  testWidgets("Firebase throws user-token-expired", (tester) async {
-    await pumpNotSignedIn(tester);
-    await enterEmailAndPassword(tester);
-
-    stubSignIn((_) => throw FirebaseAuthException(code: "user-token-expired"));
-    await tester.tap(find.byType(Button));
-    await tester.pump();
-
-    expect(findFirst<Button>(tester).onPressed, isNotNull);
-    expect(find.byType(Loading), findsNothing);
-    expect(
-      find.text("Authentication has expired. Please try again."),
-      findsOneWidget,
-    );
-  });
-
-  testWidgets("Firebase throws network-request-failed", (tester) async {
-    await pumpNotSignedIn(tester);
-    await enterEmailAndPassword(tester);
-
-    stubSignIn(
-      (_) => throw FirebaseAuthException(code: "network-request-failed"),
-    );
-    await tester.tap(find.byType(Button));
-    await tester.pump();
-
-    expect(findFirst<Button>(tester).onPressed, isNotNull);
-    expect(find.byType(Loading), findsNothing);
-    expect(
-      find.text("Please check your network connection and try again."),
-      findsOneWidget,
-    );
-  });
-
-  testWidgets("Firebase throws INVALID_LOGIN_CREDENTIALS", (tester) async {
-    await pumpNotSignedIn(tester);
-    await enterEmailAndPassword(tester);
-
-    stubSignIn(
-      (_) => throw FirebaseAuthException(code: "INVALID_LOGIN_CREDENTIALS"),
-    );
-    await tester.tap(find.byType(Button));
-    await tester.pump();
-
-    expect(findFirst<Button>(tester).onPressed, isNotNull);
-    expect(find.byType(Loading), findsNothing);
-    expect(
-      find.text("Incorrect email and password combination."),
-      findsOneWidget,
-    );
-  });
-
-  testWidgets("Firebase throws invalid-credential", (tester) async {
-    await pumpNotSignedIn(tester);
-    await enterEmailAndPassword(tester);
-
-    stubSignIn((_) => throw FirebaseAuthException(code: "invalid-credential"));
-    await tester.tap(find.byType(Button));
-    await tester.pump();
-
-    expect(findFirst<Button>(tester).onPressed, isNotNull);
-    expect(find.byType(Loading), findsNothing);
-    expect(
-      find.text("Incorrect email and password combination."),
-      findsOneWidget,
-    );
-  });
-
-  testWidgets("Firebase throws wrong-password", (tester) async {
-    await pumpNotSignedIn(tester);
-    await enterEmailAndPassword(tester);
-
-    stubSignIn((_) => throw FirebaseAuthException(code: "wrong-password"));
-    await tester.tap(find.byType(Button));
-    await tester.pump();
-
-    expect(findFirst<Button>(tester).onPressed, isNotNull);
-    expect(find.byType(Loading), findsNothing);
-    expect(
-      find.text("Incorrect email and password combination."),
-      findsOneWidget,
-    );
-  });
-
-  testWidgets("Firebase throws operation-not-allowed", (tester) async {
-    await pumpNotSignedIn(tester);
-    await enterEmailAndPassword(tester);
-
-    stubSignIn(
-      (_) => throw FirebaseAuthException(code: "operation-not-allowed"),
-    );
-    await tester.tap(find.byType(Button));
-    await tester.pump();
-
-    expect(findFirst<Button>(tester).onPressed, isNotNull);
-    expect(find.byType(Loading), findsNothing);
-    expect(
-      find.text("Email and password sign in is disabled for this app."),
-      findsOneWidget,
-    );
-    verify(managers.authManager.signOut()).called(1);
-  });
-
-  testWidgets("Firebase throws unknown error", (tester) async {
-    await pumpNotSignedIn(tester);
-    await enterEmailAndPassword(tester);
-
-    stubSignIn((_) => throw FirebaseAuthException(code: "unknown-error"));
-    await tester.tap(find.byType(Button));
-    await tester.pump();
-
-    expect(findFirst<Button>(tester).onPressed, isNotNull);
-    expect(find.byType(Loading), findsNothing);
-    expect(find.text("Unknown error (unknown-error)."), findsOneWidget);
   });
 
   testWidgets("Firebase auth state error", (tester) async {
@@ -420,16 +237,10 @@ void main() {
   testWidgets(
     "PlainSplashScreen is shown while auto-initializing when user is already signed in",
     (tester) async {
-      await pumpContext(
-        tester,
-        (_) => SignInPage(
-          info: SignInPageInfo(
-            postSignInVerification: () =>
-                Future.delayed(const Duration(seconds: 1), () => null),
-          ),
-          homeBuilder: (_) => Text("HOME"),
-        ),
+      stubVerifyCurrentUser(
+        (_) => Future.delayed(const Duration(seconds: 1), () => null),
       );
+      await pumpSignInPage(tester);
       await tester.pump();
 
       authController.add(MockUser());
@@ -442,356 +253,122 @@ void main() {
     },
   );
 
-  testWidgets("postSignInVerification is called during auto-init", (
+  testWidgets("Auto-init verifies the user with postSignInVerification", (
     tester,
   ) async {
-    var verificationCalled = false;
-    await pumpContext(
+    Future<String?> verification() => Future.value(null);
+    await pumpSignInPage(
       tester,
-      (_) => SignInPage(
-        info: SignInPageInfo(
-          postSignInVerification: () {
-            verificationCalled = true;
-            return Future.value(null);
-          },
-        ),
-        homeBuilder: (_) => Text("HOME"),
-      ),
+      SignInPageInfo(postSignInVerification: verification),
     );
     await tester.pump();
 
     authController.add(MockUser());
     await tester.pumpAndSettle();
 
-    expect(verificationCalled, isTrue);
+    verify(managers.authManager.verifyCurrentUser(verification)).called(1);
+    expect(find.text("HOME"), findsOneWidget);
   });
 
-  testWidgets(
-    "Home page is shown when auto-init postSignInVerification succeeds",
-    (tester) async {
-      await pumpContext(
-        tester,
-        (_) => SignInPage(
-          info: SignInPageInfo(
-            postSignInVerification: () => Future.value(null),
-          ),
-          homeBuilder: (_) => Text("HOME"),
-        ),
-      );
-      await tester.pump();
-
-      authController.add(MockUser());
-      await tester.pumpAndSettle();
-
-      expect(find.text("HOME"), findsOneWidget);
-      verifyNever(managers.authManager.signOut());
-    },
-  );
-
-  testWidgets("Auto-init signs out when postSignInVerification fails", (
-    tester,
-  ) async {
-    when(managers.authManager.signOut()).thenAnswer((_) {
+  testWidgets("Auto-init error is shown on the sign in form", (tester) async {
+    stubVerifyCurrentUser((_) async {
       authController.add(null);
-      return Future.value();
+      return "auto-init-error";
     });
-
-    await pumpContext(
-      tester,
-      (_) => SignInPage(
-        info: SignInPageInfo(
-          postSignInVerification: () => Future.value("auto-init-error"),
-        ),
-        homeBuilder: (_) => Text("HOME"),
-      ),
-    );
+    await pumpSignInPage(tester);
     await tester.pump();
 
     authController.add(MockUser());
     await tester.pumpAndSettle();
 
-    verify(managers.authManager.signOut()).called(1);
+    expect(find.text("auto-init-error"), findsOneWidget);
     expect(find.text("HOME"), findsNothing);
   });
 
-  testWidgets(
-    "Auto-init signs out when postSignInVerification throws an exception",
-    (tester) async {
-      when(managers.authManager.signOut()).thenAnswer((_) {
-        authController.add(null);
-        return Future.value();
-      });
-
-      await pumpContext(
-        tester,
-        (_) => SignInPage(
-          info: SignInPageInfo(
-            postSignInVerification: () =>
-                throw Exception("auto-init-exception"),
-          ),
-          homeBuilder: (_) => Text("HOME"),
-        ),
-      );
-      await tester.pump();
-
-      authController.add(MockUser());
-      await tester.pumpAndSettle();
-
-      verify(managers.authManager.signOut()).called(1);
-      expect(find.text("HOME"), findsNothing);
-    },
-  );
-
-  testWidgets(
-    "Auto-init signs out and swallows a FirebaseAuthException internal-error"
-    " from postSignInVerification",
-    (tester) async {
-      when(managers.authManager.signOut()).thenAnswer((_) {
-        authController.add(null);
-        return Future.value();
-      });
-
-      await pumpContext(
-        tester,
-        (_) => SignInPage(
-          info: SignInPageInfo(
-            postSignInVerification: () =>
-                throw FirebaseAuthException(code: "internal-error"),
-          ),
-          homeBuilder: (_) => Text("HOME"),
-        ),
-      );
-      await tester.pump();
-
-      final prints = await capturePrints(() async {
-        authController.add(MockUser());
-        await tester.pumpAndSettle();
-      });
-
-      expect(prints, isEmpty);
-      expect(find.text(L10n.get.lib.signInPageErrorGeneric), findsOneWidget);
-      verify(managers.authManager.signOut()).called(1);
-      expect(find.text("HOME"), findsNothing);
-    },
-  );
-
-  testWidgets(
-    "Auto-init shows a network error without logging network-request-failed",
-    (tester) async {
-      when(managers.authManager.signOut()).thenAnswer((_) {
-        authController.add(null);
-        return Future.value();
-      });
-
-      await pumpContext(
-        tester,
-        (_) => SignInPage(
-          info: SignInPageInfo(
-            postSignInVerification: () =>
-                throw FirebaseAuthException(code: "network-request-failed"),
-          ),
-          homeBuilder: (_) => Text("HOME"),
-        ),
-      );
-      await tester.pump();
-
-      final prints = await capturePrints(() async {
-        authController.add(MockUser());
-        await tester.pumpAndSettle();
-      });
-
-      expect(prints, isEmpty);
-      expect(
-        find.text(L10n.get.lib.signInPageErrorNetworkFailed),
-        findsOneWidget,
-      );
-      verify(managers.authManager.signOut()).called(1);
-    },
-  );
-
-  testWidgets("Auto-init does not call postSignInVerification twice", (
-    tester,
-  ) async {
-    var callCount = 0;
-    await pumpContext(
-      tester,
-      (_) => SignInPage(
-        info: SignInPageInfo(
-          postSignInVerification: () {
-            callCount++;
-            return Future.delayed(const Duration(seconds: 1), () => null);
-          },
-        ),
-        homeBuilder: (_) => Text("HOME"),
-      ),
+  testWidgets("Auto-init does not verify the user twice", (tester) async {
+    stubVerifyCurrentUser(
+      (_) => Future.delayed(const Duration(seconds: 1), () => null),
     );
+    await pumpSignInPage(tester);
     await tester.pump();
 
     authController.add(MockUser());
     await tester.pump();
     await tester.pump();
 
-    expect(callCount, 1);
+    verify(managers.authManager.verifyCurrentUser(any)).called(1);
     await tester.pumpAndSettle(const Duration(seconds: 1));
   });
 
   testWidgets("Auto-init is re-triggered after sign out and re-auth", (
     tester,
   ) async {
-    var callCount = 0;
-    await pumpContext(
-      tester,
-      (_) => SignInPage(
-        info: SignInPageInfo(
-          postSignInVerification: () {
-            callCount++;
-            return Future.value(null);
-          },
-        ),
-        homeBuilder: (_) => Text("HOME"),
-      ),
-    );
+    await pumpSignInPage(tester);
     await tester.pump();
 
     authController.add(MockUser());
     await tester.pumpAndSettle();
-    expect(callCount, 1);
+    verify(managers.authManager.verifyCurrentUser(any)).called(1);
 
     authController.add(null);
     await tester.pumpAndSettle();
 
     authController.add(MockUser());
     await tester.pumpAndSettle();
-    expect(callCount, 2);
+    verify(managers.authManager.verifyCurrentUser(any)).called(1);
     expect(find.text("HOME"), findsOneWidget);
   });
 
   testWidgets("Auto-init does not run when currentUser is already null", (
     tester,
   ) async {
-    var verificationCalled = false;
-    await pumpContext(
-      tester,
-      (_) => SignInPage(
-        info: SignInPageInfo(
-          postSignInVerification: () {
-            verificationCalled = true;
-            return Future.value(null);
-          },
-        ),
-        homeBuilder: (_) => Text("HOME"),
-      ),
-    );
+    await pumpSignInPage(tester);
     await tester.pump();
 
     when(managers.firebaseAuthWrapper.currentUser).thenReturn(null);
     authController.add(MockUser());
     await tester.pumpAndSettle();
 
-    expect(verificationCalled, isFalse);
+    verifyNever(managers.authManager.verifyCurrentUser(any));
     expect(find.text("HOME"), findsNothing);
   });
 
-  testWidgets("Post sign in verification fails", (tester) async {
-    await pumpNotSignedIn(
-      tester,
-      SignInPageInfo(
-        postSignInVerification: () => Future.value("post-sign-in-error"),
-      ),
-      "H",
-    );
+  testWidgets("Sign in error is shown", (tester) async {
+    await pumpNotSignedIn(tester, SignInPageInfo(), "HOME");
     await enterEmailAndPassword(tester);
 
-    // Sign in.
-    stubSignIn(
-      (_) => Future.delayed(
-        const Duration(seconds: 1),
-        () => MockUserCredential(),
-      ),
-    );
+    stubSignIn((_) async => "sign-in-error");
     await tester.tap(find.byType(Button));
-    await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
 
-    expect(find.text("post-sign-in-error"), findsOneWidget);
-    expect(find.text("H"), findsNothing);
-    verify(managers.authManager.signOut()).called(1);
-  });
-
-  testWidgets("Post sign in verification throws exception", (tester) async {
-    await pumpNotSignedIn(
-      tester,
-      SignInPageInfo(
-        postSignInVerification: () => throw Exception("post-sign-in-exception"),
-      ),
-      "H",
-    );
-    await enterEmailAndPassword(tester);
-
-    // Sign in.
-    stubSignIn(
-      (_) => Future.delayed(
-        const Duration(seconds: 1),
-        () => MockUserCredential(),
-      ),
-    );
-    await tester.tap(find.byType(Button));
-    await tester.pumpAndSettle(const Duration(seconds: 1));
-
-    expect(find.text(L10n.get.lib.signInPageErrorGeneric), findsOneWidget);
-    expect(find.text("H"), findsNothing);
-    verify(managers.authManager.signOut()).called(1);
-  });
-
-  testWidgets("Post sign in verification swallows a FirebaseAuthException"
-      " internal-error", (tester) async {
-    await pumpNotSignedIn(
-      tester,
-      SignInPageInfo(
-        postSignInVerification: () =>
-            throw FirebaseAuthException(code: "internal-error"),
-      ),
-      "H",
-    );
-    await enterEmailAndPassword(tester);
-
-    // Sign in.
-    stubSignIn(
-      (_) => Future.delayed(
-        const Duration(seconds: 1),
-        () => MockUserCredential(),
-      ),
-    );
-    final prints = await capturePrints(() async {
-      await tester.tap(find.byType(Button));
-      await tester.pumpAndSettle(const Duration(seconds: 1));
-    });
-
-    expect(prints, isEmpty);
-    expect(find.text(L10n.get.lib.signInPageErrorGeneric), findsOneWidget);
-    expect(find.text("H"), findsNothing);
-    verify(managers.authManager.signOut()).called(1);
-  });
-
-  testWidgets("Post sign in verification succeeds", (tester) async {
-    await pumpNotSignedIn(
-      tester,
-      SignInPageInfo(postSignInVerification: () => Future.value(null)),
-      "HOME",
-    );
-    await enterEmailAndPassword(tester);
-
-    // Sign in.
-    stubSignIn(
-      (_) => Future.delayed(
-        const Duration(seconds: 1),
-        () => MockUserCredential(),
-      ),
-    );
-    await tester.tap(find.byType(Button));
-    await tester.pumpAndSettle(const Duration(seconds: 1));
-
+    expect(findFirst<Button>(tester).onPressed, isNotNull);
+    expect(find.byType(Loading), findsNothing);
+    expect(find.text("sign-in-error"), findsOneWidget);
+    expect(find.text("P4ssw0rd!"), findsOneWidget);
     expect(find.text("HOME"), findsNothing);
-    verifyNever(managers.authManager.signOut());
+  });
+
+  testWidgets("Sign in passes along the input and clears the password", (
+    tester,
+  ) async {
+    Future<String?> verification() => Future.value(null);
+    await pumpNotSignedIn(
+      tester,
+      SignInPageInfo(postSignInVerification: verification),
+    );
+    await enterEmailAndPassword(tester);
+
+    await tester.tap(find.byType(Button));
+    await tester.pumpAndSettle();
+
+    verify(
+      managers.authManager.signIn(
+        email: "test@test.com",
+        password: "P4ssw0rd!",
+        verification: verification,
+      ),
+    ).called(1);
+    expect(find.text("P4ssw0rd!"), findsNothing);
   });
 
   testWidgets("Reset password button is visible", (tester) async {
@@ -1012,27 +589,5 @@ void main() {
     await openResetPasswordDialog(tester);
     await tapAndSettle(tester, find.widgetWithText(TextButton, "Cancel"));
     expect(find.byType(AlertDialog), findsNothing);
-  });
-
-  testWidgets("Post sign in verification is not called when sign in fails", (
-    tester,
-  ) async {
-    var verificationCalled = false;
-    await pumpNotSignedIn(
-      tester,
-      SignInPageInfo(
-        postSignInVerification: () {
-          verificationCalled = true;
-          return Future.value(null);
-        },
-      ),
-    );
-    await enterEmailAndPassword(tester);
-
-    stubSignIn((_) => throw FirebaseAuthException(code: "invalid-email"));
-    await tester.tap(find.byType(Button));
-    await tester.pump();
-
-    expect(verificationCalled, isFalse);
   });
 }

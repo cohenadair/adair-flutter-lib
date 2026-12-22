@@ -116,6 +116,14 @@ class StubbedManagers {
 
     authManager = MockAuthManager();
     when(authManager.signOut()).thenAnswer((_) async {});
+    when(
+      authManager.signIn(
+        email: anyNamed("email"),
+        password: anyNamed("password"),
+        verification: anyNamed("verification"),
+      ),
+    ).thenAnswer((_) async => null);
+    when(authManager.verifyCurrentUser(any)).thenAnswer((_) async => null);
     AuthManager.set(authManager);
 
     contactInfoManager = MockContactInfoManager();
