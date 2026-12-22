@@ -33,7 +33,7 @@ class NameValidator implements Validator {
   /// If non-null, input equal to [oldName] is considered valid.
   final String? oldName;
 
-  final StringCallback? nameExistsMessage;
+  final String? nameExistsMessage;
   final bool Function(String)? nameExists;
 
   NameValidator({this.nameExistsMessage, this.nameExists, this.oldName})
@@ -51,7 +51,7 @@ class NameValidator implements Validator {
     } else if (isEmpty(newName)) {
       return (_) => L10n.get.lib.inputGenericRequired;
     } else if (nameExists != null && nameExists!(newName!)) {
-      return nameExistsMessage;
+      return (_) => nameExistsMessage!;
     } else {
       return null;
     }

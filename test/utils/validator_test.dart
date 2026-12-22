@@ -29,7 +29,7 @@ void main() {
       expect(
         NameValidator(
           nameExists: (_) => false,
-          nameExistsMessage: (_) => "Message",
+          nameExistsMessage: "Message",
         ).run(context, "Test"),
         isNull,
       );
@@ -40,7 +40,7 @@ void main() {
       expect(
         NameValidator(
           nameExists: (_) => false,
-          nameExistsMessage: (_) => "Message",
+          nameExistsMessage: "Message",
           oldName: "Test",
         ).run(context, "Test"),
         isNull,
@@ -52,14 +52,14 @@ void main() {
       expect(
         NameValidator(
           nameExists: (_) => false,
-          nameExistsMessage: (_) => "Message",
+          nameExistsMessage: "Message",
         ).run(context, "")!(context),
         "Required",
       );
       expect(
         NameValidator(
           nameExists: (_) => false,
-          nameExistsMessage: (_) => "Message",
+          nameExistsMessage: "Message",
         ).run(context, null)!(context),
         "Required",
       );
@@ -70,7 +70,7 @@ void main() {
       expect(
         NameValidator(
           nameExists: (_) => true,
-          nameExistsMessage: (_) => "Exists",
+          nameExistsMessage: "Exists",
         ).run(context, "Test")!(context),
         "Exists",
       );
@@ -81,7 +81,7 @@ void main() {
       expect(
         NameValidator(
           nameExists: (_) => false,
-          nameExistsMessage: (_) => "Exists",
+          nameExistsMessage: "Exists",
           oldName: "Test",
         ).run(context, "Test 2"),
         isNull,
