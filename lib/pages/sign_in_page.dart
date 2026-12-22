@@ -204,31 +204,6 @@ class _SignInPageState extends State<SignInPage> {
       _emailController.editingController.text.isNotEmpty &&
       _passwordController.editingController.text.isNotEmpty;
 
-  /// Runs [SignInPageInfo.postSignInVerification] and returns the error to
-  /// show the user, or an empty string on success.
-  Future<String> _runPostSignInVerification() async {
-    try {
-      return await widget.info.postSignInVerification?.call() ?? "";
-    } on FirebaseAuthException catch (e) {
-      if (e.code == "internal-error") {
-        // A generic SDK-level catch-all that clears itself on retry and
-        // carries no diagnostic value beyond what the code already says, so
-        // there's nothing useful to log.
-        return L10n.get.lib.signInPageErrorGeneric;
-      }
-      if (e.code == "network-request-failed") {
-        // The device is offline or the connection dropped. Expected, and
-        // not something the app can fix, so it isn't logged.
-        return L10n.get.lib.signInPageErrorNetworkFailed;
-      }
-      _log.e(e, reason: "Post-sign in verification");
-      return L10n.get.lib.signInPageErrorGeneric;
-    } catch (e, stackTrace) {
-      _log.e(e, stackTrace: stackTrace, reason: "Post-sign in verification");
-      return L10n.get.lib.signInPageErrorGeneric;
-    }
-  }
-
   Future<void> _initForCurrentUser() async {
     if (_isInitializing || _isInitialized) {
       return;
@@ -236,9 +211,9 @@ class _SignInPageState extends State<SignInPage> {
 
     // The auth state stream can deliver a stale "signed in" snapshot after
     // the user has already been signed out (e.g. by a failed
-    // postSignInVerification in _signIn). There's nothing to verify in that
-    // case, so bail out rather than re-running verification against a user
-    // who is no longer signed in.
+    // AuthManager.signIn). There's nothing to verify in that case, so bail
+    // out rather than re-running verification against a user who is no longer
+    // signed in.
     if (FirebaseAuthWrapper.get.currentUser == null) {
       return;
     }
@@ -248,11 +223,9 @@ class _SignInPageState extends State<SignInPage> {
       _error = "";
     });
 
-    final error = await _runPostSignInVerification();
-
-    if (error.isNotEmpty) {
-      await AuthManager.get.signOut();
-    }
+    final error = await AuthManager.get.verifyCurrentUser(
+      widget.info.postSignInVerification,
+    );
 
     if (!mounted) {
       return;
@@ -260,37 +233,22 @@ class _SignInPageState extends State<SignInPage> {
 
     setState(() {
       _isInitializing = false;
-      _isInitialized = error.isEmpty;
-      _error = error;
+      _isInitialized = error == null;
+      _error = error ?? "";
     });
   }
 
-  // TODO: #26 - Move the sign-in flow (sign in, run postSignInVerification, and
-  // sign out on failure) to AuthManager, leaving only UI state here.
   Future<void> _signIn() async {
     setState(() {
       _isSigningIn = true;
       _error = "";
     });
 
-    var error = "";
-    try {
-      await FirebaseAuthWrapper.get.signInWithEmailAndPassword(
-        email: _emailController.editingController.text,
-        password: _passwordController.editingController.text,
-      );
-    } on FirebaseAuthException catch (e) {
-      error = _errorMessage(e.code);
-    }
-
-    if (error.isEmpty) {
-      error = await _runPostSignInVerification();
-    }
-
-    // Something bad happened. Make sure we're signed out.
-    if (error.isNotEmpty) {
-      await AuthManager.get.signOut();
-    }
+    final error = await AuthManager.get.signIn(
+      email: _emailController.editingController.text,
+      password: _passwordController.editingController.text,
+      verification: widget.info.postSignInVerification,
+    );
 
     if (!mounted) {
       return;
@@ -298,8 +256,8 @@ class _SignInPageState extends State<SignInPage> {
 
     setState(() {
       _isSigningIn = false;
-      _isInitialized = error.isEmpty;
-      _error = error;
+      _isInitialized = error == null;
+      _error = error ?? "";
 
       // Clear password field on successful sign in so it must be re-entered
       // when the user signs out.
@@ -307,34 +265,6 @@ class _SignInPageState extends State<SignInPage> {
         _passwordController.clearText();
       }
     });
-  }
-
-  // TODO: Should probably only handle common errors here, and the generic
-  //  "unknown" text is enough for uncommon ones.
-  String _errorMessage(String code) {
-    // Possible codes: https://pub.dev/documentation/firebase_auth/latest/firebase_auth/FirebaseAuth/signInWithEmailAndPassword.html
-    switch (code) {
-      case "invalid-email":
-        return L10n.get.lib.signInPageErrorInvalidEmail;
-      case "user-disabled":
-        return L10n.get.lib.signInPageErrorUserDisabled;
-      case "user-not-found":
-        return L10n.get.lib.signInPageErrorUserNotFound;
-      case "too-many-requests":
-        return L10n.get.lib.signInPageErrorTooManyRequests;
-      case "user-token-expired":
-        return L10n.get.lib.signInPageErrorTokenExpired;
-      case "network-request-failed":
-        return L10n.get.lib.signInPageErrorNetworkFailed;
-      case "INVALID_LOGIN_CREDENTIALS":
-      case "invalid-credential":
-      case "wrong-password":
-        return L10n.get.lib.signInPageErrorInvalidCredentials;
-      case "operation-not-allowed":
-        return L10n.get.lib.signInPageErrorOperationNotAllowed;
-      default:
-        return L10n.get.lib.inputUnknownError(code);
-    }
   }
 }
 

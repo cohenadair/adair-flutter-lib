@@ -683,6 +683,32 @@ class MockAuthManager extends _i1.Mock implements _i30.AuthManager {
   );
 
   @override
+  _i8.Future<String?> signIn({
+    required String? email,
+    required String? password,
+    _i8.Future<String?> Function()? verification,
+  }) =>
+      (super.noSuchMethod(
+            Invocation.method(#signIn, [], {
+              #email: email,
+              #password: password,
+              #verification: verification,
+            }),
+            returnValue: _i8.Future<String?>.value(),
+          )
+          as _i8.Future<String?>);
+
+  @override
+  _i8.Future<String?> verifyCurrentUser(
+    _i8.Future<String?> Function()? verification,
+  ) =>
+      (super.noSuchMethod(
+            Invocation.method(#verifyCurrentUser, [verification]),
+            returnValue: _i8.Future<String?>.value(),
+          )
+          as _i8.Future<String?>);
+
+  @override
   _i8.Future<void> signOut() =>
       (super.noSuchMethod(
             Invocation.method(#signOut, []),
