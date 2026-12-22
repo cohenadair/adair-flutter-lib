@@ -8,25 +8,25 @@ void main() {
   });
 
   test("appName is set", () {
-    AdairFlutterLibAppConfig.get.init(appName: () => "Test App");
-    expect(AdairFlutterLibAppConfig.get.appName(), "Test App");
+    AdairFlutterLibAppConfig.get.init(appName: "Test App");
+    expect(AdairFlutterLibAppConfig.get.appName, "Test App");
   });
 
   test("companyName is null when not provided", () {
-    AdairFlutterLibAppConfig.get.init(appName: () => "Test App");
+    AdairFlutterLibAppConfig.get.init(appName: "Test App");
     expect(AdairFlutterLibAppConfig.get.companyName, isNull);
   });
 
   test("companyName is set when provided", () {
     AdairFlutterLibAppConfig.get.init(
-      appName: () => "Test App",
-      companyName: () => "Test Corp",
+      appName: "Test App",
+      companyName: "Test Corp",
     );
-    expect(AdairFlutterLibAppConfig.get.companyName!(), "Test Corp");
+    expect(AdairFlutterLibAppConfig.get.companyName, "Test Corp");
   });
 
   test("signInLogo throws when not provided", () {
-    AdairFlutterLibAppConfig.get.init(appName: () => "Test App");
+    AdairFlutterLibAppConfig.get.init(appName: "Test App");
     expect(
       () => AdairFlutterLibAppConfig.get.signInLogo,
       throwsA(isA<AssertionError>()),
@@ -35,14 +35,14 @@ void main() {
 
   test("signInLogo is set when provided", () {
     AdairFlutterLibAppConfig.get.init(
-      appName: () => "Test App",
+      appName: "Test App",
       signInLogo: "assets/sign_in.svg",
     );
     expect(AdairFlutterLibAppConfig.get.signInLogo, "assets/sign_in.svg");
   });
 
   test("landingLogo throws when not provided", () {
-    AdairFlutterLibAppConfig.get.init(appName: () => "Test App");
+    AdairFlutterLibAppConfig.get.init(appName: "Test App");
     expect(
       () => AdairFlutterLibAppConfig.get.landingLogo,
       throwsA(isA<AssertionError>()),
@@ -51,14 +51,14 @@ void main() {
 
   test("landingLogo is set when provided", () {
     AdairFlutterLibAppConfig.get.init(
-      appName: () => "Test App",
+      appName: "Test App",
       landingLogo: "assets/landing.svg",
     );
     expect(AdairFlutterLibAppConfig.get.landingLogo, "assets/landing.svg");
   });
 
   test("proLogo throws when not provided", () {
-    AdairFlutterLibAppConfig.get.init(appName: () => "Test App");
+    AdairFlutterLibAppConfig.get.init(appName: "Test App");
     expect(
       () => AdairFlutterLibAppConfig.get.proLogo,
       throwsA(isA<AssertionError>()),
@@ -67,21 +67,21 @@ void main() {
 
   test("proLogo is set when provided", () {
     AdairFlutterLibAppConfig.get.init(
-      appName: () => "Test App",
+      appName: "Test App",
       proLogo: "assets/pro.svg",
     );
     expect(AdairFlutterLibAppConfig.get.proLogo, "assets/pro.svg");
   });
 
   test("colorAppTheme defaults to Colors.pink when not provided", () {
-    AdairFlutterLibAppConfig.get.init(appName: () => "Test App");
+    AdairFlutterLibAppConfig.get.init(appName: "Test App");
     // ignore: deprecated_member_use
     expect(AdairFlutterLibAppConfig.get.colorAppTheme, Colors.pink);
   });
 
   test("colorAppTheme is set when provided", () {
     AdairFlutterLibAppConfig.get.init(
-      appName: () => "Test App",
+      appName: "Test App",
       // ignore: deprecated_member_use
       colorAppTheme: Colors.blue,
     );
@@ -90,7 +90,7 @@ void main() {
   });
 
   test("colorAppBarContent defaults to white when not provided", () {
-    AdairFlutterLibAppConfig.get.init(appName: () => "Test App");
+    AdairFlutterLibAppConfig.get.init(appName: "Test App");
     expect(AdairFlutterLibAppConfig.get.colorAppBarContent(true), Colors.white);
     expect(
       AdairFlutterLibAppConfig.get.colorAppBarContent(false),
@@ -100,7 +100,7 @@ void main() {
 
   test("colorAppBarContent is set when provided", () {
     AdairFlutterLibAppConfig.get.init(
-      appName: () => "Test App",
+      appName: "Test App",
       colorAppBarContent: (isDark) => isDark ? Colors.black : Colors.white,
     );
     expect(AdairFlutterLibAppConfig.get.colorAppBarContent(true), Colors.black);
@@ -111,13 +111,13 @@ void main() {
   });
 
   test("themeMode defaults to ThemeMode.system when not provided", () {
-    AdairFlutterLibAppConfig.get.init(appName: () => "Test App");
+    AdairFlutterLibAppConfig.get.init(appName: "Test App");
     expect(AdairFlutterLibAppConfig.get.themeMode(), ThemeMode.system);
   });
 
   test("themeMode is set when provided", () {
     AdairFlutterLibAppConfig.get.init(
-      appName: () => "Test App",
+      appName: "Test App",
       themeMode: () => ThemeMode.dark,
     );
     expect(AdairFlutterLibAppConfig.get.themeMode(), ThemeMode.dark);

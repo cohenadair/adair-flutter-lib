@@ -318,7 +318,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
     }
 
     var result = await EmailManager.get.send(
-      appName: AdairFlutterLibAppConfig.get.appName(),
+      appName: AdairFlutterLibAppConfig.get.appName,
       replyToEmail: email ?? "",
       replyToName: name ?? "",
       subject: subject,
@@ -422,7 +422,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
       return [];
     }
 
-    var appName = AdairFlutterLibAppConfig.get.appName().replaceAll(
+    var appName = AdairFlutterLibAppConfig.get.appName.replaceAll(
       RegExp(r"\W"),
       "",
     );

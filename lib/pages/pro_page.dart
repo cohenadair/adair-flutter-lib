@@ -58,9 +58,7 @@ class ProPageState extends State<ProPage> {
       Container(height: paddingDefault),
       _buildLogo(),
       Text(
-        L10n.get.lib.proPageUpgradeTitle(
-          AdairFlutterLibAppConfig.get.appName(),
-        ),
+        L10n.get.lib.proPageUpgradeTitle(AdairFlutterLibAppConfig.get.appName),
         style: styleTitle2(context),
         textAlign: TextAlign.center,
       ),

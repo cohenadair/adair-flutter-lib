@@ -85,9 +85,7 @@ class _AdairFlutterLibAppState extends State<AdairFlutterLibApp> {
     return MaterialApp(
       onGenerateTitle: (context) {
         Root.get.buildContext = context;
-        // TODO: Init AdairFlutterLibAppConfig here so context is available. Possibly pass
-        //  AdairFlutterLibAppConfig fields to AdairFlutterLibApp.
-        return AdairFlutterLibAppConfig.get.appName();
+        return AdairFlutterLibAppConfig.get.appName;
       },
       theme: widget.theme,
       darkTheme: widget.darkTheme,
