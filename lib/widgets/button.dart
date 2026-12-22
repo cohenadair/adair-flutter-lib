@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-// TODO: This widget is probably no longer needed, since with M3 we'll no longer
+// TODO: https://github.com/cohenadair/anglers-log/issues/920
+//  This widget is probably no longer needed, since with M3 we'll no longer
 //  be using uppercase text buttons. This should be removed and replaced with
 //  direct uses of the Flutter button widgets.
 @Deprecated(
