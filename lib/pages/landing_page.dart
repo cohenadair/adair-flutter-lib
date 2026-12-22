@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
@@ -34,7 +34,10 @@ class LandingPage extends StatelessWidget {
   Widget _buildLogo() {
     return Align(
       alignment: Alignment(_iconHorizontalAlignment, _iconVerticalAlignment),
-      child: TintedSvgPicture(AppConfig.get.landingLogo, maxHeight: _iconSize),
+      child: TintedSvgPicture(
+        AdairFlutterLibAppConfig.get.landingLogo,
+        maxHeight: _iconSize,
+      ),
     );
   }
 
@@ -46,7 +49,9 @@ class LandingPage extends StatelessWidget {
         child: Padding(
           padding: insetsDefault,
           child: ErrorText(
-            error: L10n.get.lib.landingPageInitError(AppConfig.get.appName()),
+            error: L10n.get.lib.landingPageInitError(
+              AdairFlutterLibAppConfig.get.appName(),
+            ),
             textAlign: TextAlign.center,
           ),
         ),
@@ -55,7 +60,7 @@ class LandingPage extends StatelessWidget {
   }
 
   Widget _buildCompanyName() {
-    final name = AppConfig.get.companyName?.call();
+    final name = AdairFlutterLibAppConfig.get.companyName?.call();
 
     return EmptyOr(
       isShowing: isNotEmpty(name),

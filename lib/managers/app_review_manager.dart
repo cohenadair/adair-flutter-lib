@@ -41,7 +41,7 @@ class AppReviewManager extends Manager {
   }
 
   /// Configures app-specific behavior. Should be called once, synchronously,
-  /// during app startup (e.g. alongside `AppConfig.get.init(...)`), before
+  /// during app startup (e.g. alongside `AdairFlutterLibAppConfig.get.init(...)`), before
   /// [init] runs as part of the `AdairFlutterLibApp` managers list. If never
   /// called, a default threshold of [_defaultEventThreshold] is used.
   void configure({required int eventThreshold}) {

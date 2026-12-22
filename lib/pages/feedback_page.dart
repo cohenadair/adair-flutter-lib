@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/contact_info_manager.dart';
 import 'package:adair_flutter_lib/managers/email_manager.dart';
@@ -318,7 +318,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
     }
 
     var result = await EmailManager.get.send(
-      appName: AppConfig.get.appName(),
+      appName: AdairFlutterLibAppConfig.get.appName(),
       replyToEmail: email ?? "",
       replyToName: name ?? "",
       subject: subject,
@@ -422,7 +422,10 @@ class _FeedbackPageState extends State<FeedbackPage> {
       return [];
     }
 
-    var appName = AppConfig.get.appName().replaceAll(RegExp(r"\W"), "");
+    var appName = AdairFlutterLibAppConfig.get.appName().replaceAll(
+      RegExp(r"\W"),
+      "",
+    );
     var idSuffix = userId.length > _userIdSuffixLength
         ? userId.substring(userId.length - _userIdSuffixLength)
         : userId;

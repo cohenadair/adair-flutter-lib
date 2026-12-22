@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/widgets/chip_button.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -49,7 +49,7 @@ void main() {
     );
     expect(
       findFirst<ActionChip>(tester).backgroundColor,
-      AppConfig.get.colorAppTheme,
+      AdairFlutterLibAppConfig.get.colorAppTheme,
     );
   });
 

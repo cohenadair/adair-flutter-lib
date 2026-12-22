@@ -10,7 +10,7 @@ import 'dart:typed_data' as _i68;
 import 'dart:ui' as _i3;
 
 import 'package:adair_flutter_lib/adair_flutter_lib.dart' as _i23;
-import 'package:adair_flutter_lib/app_config.dart' as _i27;
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart' as _i27;
 import 'package:adair_flutter_lib/managers/app_review_manager.dart' as _i29;
 import 'package:adair_flutter_lib/managers/auth_manager.dart' as _i30;
 import 'package:adair_flutter_lib/managers/contact_info_manager.dart' as _i33;
@@ -471,11 +471,12 @@ class MockAppCheckWrapper extends _i1.Mock implements _i25.AppCheckWrapper {
           as _i8.Future<void>);
 }
 
-/// A class which mocks [AppConfig].
+/// A class which mocks [AdairFlutterLibAppConfig].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockAppConfig extends _i1.Mock implements _i27.AppConfig {
-  MockAppConfig() {
+class MockAdairFlutterLibAppConfig extends _i1.Mock
+    implements _i27.AdairFlutterLibAppConfig {
+  MockAdairFlutterLibAppConfig() {
     _i1.throwOnMissingStub(this);
   }
 

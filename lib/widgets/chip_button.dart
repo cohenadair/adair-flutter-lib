@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:quiver/strings.dart';
 
-import '../app_config.dart';
+import '../adair_flutter_lib_app_config.dart';
 import '../res/style.dart';
 
 /// An [ActionChip] wrapper.
@@ -37,8 +37,10 @@ class ChipButton extends StatelessWidget {
           fontWeight: fontWeightBold,
         ),
       ),
-      backgroundColor: backgroundColor ?? AppConfig.get.colorAppTheme,
-      disabledColor: backgroundColor ?? AppConfig.get.colorAppTheme,
+      backgroundColor:
+          backgroundColor ?? AdairFlutterLibAppConfig.get.colorAppTheme,
+      disabledColor:
+          backgroundColor ?? AdairFlutterLibAppConfig.get.colorAppTheme,
       pressElevation: 1,
       onPressed: onPressed,
     );

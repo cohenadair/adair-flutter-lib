@@ -6,7 +6,7 @@ import 'package:adair_flutter_lib/widgets/plain_splash_screen.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../app_config.dart';
+import '../adair_flutter_lib_app_config.dart';
 import '../l10n/gen/adair_flutter_lib_localizations.dart';
 import '../pages/sign_in_page.dart';
 import '../utils/root.dart';
@@ -85,9 +85,9 @@ class _AdairFlutterLibAppState extends State<AdairFlutterLibApp> {
     return MaterialApp(
       onGenerateTitle: (context) {
         Root.get.buildContext = context;
-        // TODO: Init AppConfig here so context is available. Possibly pass
-        //  AppConfig fields to AdairFlutterLibApp.
-        return AppConfig.get.appName();
+        // TODO: Init AdairFlutterLibAppConfig here so context is available. Possibly pass
+        //  AdairFlutterLibAppConfig fields to AdairFlutterLibApp.
+        return AdairFlutterLibAppConfig.get.appName();
       },
       theme: widget.theme,
       darkTheme: widget.darkTheme,

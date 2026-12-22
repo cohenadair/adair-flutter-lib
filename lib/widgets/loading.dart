@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quiver/strings.dart';
@@ -56,7 +56,9 @@ class Loading extends StatelessWidget {
       child: CircularProgressIndicator(
         strokeWidth: _strokeWidth,
         color: isAppBar
-            ? AppConfig.get.colorAppBarContent(context.isDarkTheme)
+            ? AdairFlutterLibAppConfig.get.colorAppBarContent(
+                context.isDarkTheme,
+              )
             : null,
       ),
     );

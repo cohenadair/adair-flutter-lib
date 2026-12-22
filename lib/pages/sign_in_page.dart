@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/auth_manager.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
@@ -134,7 +134,7 @@ class _SignInPageState extends State<SignInPage> {
       child:
           widget.info.logo ??
           TintedSvgPicture(
-            AppConfig.get.signInLogo,
+            AdairFlutterLibAppConfig.get.signInLogo,
             maxWidth: _logoMaxWidth,
             maxHeight: _logoMaxHeight,
           ),
@@ -265,7 +265,7 @@ class _SignInPageState extends State<SignInPage> {
     });
   }
 
-  // TODO: Move the sign-in flow (sign in, run postSignInVerification, and
+  // TODO: #26 - Move the sign-in flow (sign in, run postSignInVerification, and
   // sign out on failure) to AuthManager, leaving only UI state here.
   Future<void> _signIn() async {
     setState(() {
@@ -339,7 +339,7 @@ class _SignInPageState extends State<SignInPage> {
 }
 
 class SignInPageInfo {
-  /// If null, defaults to [AppConfig.signInLogo].
+  /// If null, defaults to [AdairFlutterLibAppConfig.signInLogo].
   final Widget? logo;
 
   /// Called after sign in, if not null. Return an error string to stop the

@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
@@ -47,7 +47,7 @@ class _MonthYearPickerState extends State<_MonthYearPicker> {
   }
 
   Color get _colorAppBarContent =>
-      AppConfig.get.colorAppBarContent(context.isDarkTheme);
+      AdairFlutterLibAppConfig.get.colorAppBarContent(context.isDarkTheme);
 
   @override
   Widget build(BuildContext context) {
