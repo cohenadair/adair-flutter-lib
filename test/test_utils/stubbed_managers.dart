@@ -95,8 +95,8 @@ class StubbedManagers {
     when(appConfig.signInLogo).thenReturn("assets/sign_in_logo.svg");
     when(appConfig.landingLogo).thenReturn("assets/landing_logo.svg");
     when(appConfig.proLogo).thenReturn("assets/pro_logo.svg");
-    when(appConfig.appName).thenReturn(() => "Test App");
-    when(appConfig.companyName).thenReturn(() => "Test, Inc.");
+    when(appConfig.appName).thenReturn("Test App");
+    when(appConfig.companyName).thenReturn("Test, Inc.");
     when(appConfig.themeMode).thenReturn(() => ThemeMode.system);
     when(appConfig.logPrefix).thenReturn("AL");
     AdairFlutterLibAppConfig.set(appConfig);

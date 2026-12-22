@@ -50,7 +50,7 @@ class LandingPage extends StatelessWidget {
           padding: insetsDefault,
           child: ErrorText(
             error: L10n.get.lib.landingPageInitError(
-              AdairFlutterLibAppConfig.get.appName(),
+              AdairFlutterLibAppConfig.get.appName,
             ),
             textAlign: TextAlign.center,
           ),
@@ -60,7 +60,7 @@ class LandingPage extends StatelessWidget {
   }
 
   Widget _buildCompanyName() {
-    final name = AdairFlutterLibAppConfig.get.companyName?.call();
+    final name = AdairFlutterLibAppConfig.get.companyName;
 
     return EmptyOr(
       isShowing: isNotEmpty(name),

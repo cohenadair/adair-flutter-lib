@@ -13,10 +13,8 @@ class AdairFlutterLibAppConfig {
 
   AdairFlutterLibAppConfig._();
 
-  // TODO: Don't need to be functions; names shouldn't be internationalized and
-  //  therefore, should not need Root.buildContext.
-  late final String Function() appName;
-  late final String Function()? companyName;
+  late final String appName;
+  late final String? companyName;
 
   // Per-context logo asset paths (SVGs), rendered via TintedSvgPicture. Null
   // when an app has no use for that context (e.g. pro-iq has no pro page).
@@ -45,8 +43,8 @@ class AdairFlutterLibAppConfig {
   /// Needs to be called while initializing the main Flutter app, likely in
   /// initState.
   void init({
-    required String Function() appName,
-    String Function()? companyName,
+    required String appName,
+    String? companyName,
     String? signInLogo,
     String? landingLogo,
     String? proLogo,

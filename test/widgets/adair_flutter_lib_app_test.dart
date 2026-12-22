@@ -38,7 +38,7 @@ void main() {
       AdairFlutterLibApp(homeBuilder: (_) => Text("Home")),
     );
     expect(Root.get.buildContext, isNotNull);
-    verify(managers.appConfig.appName()).called(1);
+    verify(managers.appConfig.appName).called(1);
   });
 
   testWidgets("Landing page is shown while managers initialize", (

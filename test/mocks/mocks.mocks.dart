@@ -481,13 +481,15 @@ class MockAdairFlutterLibAppConfig extends _i1.Mock
   }
 
   @override
-  String Function() get appName =>
+  String get appName =>
       (super.noSuchMethod(
             Invocation.getter(#appName),
-            returnValue: () =>
-                _i28.dummyValue<String>(this, Invocation.getter(#appName)),
+            returnValue: _i28.dummyValue<String>(
+              this,
+              Invocation.getter(#appName),
+            ),
           )
-          as String Function());
+          as String);
 
   @override
   _i2.MaterialColor get colorAppTheme =>
@@ -562,13 +564,13 @@ class MockAdairFlutterLibAppConfig extends _i1.Mock
           as String);
 
   @override
-  set appName(String Function()? value) => super.noSuchMethod(
+  set appName(String? value) => super.noSuchMethod(
     Invocation.setter(#appName, value),
     returnValueForMissingStub: null,
   );
 
   @override
-  set companyName(String Function()? value) => super.noSuchMethod(
+  set companyName(String? value) => super.noSuchMethod(
     Invocation.setter(#companyName, value),
     returnValueForMissingStub: null,
   );
@@ -599,8 +601,8 @@ class MockAdairFlutterLibAppConfig extends _i1.Mock
 
   @override
   void init({
-    required String Function()? appName,
-    String Function()? companyName,
+    required String? appName,
+    String? companyName,
     String? signInLogo,
     String? landingLogo,
     String? proLogo,

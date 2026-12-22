@@ -293,10 +293,7 @@ void main() {
   });
 
   test("Messages use the app's log prefix", () async {
-    AdairFlutterLibAppConfig.get.init(
-      appName: () => "Test",
-      logPrefix: "Test App",
-    );
+    AdairFlutterLibAppConfig.get.init(appName: "Test", logPrefix: "Test App");
     addTearDown(AdairFlutterLibAppConfig.reset);
 
     final statements = await capturePrintStatements(() {
