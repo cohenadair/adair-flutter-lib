@@ -4,8 +4,10 @@ import 'package:adair_flutter_lib/pages/landing_page.dart';
 import 'package:adair_flutter_lib/pages/sign_in_page.dart';
 import 'package:adair_flutter_lib/utils/root.dart';
 import 'package:adair_flutter_lib/widgets/adair_flutter_lib_app.dart';
+import 'package:adair_flutter_lib/widgets/async_builder.dart';
 import 'package:adair_flutter_lib/widgets/plain_splash_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mockito/mockito.dart';
@@ -16,6 +18,26 @@ import '../test_utils/stubbed_managers.dart';
 
 void main() {
   late StubbedManagers managers;
+
+  List<MethodCall> systemUiCalls(WidgetTester tester) {
+    final calls = <MethodCall>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method.startsWith("SystemChrome.setEnabledSystemUI")) {
+          calls.add(call);
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    return calls;
+  }
 
   setUp(() {
     managers = StubbedManagers.create();
@@ -147,5 +169,91 @@ void main() {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.detached);
     tester.binding.scheduleWarmUpFrame();
     expect(find.byType(LandingPage), findsNothing);
+  });
+
+  testWidgets("onInit runs after managers initialize", (tester) async {
+    when(managers.timeManager.init()).thenAnswer((_) => Future.value());
+
+    var didInit = false;
+    await tester.pumpWidget(
+      AdairFlutterLibApp(
+        managers: [managers.timeManager],
+        onInit: () async {
+          verify(managers.timeManager.init()).called(1);
+          didInit = true;
+        },
+        homeBuilder: (_) => Text("Home"),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(didInit, isTrue);
+    expect(find.text("Home"), findsOneWidget);
+  });
+
+  testWidgets("Custom loading and error widgets are shown", (tester) async {
+    await tester.pumpWidget(
+      AdairFlutterLibApp(
+        onInit: () => Future.error(Exception("Test")),
+        isInitErrorFatal: true,
+        loadingBuilder: (_) => Text("Loading"),
+        errorBuilder: (_) => Text("Error"),
+        homeBuilder: (_) => Text("Home"),
+      ),
+    );
+    expect(find.text("Loading"), findsOneWidget);
+    expect(find.byType(PlainSplashScreen), findsNothing);
+
+    await tester.pumpAndSettle();
+    expect(find.text("Error"), findsOneWidget);
+    expect(find.byType(LandingPage), findsNothing);
+    expect(find.text("Home"), findsNothing);
+    expect(findFirst<AsyncBuilder<void>>(tester).isErrorFatal, isTrue);
+  });
+
+  testWidgets("System UI is shown after init by default", (tester) async {
+    final calls = systemUiCalls(tester);
+    await tester.pumpWidget(
+      AdairFlutterLibApp(homeBuilder: (_) => Text("Home")),
+    );
+    await tester.pumpAndSettle();
+    expect(calls, isNotEmpty);
+  });
+
+  testWidgets("System UI is unchanged when showsSystemUiAfterInit is false", (
+    tester,
+  ) async {
+    final calls = systemUiCalls(tester);
+    await tester.pumpWidget(
+      AdairFlutterLibApp(
+        showsSystemUiAfterInit: false,
+        homeBuilder: (_) => Text("Home"),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(calls, isEmpty);
+  });
+
+  testWidgets("Locales default to US and Canadian English", (tester) async {
+    await tester.pumpWidget(
+      AdairFlutterLibApp(homeBuilder: (_) => Text("Home")),
+    );
+    expect(findFirst<MaterialApp>(tester).supportedLocales, [
+      Locale("en", "US"),
+      Locale("en", "CA"),
+    ]);
+  });
+
+  testWidgets("Locales can be overridden", (tester) async {
+    await tester.pumpWidget(
+      AdairFlutterLibApp(
+        supportedLocales: [Locale("en"), Locale("es")],
+        locale: Locale("es"),
+        homeBuilder: (_) => Text("Home"),
+      ),
+    );
+    final app = findFirst<MaterialApp>(tester);
+    expect(app.supportedLocales, [Locale("en"), Locale("es")]);
+    expect(app.locale, Locale("es"));
   });
 }

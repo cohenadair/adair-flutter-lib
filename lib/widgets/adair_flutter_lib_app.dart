@@ -19,6 +19,23 @@ class AdairFlutterLibApp extends StatefulWidget {
   /// each manager's [Manager.onSignOut], in this order.
   final List<Manager> managers;
 
+  /// Extra work to do before the app starts, run after all [managers] are
+  /// initialized. Errors are handled the same as those thrown by [managers].
+  final Future<void> Function()? onInit;
+
+  /// True if errors thrown while the app initializes are logged as fatal.
+  final bool isInitErrorFatal;
+
+  /// Shown while the app initializes. Defaults to [PlainSplashScreen].
+  final WidgetBuilder? loadingBuilder;
+
+  /// Shown if the app fails to initialize. Defaults to [LandingPage].
+  final WidgetBuilder? errorBuilder;
+
+  /// True if the system's status and navigation bars are shown once the app
+  /// has initialized, for apps that hide them while launching.
+  final bool showsSystemUiAfterInit;
+
   /// Non-null if user authentication using Firebase is required; null
   /// otherwise.
   final SignInPageInfo? signInPageInfo;
@@ -41,19 +58,27 @@ class AdairFlutterLibApp extends StatefulWidget {
   /// widgets localizations) are included automatically.
   final Iterable<LocalizationsDelegate> localizationsDelegates;
 
-  /// See [MaterialApp.supportedLocales]. US and Canadian English are included
-  /// automatically.
+  /// See [MaterialApp.supportedLocales]. Defaults to US and Canadian English.
   final Iterable<Locale> supportedLocales;
+
+  /// See [MaterialApp.locale].
+  final Locale? locale;
 
   const AdairFlutterLibApp({
     this.managers = const [],
+    this.onInit,
+    this.isInitErrorFatal = false,
+    this.loadingBuilder,
+    this.errorBuilder,
+    this.showsSystemUiAfterInit = true,
     this.signInPageInfo,
     this.theme,
     this.darkTheme,
     this.themeMode,
     required this.homeBuilder,
     this.localizationsDelegates = const [],
-    this.supportedLocales = const [],
+    this.supportedLocales = const [Locale("en", "US"), Locale("en", "CA")],
+    this.locale,
   });
 
   @override
@@ -68,6 +93,10 @@ class _AdairFlutterLibAppState extends State<AdairFlutterLibApp> {
     super.initState();
 
     _initAppFuture = _initApp();
+    if (!widget.showsSystemUiAfterInit) {
+      return;
+    }
+
     _initAppFuture
         .whenComplete(
           () => WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -96,8 +125,11 @@ class _AdairFlutterLibAppState extends State<AdairFlutterLibApp> {
           AsyncBuilder.future(
             future: _initAppFuture,
             errorReason: "Initializing app",
-            loadingBuilder: (_) => const PlainSplashScreen(),
-            errorBuilder: (_) => LandingPage(hasError: true),
+            isErrorFatal: widget.isInitErrorFatal,
+            loadingBuilder:
+                widget.loadingBuilder ?? (_) => const PlainSplashScreen(),
+            errorBuilder:
+                widget.errorBuilder ?? (_) => LandingPage(hasError: true),
             builder: (context, _) => _buildStartPage(context),
           ),
         ],
@@ -108,11 +140,8 @@ class _AdairFlutterLibAppState extends State<AdairFlutterLibApp> {
         ...GlobalMaterialLocalizations.delegates,
         ...widget.localizationsDelegates,
       ],
-      supportedLocales: [
-        Locale("en", "US"),
-        Locale("en", "CA"),
-        ...widget.supportedLocales,
-      ],
+      supportedLocales: widget.supportedLocales,
+      locale: widget.locale,
     );
   }
 
@@ -130,5 +159,6 @@ class _AdairFlutterLibAppState extends State<AdairFlutterLibApp> {
     for (var manager in widget.managers) {
       await manager.init();
     }
+    await widget.onInit?.call();
   }
 }
