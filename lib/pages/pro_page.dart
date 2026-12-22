@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/widgets/app_color_icon.dart';
@@ -58,7 +58,9 @@ class ProPageState extends State<ProPage> {
       Container(height: paddingDefault),
       _buildLogo(),
       Text(
-        L10n.get.lib.proPageUpgradeTitle(AppConfig.get.appName()),
+        L10n.get.lib.proPageUpgradeTitle(
+          AdairFlutterLibAppConfig.get.appName(),
+        ),
         style: styleTitle2(context),
         textAlign: TextAlign.center,
       ),
@@ -86,7 +88,7 @@ class ProPageState extends State<ProPage> {
                   padding: insetsTiny,
                   child: CloseButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    color: AppConfig.get.colorAppTheme,
+                    color: AdairFlutterLibAppConfig.get.colorAppTheme,
                   ),
                 ),
                 Padding(
@@ -106,7 +108,10 @@ class ProPageState extends State<ProPage> {
   Widget _buildLogo() {
     return Padding(
       padding: widget.logoPadding,
-      child: TintedSvgPicture(AppConfig.get.proLogo, maxHeight: _logoHeight),
+      child: TintedSvgPicture(
+        AdairFlutterLibAppConfig.get.proLogo,
+        maxHeight: _logoHeight,
+      ),
     );
   }
 

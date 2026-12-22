@@ -2,7 +2,7 @@ import 'package:adair_flutter_lib/res/style.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../app_config.dart';
+import '../adair_flutter_lib_app_config.dart';
 
 // TODO: https://github.com/cohenadair/anglers-log/issues/920
 //  There's not a ton of commonality here, and _elevatedButtonTheme
@@ -18,16 +18,16 @@ const useMaterial3 = false;
 class AdairFlutterLibTheme {
   static ThemeData light() =>
       ThemeData.light(useMaterial3: useMaterial3).copyWith(
-        primaryColor: AppConfig.get.colorAppTheme,
+        primaryColor: AdairFlutterLibAppConfig.get.colorAppTheme,
         colorScheme: ColorScheme.fromSwatch(
-          primarySwatch: AppConfig.get.colorAppTheme,
+          primarySwatch: AdairFlutterLibAppConfig.get.colorAppTheme,
         ).copyWith(error: Colors.red),
         elevatedButtonTheme: _elevatedButtonTheme(),
       );
 
   static ThemeData dark() =>
       ThemeData.dark(useMaterial3: useMaterial3).copyWith(
-        primaryColor: AppConfig.get.colorAppTheme,
+        primaryColor: AdairFlutterLibAppConfig.get.colorAppTheme,
         elevatedButtonTheme: _elevatedButtonTheme(),
       );
 
@@ -35,7 +35,7 @@ class AdairFlutterLibTheme {
       ElevatedButtonThemeData(
         style: ButtonStyle(
           backgroundColor: WidgetStateProperty<Color>.fromMap({
-            WidgetState.any: AppConfig.get.colorAppTheme,
+            WidgetState.any: AdairFlutterLibAppConfig.get.colorAppTheme,
           }),
         ),
       );
@@ -130,7 +130,7 @@ extension BuildContexts on BuildContext {
   // TODO: Can be replaced with
   //  `bool get isDarkTheme => Theme.of(this).brightness == Brightness.dark;`
   bool get isDarkTheme {
-    switch (AppConfig.get.themeMode()) {
+    switch (AdairFlutterLibAppConfig.get.themeMode()) {
       case ThemeMode.system:
         return MediaQuery.of(this).platformBrightness == Brightness.dark;
       case ThemeMode.light:

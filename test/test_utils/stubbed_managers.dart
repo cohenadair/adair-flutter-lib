@@ -1,5 +1,5 @@
 import 'package:adair_flutter_lib/adair_flutter_lib.dart';
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/managers/app_review_manager.dart';
 import 'package:adair_flutter_lib/managers/auth_manager.dart';
 import 'package:adair_flutter_lib/managers/contact_info_manager.dart';
@@ -44,7 +44,7 @@ import '../mocks/mocks.mocks.dart';
 
 class StubbedManagers {
   late final MockAdairFlutterLib adairFlutterLib;
-  late final MockAppConfig appConfig;
+  late final MockAdairFlutterLibAppConfig appConfig;
   late final MockAppReviewManager appReviewManager;
   late final MockAuthManager authManager;
   late final MockContactInfoManager contactInfoManager;
@@ -89,7 +89,7 @@ class StubbedManagers {
     when(adairFlutterLib.init()).thenAnswer((_) => Future.value());
     AdairFlutterLib.set(adairFlutterLib);
 
-    appConfig = MockAppConfig();
+    appConfig = MockAdairFlutterLibAppConfig();
     when(appConfig.colorAppTheme).thenReturn(Colors.pink);
     when(appConfig.colorAppBarContent).thenReturn((_) => Colors.white);
     when(appConfig.signInLogo).thenReturn("assets/sign_in_logo.svg");
@@ -99,7 +99,7 @@ class StubbedManagers {
     when(appConfig.companyName).thenReturn(() => "Test, Inc.");
     when(appConfig.themeMode).thenReturn(() => ThemeMode.system);
     when(appConfig.logPrefix).thenReturn("AL");
-    AppConfig.set(appConfig);
+    AdairFlutterLibAppConfig.set(appConfig);
 
     propertiesManager = MockPropertiesManager();
     when(propertiesManager.init()).thenAnswer((_) => Future.value());

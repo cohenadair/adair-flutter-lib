@@ -1,19 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 
-// TODO: Rename to AdairFlutterLibAppConfig to be consistent with other
-//  lib-specific classes (or rename the other classes).
-class AppConfig {
-  static var _instance = AppConfig._();
+class AdairFlutterLibAppConfig {
+  static var _instance = AdairFlutterLibAppConfig._();
 
-  static AppConfig get get => _instance;
+  static AdairFlutterLibAppConfig get get => _instance;
 
   @visibleForTesting
-  static void set(AppConfig manager) => _instance = manager;
+  static void set(AdairFlutterLibAppConfig manager) => _instance = manager;
 
   @visibleForTesting
-  static void reset() => _instance = AppConfig._();
+  static void reset() => _instance = AdairFlutterLibAppConfig._();
 
-  AppConfig._();
+  AdairFlutterLibAppConfig._();
 
   // TODO: Don't need to be functions; names shouldn't be internationalized and
   //  therefore, should not need Root.buildContext.

@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,11 +7,11 @@ import '../test_utils/testable.dart';
 
 void main() {
   setUp(() {
-    AppConfig.reset();
+    AdairFlutterLibAppConfig.reset();
   });
 
   testWidgets("colorTertiaryText is white30 in dark mode", (tester) async {
-    AppConfig.get.init(
+    AdairFlutterLibAppConfig.get.init(
       appName: () => "Test App",
       themeMode: () => ThemeMode.dark,
     );
@@ -20,7 +20,7 @@ void main() {
   });
 
   testWidgets("colorTertiaryText is black38 in light mode", (tester) async {
-    AppConfig.get.init(
+    AdairFlutterLibAppConfig.get.init(
       appName: () => "Test App",
       themeMode: () => ThemeMode.light,
     );
@@ -29,7 +29,7 @@ void main() {
   });
 
   testWidgets("colorCard uses cardTheme.color when set", (tester) async {
-    AppConfig.get.init(appName: () => "Test App");
+    AdairFlutterLibAppConfig.get.init(appName: () => "Test App");
     var context = await pumpContext(
       tester,
       (_) => const SizedBox(),
@@ -41,7 +41,7 @@ void main() {
   testWidgets(
     "colorCard falls back to colorScheme.surface when cardTheme.color is unset",
     (tester) async {
-      AppConfig.get.init(appName: () => "Test App");
+      AdairFlutterLibAppConfig.get.init(appName: () => "Test App");
       var context = await pumpContext(
         tester,
         (_) => const SizedBox(),

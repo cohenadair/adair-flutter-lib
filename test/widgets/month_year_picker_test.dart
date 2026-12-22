@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/widgets/button.dart';
 import 'package:adair_flutter_lib/widgets/month_year_picker.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -92,13 +92,13 @@ void main() {
 
   testWidgets("Changing month", (tester) async {
     await openPicker(tester);
-    verifyMonth(tester, "Oct", AppConfig.get.colorAppTheme);
+    verifyMonth(tester, "Oct", AdairFlutterLibAppConfig.get.colorAppTheme);
 
     await tapAndSettle(tester, find.text("Mar"));
     await tester.pumpAndSettle(const Duration(milliseconds: 300));
 
     verifyMonth(tester, "Oct", Colors.transparent);
-    verifyMonth(tester, "Mar", AppConfig.get.colorAppTheme);
+    verifyMonth(tester, "Mar", AdairFlutterLibAppConfig.get.colorAppTheme);
   });
 
   testWidgets("Opens to initialDate instead of today", (tester) async {
@@ -115,7 +115,7 @@ void main() {
 
     await tapAndSettle(tester, find.text("TEST"));
     expect(find.text("2019"), findsOneWidget);
-    verifyMonth(tester, "Jun", AppConfig.get.colorAppTheme);
+    verifyMonth(tester, "Jun", AdairFlutterLibAppConfig.get.colorAppTheme);
   });
 
   testWidgets("Non-null result", (tester) async {

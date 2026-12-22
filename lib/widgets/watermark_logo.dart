@@ -3,7 +3,7 @@ import 'package:adair_flutter_lib/widgets/title_text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quiver/strings.dart';
 
-import '../app_config.dart';
+import '../adair_flutter_lib_app_config.dart';
 import '../res/dimen.dart';
 
 class WatermarkLogo extends StatelessWidget {
@@ -38,7 +38,7 @@ class WatermarkLogo extends StatelessWidget {
             child: Icon(
               icon,
               size: _size,
-              color: color ?? AppConfig.get.colorAppTheme,
+              color: color ?? AdairFlutterLibAppConfig.get.colorAppTheme,
             ),
           ),
         ),

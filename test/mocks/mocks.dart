@@ -1,5 +1,5 @@
 import 'package:adair_flutter_lib/adair_flutter_lib.dart';
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/managers/app_review_manager.dart';
 import 'package:adair_flutter_lib/managers/auth_manager.dart';
 import 'package:adair_flutter_lib/managers/contact_info_manager.dart';
@@ -48,7 +48,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 @GenerateMocks([AdairFlutterLib])
 @GenerateMocks([AnalyticsWrapper])
 @GenerateMocks([AppCheckWrapper])
-@GenerateMocks([AppConfig])
+@GenerateMocks([AdairFlutterLibAppConfig])
 @GenerateMocks([AppReviewManager])
 @GenerateMocks([AuthManager])
 @GenerateMocks([ConnectionWrapper])

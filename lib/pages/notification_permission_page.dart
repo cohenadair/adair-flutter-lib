@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/permissions_manager.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
@@ -38,7 +38,7 @@ class _NotificationPermissionPageState
       appBar: TransparentAppBar(
         context,
         leading: CloseButton(
-          color: AppConfig.get.colorAppTheme,
+          color: AdairFlutterLibAppConfig.get.colorAppTheme,
           onPressed: () => Navigator.pop(context, false),
         ),
       ),

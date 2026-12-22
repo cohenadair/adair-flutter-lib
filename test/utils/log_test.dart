@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/wrappers/crashlytics_wrapper.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -293,8 +293,11 @@ void main() {
   });
 
   test("Messages use the app's log prefix", () async {
-    AppConfig.get.init(appName: () => "Test", logPrefix: "Test App");
-    addTearDown(AppConfig.reset);
+    AdairFlutterLibAppConfig.get.init(
+      appName: () => "Test",
+      logPrefix: "Test App",
+    );
+    addTearDown(AdairFlutterLibAppConfig.reset);
 
     final statements = await capturePrintStatements(() {
       Log("Test", isDebug: true).w("Message");
