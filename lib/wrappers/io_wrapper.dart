@@ -38,4 +38,6 @@ class IoWrapper {
   bool get isMacOS => Platform.isMacOS;
 
   bool get isWeb => kIsWeb;
+
+  bool get isDebug => kDebugMode;
 }

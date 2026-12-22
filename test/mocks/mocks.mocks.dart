@@ -504,6 +504,17 @@ class MockAppConfig extends _i1.Mock implements _i26.AppConfig {
           as _i2.ThemeMode Function());
 
   @override
+  String get logPrefix =>
+      (super.noSuchMethod(
+            Invocation.getter(#logPrefix),
+            returnValue: _i27.dummyValue<String>(
+              this,
+              Invocation.getter(#logPrefix),
+            ),
+          )
+          as String);
+
+  @override
   String get signInLogo =>
       (super.noSuchMethod(
             Invocation.getter(#signInLogo),
@@ -567,6 +578,12 @@ class MockAppConfig extends _i1.Mock implements _i26.AppConfig {
   );
 
   @override
+  set logPrefix(String? value) => super.noSuchMethod(
+    Invocation.setter(#logPrefix, value),
+    returnValueForMissingStub: null,
+  );
+
+  @override
   void init({
     required String Function()? appName,
     String Function()? companyName,
@@ -576,6 +593,7 @@ class MockAppConfig extends _i1.Mock implements _i26.AppConfig {
     _i2.MaterialColor? colorAppTheme,
     _i3.Color Function(bool)? colorAppBarContent,
     _i2.ThemeMode Function()? themeMode,
+    String? logPrefix = 'AL',
   }) => super.noSuchMethod(
     Invocation.method(#init, [], {
       #appName: appName,
@@ -586,6 +604,7 @@ class MockAppConfig extends _i1.Mock implements _i26.AppConfig {
       #colorAppTheme: colorAppTheme,
       #colorAppBarContent: colorAppBarContent,
       #themeMode: themeMode,
+      #logPrefix: logPrefix,
     }),
     returnValueForMissingStub: null,
   );
@@ -1297,6 +1316,11 @@ class MockIoWrapper extends _i1.Mock implements _i46.IoWrapper {
   @override
   bool get isWeb =>
       (super.noSuchMethod(Invocation.getter(#isWeb), returnValue: false)
+          as bool);
+
+  @override
+  bool get isDebug =>
+      (super.noSuchMethod(Invocation.getter(#isDebug), returnValue: false)
           as bool);
 
   @override
