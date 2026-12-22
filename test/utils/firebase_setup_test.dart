@@ -21,8 +21,8 @@ void main() {
   FlutterExceptionHandler? savedFlutterOnError;
   bool Function(Object, StackTrace)? savedPlatformOnError;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.firebaseWrapper.initializeApp(options: anyNamed("options")),

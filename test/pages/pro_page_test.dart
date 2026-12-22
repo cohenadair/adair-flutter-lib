@@ -22,8 +22,8 @@ void main() {
   late MockStoreProduct monthlyProduct;
   late MockStoreProduct yearlyProduct;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(managers.ioWrapper.isAndroid).thenReturn(true);
 

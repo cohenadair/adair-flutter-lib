@@ -25,8 +25,8 @@ void main() {
   late StubbedManagers managers;
   late StreamController<User?> authController;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     authController = StreamController<User?>(sync: true);
     when(

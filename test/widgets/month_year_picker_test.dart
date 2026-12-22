@@ -14,8 +14,8 @@ import '../test_utils/widget.dart';
 void main() {
   late StubbedManagers managers;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
     managers.stubCurrentTime(DateTime(2022, 10, 15));
   });
 

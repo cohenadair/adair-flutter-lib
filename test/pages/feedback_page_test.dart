@@ -38,8 +38,8 @@ void main() {
     ).thenAnswer((_) async => result);
   }
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
     managers.stubIosDeviceInfo();
 
     when(managers.contactInfoManager.name).thenReturn("Name");

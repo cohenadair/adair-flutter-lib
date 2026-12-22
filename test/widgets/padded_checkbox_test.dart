@@ -8,8 +8,8 @@ import '../test_utils/testable.dart';
 import '../test_utils/widget.dart';
 
 void main() {
-  setUp(() async {
-    await StubbedManagers.create();
+  setUp(() {
+    StubbedManagers.create();
   });
 
   testWidgets("Renders unchecked when checked is false", (tester) async {
