@@ -73,6 +73,22 @@ void main() {
     expect(AdairFlutterLibAppConfig.get.proLogo, "assets/pro.svg");
   });
 
+  test("appStoreId throws when not provided", () {
+    AdairFlutterLibAppConfig.get.init(appName: "Test App");
+    expect(
+      () => AdairFlutterLibAppConfig.get.appStoreId,
+      throwsA(isA<AssertionError>()),
+    );
+  });
+
+  test("appStoreId is set when provided", () {
+    AdairFlutterLibAppConfig.get.init(
+      appName: "Test App",
+      appStoreId: "123456789",
+    );
+    expect(AdairFlutterLibAppConfig.get.appStoreId, "123456789");
+  });
+
   test("colorAppTheme defaults to Colors.pink when not provided", () {
     AdairFlutterLibAppConfig.get.init(appName: "Test App");
     // ignore: deprecated_member_use

@@ -564,6 +564,17 @@ class MockAdairFlutterLibAppConfig extends _i1.Mock
           as String);
 
   @override
+  String get appStoreId =>
+      (super.noSuchMethod(
+            Invocation.getter(#appStoreId),
+            returnValue: _i28.dummyValue<String>(
+              this,
+              Invocation.getter(#appStoreId),
+            ),
+          )
+          as String);
+
+  @override
   set appName(String? value) => super.noSuchMethod(
     Invocation.setter(#appName, value),
     returnValueForMissingStub: null,
@@ -606,6 +617,7 @@ class MockAdairFlutterLibAppConfig extends _i1.Mock
     String? signInLogo,
     String? landingLogo,
     String? proLogo,
+    String? appStoreId,
     _i2.MaterialColor? colorAppTheme,
     _i3.Color Function(bool)? colorAppBarContent,
     _i2.ThemeMode Function()? themeMode,
@@ -617,6 +629,7 @@ class MockAdairFlutterLibAppConfig extends _i1.Mock
       #signInLogo: signInLogo,
       #landingLogo: landingLogo,
       #proLogo: proLogo,
+      #appStoreId: appStoreId,
       #colorAppTheme: colorAppTheme,
       #colorAppBarContent: colorAppBarContent,
       #themeMode: themeMode,
@@ -1376,6 +1389,15 @@ class MockInAppReviewWrapper extends _i1.Mock
   _i8.Future<void> requestReview() =>
       (super.noSuchMethod(
             Invocation.method(#requestReview, []),
+            returnValue: _i8.Future<void>.value(),
+            returnValueForMissingStub: _i8.Future<void>.value(),
+          )
+          as _i8.Future<void>);
+
+  @override
+  _i8.Future<void> openStoreListing({String? appStoreId}) =>
+      (super.noSuchMethod(
+            Invocation.method(#openStoreListing, [], {#appStoreId: appStoreId}),
             returnValue: _i8.Future<void>.value(),
             returnValueForMissingStub: _i8.Future<void>.value(),
           )

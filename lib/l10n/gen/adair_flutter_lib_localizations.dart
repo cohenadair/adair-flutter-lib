@@ -753,6 +753,18 @@ abstract class AdairFlutterLibLocalizations {
   /// In en, this message translates to:
   /// **'Error sending feedback. Please try again later, or email {email} directly.'**
   String feedbackPageErrorSending(String email);
+
+  /// No description provided for @rateApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate {appName}'**
+  String rateApp(String appName);
+
+  /// No description provided for @rateAppError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to open the app store. Please make sure it is installed and enabled.'**
+  String get rateAppError;
 }
 
 class _AdairFlutterLibLocalizationsDelegate

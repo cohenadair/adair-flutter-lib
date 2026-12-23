@@ -93,6 +93,7 @@ class StubbedManagers {
     when(appConfig.landingLogo).thenReturn("assets/landing_logo.svg");
     when(appConfig.proLogo).thenReturn("assets/pro_logo.svg");
     when(appConfig.appName).thenReturn("Test App");
+    when(appConfig.appStoreId).thenReturn("123456789");
     when(appConfig.companyName).thenReturn("Test, Inc.");
     when(appConfig.themeMode).thenReturn(() => ThemeMode.system);
     when(appConfig.logPrefix).thenReturn("AL");

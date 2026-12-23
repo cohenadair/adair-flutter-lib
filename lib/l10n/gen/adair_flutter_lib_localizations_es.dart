@@ -395,4 +395,13 @@ class AdairFlutterLibLocalizationsEs extends AdairFlutterLibLocalizations {
   String feedbackPageErrorSending(String email) {
     return 'Error al enviar comentarios. Por favor, inténtalo de nuevo más tarde o envía un correo a $email directamente.';
   }
+
+  @override
+  String rateApp(String appName) {
+    return 'Califica $appName';
+  }
+
+  @override
+  String get rateAppError =>
+      'No se puede abrir la tienda de aplicaciones. Asegúrate de que esté instalada y habilitada.';
 }

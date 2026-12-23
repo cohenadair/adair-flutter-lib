@@ -25,6 +25,8 @@ class AdairFlutterLibAppConfig {
   late final String? _landingLogo;
   late final String? _proLogo;
 
+  late final String? _appStoreId;
+
   // TODO: All theme-related properties should be handled in the app's theme.
   //  Remove them from here.
   @Deprecated(
@@ -48,6 +50,7 @@ class AdairFlutterLibAppConfig {
     String? signInLogo,
     String? landingLogo,
     String? proLogo,
+    String? appStoreId,
     MaterialColor? colorAppTheme,
     Color Function(bool)? colorAppBarContent,
     ThemeMode Function()? themeMode,
@@ -59,6 +62,7 @@ class AdairFlutterLibAppConfig {
     _signInLogo = signInLogo;
     _landingLogo = landingLogo;
     _proLogo = proLogo;
+    _appStoreId = appStoreId;
     this.colorAppTheme = colorAppTheme ?? Colors.pink;
     this.colorAppBarContent = colorAppBarContent ?? (_) => Colors.white;
     this.themeMode = themeMode ?? () => ThemeMode.system;
@@ -77,5 +81,12 @@ class AdairFlutterLibAppConfig {
   String get proLogo {
     assert(_proLogo != null, "proLogo was not provided to init()");
     return _proLogo!;
+  }
+
+  /// The number in the app's App Store URL, without the "id" prefix. Needed by
+  /// apps that link to their store listing.
+  String get appStoreId {
+    assert(_appStoreId != null, "appStoreId was not provided to init()");
+    return _appStoreId!;
   }
 }

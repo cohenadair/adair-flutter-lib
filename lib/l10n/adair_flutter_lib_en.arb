@@ -236,5 +236,14 @@
         "type": "String"
       }
     }
-  }
+  },
+  "rateApp": "Rate {appName}",
+  "@rateApp": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "rateAppError": "Unable to open the app store. Please make sure it is installed and enabled."
 }

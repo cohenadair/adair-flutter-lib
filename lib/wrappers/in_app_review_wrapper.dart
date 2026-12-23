@@ -17,4 +17,7 @@ class InAppReviewWrapper {
   Future<bool> isAvailable() => InAppReview.instance.isAvailable();
 
   Future<void> requestReview() => InAppReview.instance.requestReview();
+
+  Future<void> openStoreListing({String? appStoreId}) =>
+      InAppReview.instance.openStoreListing(appStoreId: appStoreId);
 }

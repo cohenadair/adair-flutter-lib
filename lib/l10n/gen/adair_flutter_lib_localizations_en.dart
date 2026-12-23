@@ -403,6 +403,15 @@ class AdairFlutterLibLocalizationsEn extends AdairFlutterLibLocalizations {
   String feedbackPageErrorSending(String email) {
     return 'Error sending feedback. Please try again later, or email $email directly.';
   }
+
+  @override
+  String rateApp(String appName) {
+    return 'Rate $appName';
+  }
+
+  @override
+  String get rateAppError =>
+      'Unable to open the app store. Please make sure it is installed and enabled.';
 }
 
 /// The translations for English, as used in the United States (`en_US`).
