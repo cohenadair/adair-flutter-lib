@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/res/style.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/widgets/input_controller.dart';
 import 'package:adair_flutter_lib/widgets/text_input.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -35,7 +35,7 @@ void main() {
     );
 
     var formField = tester.widget<TextField>(find.byType(TextField));
-    expect(formField.style, styleDisabled(context));
+    expect(formField.style, context.styleDisabled);
   });
 
   testWidgets(

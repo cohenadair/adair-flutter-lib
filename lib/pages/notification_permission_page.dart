@@ -4,11 +4,11 @@ import 'package:adair_flutter_lib/managers/permissions_manager.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/widgets/button.dart';
 import 'package:adair_flutter_lib/widgets/loading.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../res/style.dart';
 import '../widgets/transparent_app_bar.dart';
 import '../widgets/watermark_logo.dart';
 
@@ -54,7 +54,7 @@ class _NotificationPermissionPageState
           child: Text(
             widget.description,
             textAlign: TextAlign.center,
-            style: stylePrimary(context),
+            style: context.stylePrimary,
           ),
         ),
         Container(height: paddingDefault),

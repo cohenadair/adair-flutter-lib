@@ -1,8 +1,7 @@
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quiver/strings.dart';
-
-import '../res/style.dart';
 
 /// An actionable widget meant to be used to ask the user a question, and give
 /// them an action to take. For example, "Already have an account? Sign up.",
@@ -29,14 +28,14 @@ class QuestionAnswerLink extends StatelessWidget {
         children: [
           TextSpan(
             text: question,
-            style: stylePrimary(
-              context,
-            ).copyWith(color: Theme.of(context).textTheme.bodyMedium!.color),
+            style: context.stylePrimary.copyWith(
+              color: Theme.of(context).textTheme.bodyMedium!.color,
+            ),
           ),
           const TextSpan(text: " "),
           TextSpan(
             text: actionText,
-            style: styleHyperlink(context),
+            style: context.styleHyperlink,
             recognizer: TapGestureRecognizer()..onTap = action,
           ),
         ],

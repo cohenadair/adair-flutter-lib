@@ -1,6 +1,6 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
-import 'package:adair_flutter_lib/res/style.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/validator.dart';
 import 'package:adair_flutter_lib/widgets/input_controller.dart';
 import 'package:material_ui/material_ui.dart';
@@ -220,12 +220,12 @@ class TextInputState extends State<TextInput> {
         errorText: widget.controller?.error,
         errorMaxLines: _maxErrorHintLines,
         suffixText: widget.suffixText,
-        suffixStyle: styleSecondary(context),
+        suffixStyle: context.styleSecondary,
         hintText: widget.hintText,
         hintMaxLines: _maxErrorHintLines,
         alignLabelWithHint: widget.expands,
       ),
-      style: widget.isEnabled ? null : styleDisabled(context),
+      style: widget.isEnabled ? null : context.styleDisabled,
       textCapitalization: widget.capitalization,
       textInputAction: widget.textInputAction,
       enabled: widget.isEnabled,

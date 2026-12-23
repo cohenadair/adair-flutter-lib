@@ -59,7 +59,7 @@ class ProPageState extends State<ProPage> {
       _buildLogo(),
       Text(
         L10n.get.lib.proPageUpgradeTitle(AdairFlutterLibAppConfig.get.appName),
-        style: styleTitle2(context),
+        style: context.styleTitle2,
         textAlign: TextAlign.center,
       ),
       Container(height: paddingSmall),
@@ -181,7 +181,7 @@ class ProPageState extends State<ProPage> {
           IoWrapper.get.isAndroid
               ? L10n.get.lib.proPageDisclosureAndroid
               : L10n.get.lib.proPageDisclosureApple,
-          style: styleSubtext,
+          style: context.styleSubtext,
         ),
       ],
     );
@@ -213,15 +213,17 @@ class ProPageState extends State<ProPage> {
             children: [
               Text(
                 priceCallback(sub.price),
-                style: stylePrimary(
-                  context,
-                ).copyWith(fontWeight: fontWeightBold),
+                // Only the size is set, so the button's text color is used.
+                style: TextStyle(
+                  fontSize: context.stylePrimary.fontSize,
+                  fontWeight: fontWeightBold,
+                ),
               ),
               Container(height: paddingTiny),
               trialLengthWidget,
               Text(
                 billingFrequencyText,
-                style: styleSubtext,
+                style: TextStyle(fontSize: context.styleSubtext.fontSize),
                 textAlign: TextAlign.center,
               ),
             ],
@@ -306,14 +308,14 @@ class ProPageFeatureRow extends StatelessWidget {
             children: [
               Text(
                 description,
-                style: stylePrimary(context),
+                style: context.stylePrimary,
                 overflow: TextOverflow.visible,
               ),
               EmptyOr(
                 isShowing: isNotEmpty(subtext),
                 builder: (_) => Text(
                   subtext!,
-                  style: styleSecondary(context),
+                  style: context.styleSecondary,
                   overflow: TextOverflow.visible,
                 ),
               ),

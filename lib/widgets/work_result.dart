@@ -1,8 +1,8 @@
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quiver/strings.dart';
 
 import '../res/dimen.dart';
-import '../res/style.dart';
 
 /// A widget to be used when some UI blocking work has finished, such as after
 /// importing data or making a purchase.
@@ -16,12 +16,16 @@ class WorkResult extends StatelessWidget {
   final IconData _icon;
 
   const WorkResult.success({this.description, this.descriptionDetail})
-    : _style = styleSuccess,
+    : _style = _successStyle,
       _icon = Icons.check_circle;
 
   const WorkResult.error({this.description, this.descriptionDetail})
-    : _style = styleError,
+    : _style = _errorStyle,
       _icon = Icons.error;
+
+  static TextStyle _successStyle(BuildContext context) => context.styleSuccess;
+
+  static TextStyle _errorStyle(BuildContext context) => context.styleError;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +36,7 @@ class WorkResult extends StatelessWidget {
         _buildDescriptionWidget(description, style),
         _buildDescriptionWidget(
           descriptionDetail,
-          styleSecondarySubtext(context),
+          context.styleSecondarySubtext,
         ),
       ],
     );

@@ -1,8 +1,7 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quiver/strings.dart';
-
-import '../res/style.dart';
 
 void showDeleteDialog({
   required BuildContext context,
@@ -67,7 +66,7 @@ void showOkDialog({
     context: context,
     builder: (context) => AlertDialog(
       title: isEmpty(title) ? null : Text(title!),
-      titleTextStyle: styleTitleAlert(context),
+      titleTextStyle: context.styleTitle2,
       content: description,
       actions: <Widget>[DialogButton(label: L10n.get.lib.ok, onTap: onTapOk)],
     ),
@@ -87,7 +86,7 @@ Future<void> showCancelDialog(
     context: context,
     builder: (context) => AlertDialog(
       title: isEmpty(title) ? null : Text(title!),
-      titleTextStyle: styleTitleAlert(context),
+      titleTextStyle: context.styleTitle2,
       content: isEmpty(description) ? null : Text(description!),
       actions: <Widget>[
         DialogButton(label: L10n.get.lib.cancel),
@@ -110,7 +109,7 @@ void showDestructiveDialog({
     context: context,
     builder: (context) => AlertDialog(
       title: title == null ? null : Text(title),
-      titleTextStyle: styleTitleAlert(context),
+      titleTextStyle: context.styleTitle2,
       content: description,
       actions: <Widget>[
         DialogButton(label: cancelText ?? L10n.get.lib.cancel),

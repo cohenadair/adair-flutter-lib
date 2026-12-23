@@ -3,7 +3,6 @@ import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
-import 'package:adair_flutter_lib/res/style.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/date_format.dart';
 import 'package:adair_flutter_lib/utils/dialog.dart';
@@ -92,9 +91,9 @@ class _MonthYearPickerState extends State<_MonthYearPicker> {
                 child: Text(
                   _year.toString(),
                   textAlign: TextAlign.center,
-                  style: styleTitleAlert(
-                    context,
-                  ).copyWith(color: _colorAppBarContent),
+                  style: context.styleTitle2.copyWith(
+                    color: _colorAppBarContent,
+                  ),
                 ),
               ),
             ),

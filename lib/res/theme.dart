@@ -16,8 +16,11 @@ import '../adair_flutter_lib_app_config.dart';
 const useMaterial3 = false;
 
 class AdairFlutterLibTheme {
+  /// Matches the Material 3 default, which is smaller than Material 2's.
+  static const _displaySmallFontSize = 36.0;
+
   static ThemeData light() =>
-      ThemeData.light(useMaterial3: useMaterial3).copyWith(
+      _withTextTheme(ThemeData.light(useMaterial3: useMaterial3)).copyWith(
         primaryColor: AdairFlutterLibAppConfig.get.colorAppTheme,
         colorScheme: ColorScheme.fromSwatch(
           primarySwatch: AdairFlutterLibAppConfig.get.colorAppTheme,
@@ -26,10 +29,21 @@ class AdairFlutterLibTheme {
       );
 
   static ThemeData dark() =>
-      ThemeData.dark(useMaterial3: useMaterial3).copyWith(
+      _withTextTheme(ThemeData.dark(useMaterial3: useMaterial3)).copyWith(
         primaryColor: AdairFlutterLibAppConfig.get.colorAppTheme,
+        colorScheme: ThemeData.dark(
+          useMaterial3: useMaterial3,
+        ).colorScheme.copyWith(error: Colors.red),
         elevatedButtonTheme: _elevatedButtonTheme(),
       );
+
+  static ThemeData _withTextTheme(ThemeData theme) => theme.copyWith(
+    textTheme: theme.textTheme.copyWith(
+      displaySmall: theme.textTheme.displaySmall?.copyWith(
+        fontSize: _displaySmallFontSize,
+      ),
+    ),
+  );
 
   static ElevatedButtonThemeData _elevatedButtonTheme() =>
       ElevatedButtonThemeData(
@@ -140,16 +154,49 @@ extension BuildContexts on BuildContext {
     }
   }
 
-  TextStyle get styleError =>
-      TextStyle(color: colorError, fontSize: stylePrimary(this).fontSize);
+  /// The default style for body text. The weight is set explicitly because
+  /// `titleMedium` is bolder in Material 3 than it is in Material 2.
+  TextStyle get stylePrimary => Theme.of(
+    this,
+  ).textTheme.titleMedium!.copyWith(fontWeight: FontWeight.normal);
 
-  TextStyle get styleOnApp =>
-      TextStyle(color: colorOnApp, fontSize: stylePrimary(this).fontSize);
+  TextStyle get styleSecondary => stylePrimary.copyWith(color: Colors.grey);
 
-  TextStyle get styleOnAppSecondary => TextStyle(
-    color: colorOnAppSecondary,
-    fontSize: stylePrimary(this).fontSize,
+  TextStyle get styleDisabled =>
+      stylePrimary.copyWith(color: Theme.of(this).disabledColor);
+
+  TextStyle get styleError => stylePrimary.copyWith(color: colorError);
+
+  TextStyle get styleWarning => stylePrimary.copyWith(color: Colors.orange);
+
+  TextStyle get styleSuccess => stylePrimary.copyWith(color: colorSuccess);
+
+  TextStyle get styleHyperlink => stylePrimary.copyWith(
+    color: Colors.blue,
+    decoration: TextDecoration.underline,
   );
+
+  TextStyle get styleSubtext =>
+      Theme.of(this).textTheme.bodySmall!.copyWith(color: stylePrimary.color);
+
+  TextStyle get styleSecondarySubtext =>
+      styleSubtext.copyWith(color: styleSecondary.color);
+
+  TextStyle get styleListHeading =>
+      Theme.of(this).textTheme.bodyLarge!.copyWith(color: colorApp);
+
+  TextStyle get styleTitle1 => Theme.of(this).textTheme.displaySmall!.copyWith(
+    color: stylePrimary.color,
+    fontWeight: fontWeightBold,
+  );
+
+  TextStyle get styleTitle2 =>
+      Theme.of(this).textTheme.headlineSmall!.copyWith(color: colorText);
+
+  TextStyle get styleOnApp => stylePrimary.copyWith(color: colorOnApp);
+
+  TextStyle get styleOnAppSecondary =>
+      stylePrimary.copyWith(color: colorOnAppSecondary);
 
   TextStyle? get styleTitleLargeBold => Theme.of(
     this,
@@ -212,6 +259,8 @@ extension BuildContexts on BuildContext {
   Color get colorSecondaryText => isDarkTheme ? Colors.white54 : Colors.black54;
 
   Color get colorTertiaryText => isDarkTheme ? Colors.white30 : Colors.black38;
+
+  Color get colorGreyAccent => isDarkTheme ? Colors.white38 : Colors.black45;
 
   Color get colorGreyAccentLight =>
       isDarkTheme ? Colors.grey.shade800 : Colors.grey.shade200;

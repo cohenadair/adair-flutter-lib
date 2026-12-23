@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../res/dimen.dart';
-import '../res/style.dart';
+import '../res/theme.dart';
 
 class TitleText extends StatelessWidget {
   final String text;
@@ -9,21 +9,20 @@ class TitleText extends StatelessWidget {
   final TextOverflow? overflow;
   final int? maxLines;
 
-  final TextStyle _style;
+  final TextStyle Function(BuildContext) _style;
   final double _offset;
 
   const TitleText.style1(this.text, {this.align, this.overflow, this.maxLines})
-    : _style = styleTitle1,
+    : _style = _style1,
       _offset = 2.0;
 
-  TitleText.style2(
-    BuildContext context,
-    this.text, {
-    this.align,
-    this.overflow,
-    this.maxLines,
-  }) : _style = styleTitle2(context),
-       _offset = 1.0;
+  const TitleText.style2(this.text, {this.align, this.overflow, this.maxLines})
+    : _style = _style2,
+      _offset = 1.0;
+
+  static TextStyle _style1(BuildContext context) => context.styleTitle1;
+
+  static TextStyle _style2(BuildContext context) => context.styleTitle2;
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +36,7 @@ class TitleText extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: _style,
+        style: _style(context),
         textAlign: align,
         overflow: overflow,
         maxLines: maxLines,
