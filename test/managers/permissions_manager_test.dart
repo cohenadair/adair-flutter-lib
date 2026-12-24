@@ -21,9 +21,6 @@ void main() {
       managers.permissionHandlerWrapper.requestPhotos(),
     ).thenAnswer((_) async => true);
     when(
-      managers.permissionHandlerWrapper.requestStorage(),
-    ).thenAnswer((_) async => true);
-    when(
       managers.permissionHandlerWrapper.requestNotification(),
     ).thenAnswer((_) async => true);
     when(
@@ -109,13 +106,6 @@ void main() {
       expect(result, isTrue);
     },
   );
-
-  test("requestStorage calls the wrapper's requestStorage", () async {
-    final result = await PermissionsManager.get.requestStorage();
-
-    verify(managers.permissionHandlerWrapper.requestStorage()).called(1);
-    expect(result, isTrue);
-  });
 
   test("requestNotification returns false when the wrapper throws", () async {
     when(

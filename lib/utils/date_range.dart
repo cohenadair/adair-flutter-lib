@@ -12,11 +12,9 @@ extension DateRanges on DateRange {
 
   int get endMs => endDate.millisecondsSinceEpoch;
 
-  int get durationMs => endMs - startMs;
-
   /// The number of whole days spanned by the [DateRange]. Partial days count
   /// as 1 (i.e. the value is always rounded up). Calendar dates are compared
-  /// directly, rather than dividing [durationMs] by a fixed 24-hour day, so a
+  /// directly, rather than dividing the duration by a fixed 24-hour day, so a
   /// DST transition day (23 or 25 real hours) doesn't throw off the count.
   int get days {
     var wholeDays = _calendarDaysBetween(startDate, endDate);

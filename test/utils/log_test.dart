@@ -59,29 +59,8 @@ void main() {
     verifyNever(crashlytics.log(any));
   });
 
-  test("async logs error", () async {
-    await log.async(
-      "TAG",
-      50,
-      Future.delayed(const Duration(milliseconds: 60)),
-    );
-    verify(
-      crashlytics.recordError(
-        any,
-        any,
-        reason: anyNamed("reason"),
-        fatal: anyNamed("fatal"),
-      ),
-    ).called(1);
-    verifyNever(crashlytics.log(any));
-  });
-
-  test("p logs debug", () async {
-    await log.async(
-      "TAG",
-      50,
-      Future.delayed(const Duration(milliseconds: 40)),
-    );
+  test("p logs debug", () {
+    log.sync("TAG", 50, () {});
     verify(crashlytics.log(any)).called(1);
     verifyNever(
       crashlytics.recordError(
@@ -101,13 +80,9 @@ void main() {
     expect(printed[0], "W/AL-Test: Message");
   });
 
-  test("Debug mode doesn't use Crashlytics", () async {
+  test("Debug mode doesn't use Crashlytics", () {
     log = Log("Test", isDebug: true);
-    await log.async(
-      "TAG",
-      50,
-      Future.delayed(const Duration(milliseconds: 40)),
-    );
+    log.sync("TAG", 50, () {});
     verifyNever(crashlytics.log(any));
     verifyNever(
       crashlytics.recordError(

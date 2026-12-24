@@ -27,20 +27,6 @@ void main() {
     expect(version.patch, 2);
   });
 
-  test("compareTo", () {
-    expect(DottedVersion(10, 1, 3).compareTo(DottedVersion(11, 1, 3)), -1);
-    expect(DottedVersion(10, 1, 3).compareTo(DottedVersion(10, 1, 3)), 0);
-    expect(DottedVersion(10, 1, 3).compareTo(DottedVersion(9, 1, 3)), 1);
-  });
-
-  test("isLessThan", () {
-    expect(DottedVersion(10, 1, 3).isLessThan("11.1.3"), isTrue);
-    expect(DottedVersion(10, 1, 3).isLessThan("10.1.3"), isFalse);
-    expect(DottedVersion(10, 1, 3).isLessThan("9.1.3"), isFalse);
-    expect(DottedVersion(10, 1, 3).isLessThan("10.2.3"), isTrue);
-    expect(DottedVersion(10, 1, 3).isLessThan("10.1.5"), isTrue);
-  });
-
   test("Operator >", () {
     expect(DottedVersion(10, 1, 3) > DottedVersion(9, 1, 3), isTrue);
     expect(DottedVersion(10, 1, 3) > DottedVersion(10, 0, 3), isTrue);

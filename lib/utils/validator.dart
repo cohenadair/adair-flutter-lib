@@ -13,18 +13,6 @@ abstract class Validator {
   ValidationCallback? run(BuildContext context, String? newValue);
 }
 
-/// A generic validator used for inline validator creation.
-class GenericValidator implements Validator {
-  final ValidationCallback Function(BuildContext, String?) runner;
-
-  GenericValidator(this.runner);
-
-  @override
-  ValidationCallback run(BuildContext context, String? newValue) {
-    return runner(context, newValue);
-  }
-}
-
 /// A [Validator] for validating name inputs. This validator checks:
 ///   - Whether the new name equals the old name
 ///   - Whether the name is empty

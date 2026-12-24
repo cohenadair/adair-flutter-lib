@@ -27,9 +27,6 @@ class AdairFlutterLibLocalizationsEn extends AdairFlutterLibLocalizations {
   String get error => 'Error';
 
   @override
-  String get warning => 'Warning';
-
-  @override
   String get continueString => 'Continue';
 
   @override
@@ -255,9 +252,6 @@ class AdairFlutterLibLocalizationsEn extends AdairFlutterLibLocalizations {
 
   @override
   String get setPermissionButton => 'Set Permission';
-
-  @override
-  String get signInPageEmailLabel => 'Email';
 
   @override
   String get signInPagePasswordLabel => 'Password';

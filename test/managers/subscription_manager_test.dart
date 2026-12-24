@@ -24,12 +24,6 @@ void main() {
     when(
       managers.purchasesWrapper.addCustomerInfoUpdateListener(any),
     ).thenAnswer((_) {});
-    when(
-      managers.purchasesWrapper.logIn(any),
-    ).thenAnswer((_) => Future.value(MockLogInResult()));
-    when(
-      managers.purchasesWrapper.logOut(),
-    ).thenAnswer((_) => Future.value(MockCustomerInfo()));
 
     SubscriptionManager.reset();
   });

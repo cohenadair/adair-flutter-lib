@@ -66,9 +66,6 @@ class AdairFlutterLibThemeExtension
   /// The primary (full emphasis) color of widgets rendered on top of [app].
   final Color? onApp;
 
-  /// The secondary (less emphasis) color of widgets rendered on top of [app].
-  final Color? onAppSecondary;
-
   /// The disabled color of widgets rendered on top of [app].
   final Color? onAppDisabled;
 
@@ -91,7 +88,6 @@ class AdairFlutterLibThemeExtension
   const AdairFlutterLibThemeExtension({
     this.app,
     this.onApp,
-    this.onAppSecondary,
     this.onAppDisabled,
     this.success,
     this.onSuccess,
@@ -103,7 +99,6 @@ class AdairFlutterLibThemeExtension
   ThemeExtension<AdairFlutterLibThemeExtension> copyWith({
     Color? app,
     Color? onApp,
-    Color? onAppSecondary,
     Color? onAppDisabled,
     Color? success,
     Color? onSuccess,
@@ -112,7 +107,6 @@ class AdairFlutterLibThemeExtension
     return AdairFlutterLibThemeExtension(
       app: app ?? this.app,
       onApp: onApp ?? this.onApp,
-      onAppSecondary: onAppSecondary ?? this.onAppSecondary,
       onAppDisabled: onAppDisabled ?? this.onAppDisabled,
       success: success ?? this.success,
       onSuccess: onSuccess ?? this.onSuccess,
@@ -131,7 +125,6 @@ class AdairFlutterLibThemeExtension
     return AdairFlutterLibThemeExtension(
       app: Color.lerp(app, other.app, t),
       onApp: Color.lerp(onApp, other.onApp, t),
-      onAppSecondary: Color.lerp(onAppSecondary, other.onAppSecondary, t),
       onAppDisabled: Color.lerp(onAppDisabled, other.onAppDisabled, t),
       success: Color.lerp(success, other.success, t),
       onSuccess: Color.lerp(onSuccess, other.onSuccess, t),
@@ -193,11 +186,6 @@ extension BuildContexts on BuildContext {
   TextStyle get styleTitle2 =>
       Theme.of(this).textTheme.headlineSmall!.copyWith(color: colorText);
 
-  TextStyle get styleOnApp => stylePrimary.copyWith(color: colorOnApp);
-
-  TextStyle get styleOnAppSecondary =>
-      stylePrimary.copyWith(color: colorOnAppSecondary);
-
   TextStyle? get styleTitleLargeBold => Theme.of(
     this,
   ).textTheme.titleLarge?.copyWith(fontWeight: fontWeightBoldTitle);
@@ -222,12 +210,6 @@ extension BuildContexts on BuildContext {
   Color get colorOnApp =>
       Theme.of(this).extension<AdairFlutterLibThemeExtension>()?.onApp ??
       Colors.white;
-
-  Color get colorOnAppSecondary =>
-      Theme.of(
-        this,
-      ).extension<AdairFlutterLibThemeExtension>()?.onAppSecondary ??
-      Colors.white54;
 
   Color get colorOnAppDisabled =>
       Theme.of(

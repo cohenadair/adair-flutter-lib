@@ -29,14 +29,8 @@ class PurchasesWrapper {
   Future<void> invalidateCustomerInfoCache() =>
       Purchases.invalidateCustomerInfoCache();
 
-  Future<LogInResult> logIn(String appUserId) => Purchases.logIn(appUserId);
-
   Future<PurchaseResult> purchasePackage(Package package) =>
       Purchases.purchase(PurchaseParams.package(package));
-
-  Future<bool> get isAnonymous => Purchases.isAnonymous;
-
-  Future<CustomerInfo> logOut() => Purchases.logOut();
 
   Future<CustomerInfo> restorePurchases() => Purchases.restorePurchases();
 }

@@ -59,9 +59,6 @@ class PermissionsManager {
   Future<bool> requestLocationAlways() =>
       _requestGranted(PermissionHandlerWrapper.get.requestLocationAlways);
 
-  Future<bool> requestStorage() =>
-      _requestGranted(PermissionHandlerWrapper.get.requestStorage);
-
   Future<bool> _requestGranted(Future<bool> Function() request) {
     final inProgress = _requestsInProgress[request];
     if (inProgress != null) {

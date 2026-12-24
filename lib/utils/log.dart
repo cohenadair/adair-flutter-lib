@@ -47,7 +47,7 @@ class Log {
   /// provide context, such as the amount of data processed. [describe] is
   /// passed the result of [work], and is not included in the measured time.
   ///
-  /// The value of [work] is returned. See [async] to measure asynchronous work.
+  /// The value of [work] is returned.
   T sync<T>(
     String tag,
     int msThreshold,
@@ -56,23 +56,6 @@ class Log {
   }) {
     var stopwatch = Stopwatch()..start();
     var result = work();
-    stopwatch.stop();
-    _logElapsed(tag, stopwatch, msThreshold, result, describe: describe);
-    return result;
-  }
-
-  /// Does [work] and measures performance in milliseconds. See [sync] for
-  /// details on [msThreshold] and [describe].
-  ///
-  /// The value of [work] is returned. See [sync] to measure synchronous work.
-  Future<T> async<T>(
-    String tag,
-    int msThreshold,
-    Future<T> work, {
-    String Function(T result)? describe,
-  }) async {
-    var stopwatch = Stopwatch()..start();
-    var result = await work;
     stopwatch.stop();
     _logElapsed(tag, stopwatch, msThreshold, result, describe: describe);
     return result;

@@ -34,9 +34,6 @@ class PermissionHandlerWrapper {
   Future<bool> requestAccessMediaLocation() async =>
       (await Permission.accessMediaLocation.request()).isGranted;
 
-  Future<bool> requestStorage() async =>
-      (await Permission.storage.request()).isGranted;
-
   /// Don't call directly. Call `PermissionsManager.requestPhotos()` instead.
   @internal
   Future<bool> requestPhotos() async =>

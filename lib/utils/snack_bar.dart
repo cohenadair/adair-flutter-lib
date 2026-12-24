@@ -43,9 +43,3 @@ void showSuccessSnackBar(BuildContext context, String message) {
     ),
   );
 }
-
-void showPermanentSnackBar(BuildContext context, String message) {
-  ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(content: Text(message), duration: const Duration(days: 365)),
-  );
-}

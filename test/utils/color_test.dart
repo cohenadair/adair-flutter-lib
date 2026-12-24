@@ -32,7 +32,7 @@ void main() {
   });
 
   test("parseHexColor always produces a fully opaque color", () {
-    expect(parseHexColor("1565C0")!.clampedAlpha, equals(0xFF));
+    expect(parseHexColor("1565C0")!.a, equals(1.0));
   });
 
   test("isColorReadable returns false if primary is null", () {

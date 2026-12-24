@@ -64,6 +64,4 @@ extension ColorExt on Color {
   int get clampedGreen => (g * 255.0).round().clamp(0, 255);
 
   int get clampedBlue => (b * 255.0).round().clamp(0, 255);
-
-  int get clampedAlpha => (a * 255.0).round().clamp(0, 255);
 }

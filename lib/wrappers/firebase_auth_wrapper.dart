@@ -18,8 +18,6 @@ class FirebaseAuthWrapper {
 
   Stream<User?> authStateChanges() => FirebaseAuth.instance.authStateChanges();
 
-  Stream<User?> idTokenChanges() => FirebaseAuth.instance.idTokenChanges();
-
   Future<UserCredential> signInWithEmailAndPassword({
     required String email,
     required String password,

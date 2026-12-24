@@ -138,12 +138,6 @@ abstract class AdairFlutterLibLocalizations {
   /// **'Error'**
   String get error;
 
-  /// No description provided for @warning.
-  ///
-  /// In en, this message translates to:
-  /// **'Warning'**
-  String get warning;
-
   /// No description provided for @continueString.
   ///
   /// In en, this message translates to:
@@ -501,12 +495,6 @@ abstract class AdairFlutterLibLocalizations {
   /// In en, this message translates to:
   /// **'Set Permission'**
   String get setPermissionButton;
-
-  /// No description provided for @signInPageEmailLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Email'**
-  String get signInPageEmailLabel;
 
   /// No description provided for @signInPagePasswordLabel.
   ///

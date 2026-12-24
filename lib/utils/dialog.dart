@@ -18,20 +18,6 @@ void showDeleteDialog({
   );
 }
 
-void showConfirmYesDialog({
-  required BuildContext context,
-  Widget? description,
-  VoidCallback? onConfirm,
-}) {
-  showDestructiveDialog(
-    context: context,
-    description: description,
-    cancelText: L10n.get.lib.no,
-    destroyText: L10n.get.lib.yes,
-    onTapDestroy: onConfirm,
-  );
-}
-
 void showWarningDialog({
   required BuildContext context,
   String? title,

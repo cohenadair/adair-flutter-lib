@@ -4,20 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import '../test_utils/testable.dart';
 
 void main() {
-  group("GenericValidator", () {
-    testWidgets("Runner is called", (tester) async {
-      var context = await buildContext(tester);
-      var ran = false;
-      GenericValidator(
-        (_, _) => (_) {
-          ran = true;
-          return null;
-        },
-      ).run(context, "")(context);
-      expect(ran, isTrue);
-    });
-  });
-
   group("NameValidator", () {
     testWidgets("Input", (tester) async {
       var context = await buildContext(tester);

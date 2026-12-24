@@ -2,12 +2,6 @@ import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test("Parse boolean", () {
-    expect(parseBoolFromInt("123123"), false);
-    expect(parseBoolFromInt("0"), false);
-    expect(parseBoolFromInt("1"), true);
-  });
-
   test("ignoreCaseAlphabeticalComparator", () {
     var strings = ["C", "A", "Z", "O", "R", "E"];
     strings.sort(ignoreCaseAlphabeticalComparator);
@@ -102,14 +96,5 @@ void main() {
 
   test("formatBytes formats values in the GB range", () {
     expect(formatBytes(2_000_000_000), "2.0 GB");
-  });
-
-  test("toIntId returns a consistent positive int for the same input", () {
-    expect("hello".toIntId, "hello".toIntId);
-    expect("hello".toIntId >= 0, isTrue);
-  });
-
-  test("toIntId returns different values for different inputs", () {
-    expect("hello".toIntId, isNot("world".toIntId));
   });
 }

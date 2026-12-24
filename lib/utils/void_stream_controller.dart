@@ -14,10 +14,4 @@ class VoidStreamController {
       _controller.add(null);
     }
   }
-
-  /// Closes the underlying [StreamController]. The [VoidStreamController]
-  /// becomes invalid after invoking this method.
-  void close() {
-    _controller.close();
-  }
 }

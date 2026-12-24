@@ -3,39 +3,39 @@
 // Do not manually edit this file.
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'dart:async' as _i8;
+import 'dart:async' as _i21;
 import 'dart:convert' as _i75;
 import 'dart:io' as _i6;
 import 'dart:typed_data' as _i68;
 import 'dart:ui' as _i3;
 
-import 'package:adair_flutter_lib/adair_flutter_lib.dart' as _i23;
-import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart' as _i27;
-import 'package:adair_flutter_lib/managers/app_review_manager.dart' as _i29;
-import 'package:adair_flutter_lib/managers/auth_manager.dart' as _i30;
-import 'package:adair_flutter_lib/managers/contact_info_manager.dart' as _i33;
-import 'package:adair_flutter_lib/managers/email_manager.dart' as _i38;
-import 'package:adair_flutter_lib/managers/manager.dart' as _i31;
+import 'package:adair_flutter_lib/adair_flutter_lib.dart' as _i22;
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart' as _i26;
+import 'package:adair_flutter_lib/managers/app_review_manager.dart' as _i28;
+import 'package:adair_flutter_lib/managers/auth_manager.dart' as _i29;
+import 'package:adair_flutter_lib/managers/contact_info_manager.dart' as _i32;
+import 'package:adair_flutter_lib/managers/email_manager.dart' as _i37;
+import 'package:adair_flutter_lib/managers/manager.dart' as _i30;
 import 'package:adair_flutter_lib/managers/permissions_manager.dart' as _i57;
 import 'package:adair_flutter_lib/managers/properties_manager.dart' as _i58;
 import 'package:adair_flutter_lib/managers/subscription_manager.dart' as _i62;
-import 'package:adair_flutter_lib/managers/time_manager.dart' as _i15;
-import 'package:adair_flutter_lib/utils/log.dart' as _i51;
-import 'package:adair_flutter_lib/wrappers/analytics_wrapper.dart' as _i24;
-import 'package:adair_flutter_lib/wrappers/app_check_wrapper.dart' as _i25;
-import 'package:adair_flutter_lib/wrappers/connection_wrapper.dart' as _i32;
-import 'package:adair_flutter_lib/wrappers/crashlytics_wrapper.dart' as _i34;
-import 'package:adair_flutter_lib/wrappers/device_info_wrapper.dart' as _i37;
+import 'package:adair_flutter_lib/managers/time_manager.dart' as _i13;
+import 'package:adair_flutter_lib/utils/log.dart' as _i50;
+import 'package:adair_flutter_lib/wrappers/analytics_wrapper.dart' as _i23;
+import 'package:adair_flutter_lib/wrappers/app_check_wrapper.dart' as _i24;
+import 'package:adair_flutter_lib/wrappers/connection_wrapper.dart' as _i31;
+import 'package:adair_flutter_lib/wrappers/crashlytics_wrapper.dart' as _i33;
+import 'package:adair_flutter_lib/wrappers/device_info_wrapper.dart' as _i36;
 import 'package:adair_flutter_lib/wrappers/file_picker_wrapper.dart' as _i65;
 import 'package:adair_flutter_lib/wrappers/firebase_auth_wrapper.dart' as _i69;
 import 'package:adair_flutter_lib/wrappers/firebase_wrapper.dart' as _i70;
 import 'package:adair_flutter_lib/wrappers/firestore_wrapper.dart' as _i72;
 import 'package:adair_flutter_lib/wrappers/functions_wrapper.dart' as _i73;
 import 'package:adair_flutter_lib/wrappers/http_wrapper.dart' as _i74;
-import 'package:adair_flutter_lib/wrappers/in_app_review_wrapper.dart' as _i47;
-import 'package:adair_flutter_lib/wrappers/io_wrapper.dart' as _i48;
+import 'package:adair_flutter_lib/wrappers/in_app_review_wrapper.dart' as _i46;
+import 'package:adair_flutter_lib/wrappers/io_wrapper.dart' as _i47;
 import 'package:adair_flutter_lib/wrappers/local_notifications_wrapper.dart'
-    as _i50;
+    as _i49;
 import 'package:adair_flutter_lib/wrappers/method_channel_wrapper.dart' as _i52;
 import 'package:adair_flutter_lib/wrappers/native_time_zone_wrapper.dart'
     as _i53;
@@ -49,47 +49,47 @@ import 'package:adair_flutter_lib/wrappers/shared_preferences_wrapper.dart'
     as _i60;
 import 'package:adair_flutter_lib/wrappers/storage_wrapper.dart' as _i67;
 import 'package:adair_flutter_lib/wrappers/url_launcher_wrapper.dart' as _i63;
-import 'package:cloud_firestore/cloud_firestore.dart' as _i18;
-import 'package:cloud_functions/cloud_functions.dart' as _i19;
+import 'package:cloud_firestore/cloud_firestore.dart' as _i16;
+import 'package:cloud_functions/cloud_functions.dart' as _i17;
 import 'package:cloud_functions_platform_interface/cloud_functions_platform_interface.dart'
-    as _i22;
+    as _i20;
 import 'package:device_info_plus/device_info_plus.dart' as _i5;
 import 'package:file_picker/file_picker.dart' as _i66;
-import 'package:firebase_app_check/firebase_app_check.dart' as _i26;
-import 'package:firebase_auth/firebase_auth.dart' as _i17;
+import 'package:firebase_app_check/firebase_app_check.dart' as _i25;
+import 'package:firebase_auth/firebase_auth.dart' as _i15;
 import 'package:firebase_core/firebase_core.dart' as _i71;
-import 'package:firebase_storage/firebase_storage.dart' as _i16;
-import 'package:flutter/services.dart' as _i10;
+import 'package:firebase_storage/firebase_storage.dart' as _i14;
+import 'package:flutter/services.dart' as _i9;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart'
     as _i7;
 import 'package:flutter_local_notifications/src/initialization_settings.dart'
-    as _i42;
+    as _i41;
 import 'package:flutter_local_notifications/src/notification_details.dart'
-    as _i44;
-import 'package:flutter_local_notifications/src/platform_specifics/android/schedule_mode.dart'
-    as _i45;
-import 'package:flutter_local_notifications/src/types.dart' as _i46;
-import 'package:flutter_local_notifications_platform_interface/flutter_local_notifications_platform_interface.dart'
     as _i43;
-import 'package:http/http.dart' as _i20;
+import 'package:flutter_local_notifications/src/platform_specifics/android/schedule_mode.dart'
+    as _i44;
+import 'package:flutter_local_notifications/src/types.dart' as _i45;
+import 'package:flutter_local_notifications_platform_interface/flutter_local_notifications_platform_interface.dart'
+    as _i42;
+import 'package:http/http.dart' as _i18;
 import 'package:material_ui/material_ui.dart' as _i2;
 import 'package:mockito/mockito.dart' as _i1;
-import 'package:mockito/src/dummies.dart' as _i28;
-import 'package:package_info_plus/package_info_plus.dart' as _i11;
-import 'package:purchases_flutter/models/entitlement_info_wrapper.dart' as _i39;
+import 'package:mockito/src/dummies.dart' as _i27;
+import 'package:package_info_plus/package_info_plus.dart' as _i10;
+import 'package:purchases_flutter/models/entitlement_info_wrapper.dart' as _i38;
 import 'package:purchases_flutter/models/entitlement_infos_wrapper.dart' as _i4;
-import 'package:purchases_flutter/models/period_unit.dart' as _i49;
-import 'package:purchases_flutter/models/store.dart' as _i40;
-import 'package:purchases_flutter/models/store_transaction.dart' as _i35;
+import 'package:purchases_flutter/models/period_unit.dart' as _i48;
+import 'package:purchases_flutter/models/store.dart' as _i39;
+import 'package:purchases_flutter/models/store_transaction.dart' as _i34;
 import 'package:purchases_flutter/models/subscription_info_wrapper.dart'
-    as _i36;
-import 'package:purchases_flutter/models/verification_result.dart' as _i41;
-import 'package:purchases_flutter/object_wrappers.dart' as _i9;
-import 'package:purchases_flutter/purchases_flutter.dart' as _i12;
-import 'package:share_plus/share_plus.dart' as _i21;
-import 'package:shared_preferences/shared_preferences.dart' as _i13;
+    as _i35;
+import 'package:purchases_flutter/models/verification_result.dart' as _i40;
+import 'package:purchases_flutter/object_wrappers.dart' as _i8;
+import 'package:purchases_flutter/purchases_flutter.dart' as _i51;
+import 'package:share_plus/share_plus.dart' as _i19;
+import 'package:shared_preferences/shared_preferences.dart' as _i11;
 import 'package:shared_preferences_platform_interface/types.dart' as _i61;
-import 'package:timezone/timezone.dart' as _i14;
+import 'package:timezone/timezone.dart' as _i12;
 import 'package:url_launcher/url_launcher.dart' as _i64;
 
 // ignore_for_file: type=lint
@@ -152,285 +152,279 @@ class _FakeFlutterLocalNotificationsPlugin_7 extends _i1.SmartFake
   ) : super(parent, parentInvocation);
 }
 
-class _FakeFuture_8<T1> extends _i1.SmartFake implements _i8.Future<T1> {
-  _FakeFuture_8(Object parent, Invocation parentInvocation)
+class _FakeCustomerInfo_8 extends _i1.SmartFake implements _i8.CustomerInfo {
+  _FakeCustomerInfo_8(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeCustomerInfo_9 extends _i1.SmartFake implements _i9.CustomerInfo {
-  _FakeCustomerInfo_9(Object parent, Invocation parentInvocation)
+class _FakeMethodCodec_9 extends _i1.SmartFake implements _i9.MethodCodec {
+  _FakeMethodCodec_9(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeMethodCodec_10 extends _i1.SmartFake implements _i10.MethodCodec {
-  _FakeMethodCodec_10(Object parent, Invocation parentInvocation)
+class _FakeBinaryMessenger_10 extends _i1.SmartFake
+    implements _i9.BinaryMessenger {
+  _FakeBinaryMessenger_10(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeBinaryMessenger_11 extends _i1.SmartFake
-    implements _i10.BinaryMessenger {
-  _FakeBinaryMessenger_11(Object parent, Invocation parentInvocation)
+class _FakeMethodChannel_11 extends _i1.SmartFake implements _i9.MethodChannel {
+  _FakeMethodChannel_11(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeMethodChannel_12 extends _i1.SmartFake
-    implements _i10.MethodChannel {
-  _FakeMethodChannel_12(Object parent, Invocation parentInvocation)
+class _FakePackageInfo_12 extends _i1.SmartFake implements _i10.PackageInfo {
+  _FakePackageInfo_12(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakePackageInfo_13 extends _i1.SmartFake implements _i11.PackageInfo {
-  _FakePackageInfo_13(Object parent, Invocation parentInvocation)
+class _FakeStoreProduct_13 extends _i1.SmartFake implements _i8.StoreProduct {
+  _FakeStoreProduct_13(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeStoreProduct_14 extends _i1.SmartFake implements _i9.StoreProduct {
-  _FakeStoreProduct_14(Object parent, Invocation parentInvocation)
+class _FakePresentedOfferingContext_14 extends _i1.SmartFake
+    implements _i8.PresentedOfferingContext {
+  _FakePresentedOfferingContext_14(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakePresentedOfferingContext_15 extends _i1.SmartFake
-    implements _i9.PresentedOfferingContext {
-  _FakePresentedOfferingContext_15(Object parent, Invocation parentInvocation)
+class _FakeOfferings_15 extends _i1.SmartFake implements _i8.Offerings {
+  _FakeOfferings_15(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeOfferings_16 extends _i1.SmartFake implements _i9.Offerings {
-  _FakeOfferings_16(Object parent, Invocation parentInvocation)
+class _FakePurchaseResult_16 extends _i1.SmartFake
+    implements _i8.PurchaseResult {
+  _FakePurchaseResult_16(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeLogInResult_17 extends _i1.SmartFake implements _i12.LogInResult {
-  _FakeLogInResult_17(Object parent, Invocation parentInvocation)
+class _FakeSharedPreferencesAsync_17 extends _i1.SmartFake
+    implements _i11.SharedPreferencesAsync {
+  _FakeSharedPreferencesAsync_17(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakePurchaseResult_18 extends _i1.SmartFake
-    implements _i9.PurchaseResult {
-  _FakePurchaseResult_18(Object parent, Invocation parentInvocation)
+class _FakeTZDateTime_18 extends _i1.SmartFake implements _i12.TZDateTime {
+  _FakeTZDateTime_18(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeSharedPreferencesAsync_19 extends _i1.SmartFake
-    implements _i13.SharedPreferencesAsync {
-  _FakeSharedPreferencesAsync_19(Object parent, Invocation parentInvocation)
+class _FakeTimeZoneLocation_19 extends _i1.SmartFake
+    implements _i13.TimeZoneLocation {
+  _FakeTimeZoneLocation_19(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeTZDateTime_20 extends _i1.SmartFake implements _i14.TZDateTime {
-  _FakeTZDateTime_20(Object parent, Invocation parentInvocation)
+class _FakeTimeOfDay_20 extends _i1.SmartFake implements _i2.TimeOfDay {
+  _FakeTimeOfDay_20(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeTimeZoneLocation_21 extends _i1.SmartFake
-    implements _i15.TimeZoneLocation {
-  _FakeTimeZoneLocation_21(Object parent, Invocation parentInvocation)
+class _FakeTimeZone_21 extends _i1.SmartFake implements _i12.TimeZone {
+  _FakeTimeZone_21(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeTimeOfDay_22 extends _i1.SmartFake implements _i2.TimeOfDay {
-  _FakeTimeOfDay_22(Object parent, Invocation parentInvocation)
+class _FakeLocation_22 extends _i1.SmartFake implements _i12.Location {
+  _FakeLocation_22(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeTimeZone_23 extends _i1.SmartFake implements _i14.TimeZone {
-  _FakeTimeZone_23(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeLocation_24 extends _i1.SmartFake implements _i14.Location {
-  _FakeLocation_24(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeAndroidBuildVersion_25 extends _i1.SmartFake
+class _FakeAndroidBuildVersion_23 extends _i1.SmartFake
     implements _i5.AndroidBuildVersion {
-  _FakeAndroidBuildVersion_25(Object parent, Invocation parentInvocation)
+  _FakeAndroidBuildVersion_23(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeIosUtsname_26 extends _i1.SmartFake implements _i5.IosUtsname {
-  _FakeIosUtsname_26(Object parent, Invocation parentInvocation)
+class _FakeIosUtsname_24 extends _i1.SmartFake implements _i5.IosUtsname {
+  _FakeIosUtsname_24(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeUploadTask_27 extends _i1.SmartFake implements _i16.UploadTask {
-  _FakeUploadTask_27(Object parent, Invocation parentInvocation)
+class _FakeUploadTask_25 extends _i1.SmartFake implements _i14.UploadTask {
+  _FakeUploadTask_25(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeUserCredential_28 extends _i1.SmartFake
-    implements _i17.UserCredential {
-  _FakeUserCredential_28(Object parent, Invocation parentInvocation)
+class _FakeUserCredential_26 extends _i1.SmartFake
+    implements _i15.UserCredential {
+  _FakeUserCredential_26(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeDocumentReference_29<T extends Object?> extends _i1.SmartFake
-    implements _i18.DocumentReference<T> {
-  _FakeDocumentReference_29(Object parent, Invocation parentInvocation)
+class _FakeDocumentReference_27<T extends Object?> extends _i1.SmartFake
+    implements _i16.DocumentReference<T> {
+  _FakeDocumentReference_27(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeCollectionReference_30<T extends Object?> extends _i1.SmartFake
-    implements _i18.CollectionReference<T> {
-  _FakeCollectionReference_30(Object parent, Invocation parentInvocation)
+class _FakeCollectionReference_28<T extends Object?> extends _i1.SmartFake
+    implements _i16.CollectionReference<T> {
+  _FakeCollectionReference_28(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeWriteBatch_31 extends _i1.SmartFake implements _i18.WriteBatch {
-  _FakeWriteBatch_31(Object parent, Invocation parentInvocation)
+class _FakeWriteBatch_29 extends _i1.SmartFake implements _i16.WriteBatch {
+  _FakeWriteBatch_29(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeHttpsCallable_32 extends _i1.SmartFake
-    implements _i19.HttpsCallable {
-  _FakeHttpsCallable_32(Object parent, Invocation parentInvocation)
+class _FakeHttpsCallable_30 extends _i1.SmartFake
+    implements _i17.HttpsCallable {
+  _FakeHttpsCallable_30(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeClient_33 extends _i1.SmartFake implements _i20.Client {
-  _FakeClient_33(Object parent, Invocation parentInvocation)
+class _FakeClient_31 extends _i1.SmartFake implements _i18.Client {
+  _FakeClient_31(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeResponse_34 extends _i1.SmartFake implements _i20.Response {
-  _FakeResponse_34(Object parent, Invocation parentInvocation)
+class _FakeResponse_32 extends _i1.SmartFake implements _i18.Response {
+  _FakeResponse_32(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeShareResult_35 extends _i1.SmartFake implements _i21.ShareResult {
-  _FakeShareResult_35(Object parent, Invocation parentInvocation)
+class _FakeShareResult_33 extends _i1.SmartFake implements _i19.ShareResult {
+  _FakeShareResult_33(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeHttpsCallablePlatform_36 extends _i1.SmartFake
-    implements _i22.HttpsCallablePlatform {
-  _FakeHttpsCallablePlatform_36(Object parent, Invocation parentInvocation)
+class _FakeHttpsCallablePlatform_34 extends _i1.SmartFake
+    implements _i20.HttpsCallablePlatform {
+  _FakeHttpsCallablePlatform_34(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeHttpsCallableResult_37<T1> extends _i1.SmartFake
-    implements _i19.HttpsCallableResult<T1> {
-  _FakeHttpsCallableResult_37(Object parent, Invocation parentInvocation)
+class _FakeHttpsCallableResult_35<T1> extends _i1.SmartFake
+    implements _i17.HttpsCallableResult<T1> {
+  _FakeHttpsCallableResult_35(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeFirebaseStorage_38 extends _i1.SmartFake
-    implements _i16.FirebaseStorage {
-  _FakeFirebaseStorage_38(Object parent, Invocation parentInvocation)
+class _FakeFirebaseStorage_36 extends _i1.SmartFake
+    implements _i14.FirebaseStorage {
+  _FakeFirebaseStorage_36(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeReference_39 extends _i1.SmartFake implements _i16.Reference {
-  _FakeReference_39(Object parent, Invocation parentInvocation)
+class _FakeReference_37 extends _i1.SmartFake implements _i14.Reference {
+  _FakeReference_37(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeTaskSnapshot_40 extends _i1.SmartFake implements _i16.TaskSnapshot {
-  _FakeTaskSnapshot_40(Object parent, Invocation parentInvocation)
+class _FakeTaskSnapshot_38 extends _i1.SmartFake implements _i14.TaskSnapshot {
+  _FakeTaskSnapshot_38(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeUserMetadata_41 extends _i1.SmartFake implements _i17.UserMetadata {
-  _FakeUserMetadata_41(Object parent, Invocation parentInvocation)
+class _FakeFuture_39<T> extends _i1.SmartFake implements _i21.Future<T> {
+  _FakeFuture_39(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeMultiFactor_42 extends _i1.SmartFake implements _i17.MultiFactor {
-  _FakeMultiFactor_42(Object parent, Invocation parentInvocation)
+class _FakeUserMetadata_40 extends _i1.SmartFake implements _i15.UserMetadata {
+  _FakeUserMetadata_40(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeIdTokenResult_43 extends _i1.SmartFake
-    implements _i17.IdTokenResult {
-  _FakeIdTokenResult_43(Object parent, Invocation parentInvocation)
+class _FakeMultiFactor_41 extends _i1.SmartFake implements _i15.MultiFactor {
+  _FakeMultiFactor_41(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeConfirmationResult_44 extends _i1.SmartFake
-    implements _i17.ConfirmationResult {
-  _FakeConfirmationResult_44(Object parent, Invocation parentInvocation)
+class _FakeIdTokenResult_42 extends _i1.SmartFake
+    implements _i15.IdTokenResult {
+  _FakeIdTokenResult_42(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeUser_45 extends _i1.SmartFake implements _i17.User {
-  _FakeUser_45(Object parent, Invocation parentInvocation)
+class _FakeConfirmationResult_43 extends _i1.SmartFake
+    implements _i15.ConfirmationResult {
+  _FakeConfirmationResult_43(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeSnapshotMetadata_46 extends _i1.SmartFake
-    implements _i18.SnapshotMetadata {
-  _FakeSnapshotMetadata_46(Object parent, Invocation parentInvocation)
+class _FakeUser_44 extends _i1.SmartFake implements _i15.User {
+  _FakeUser_44(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeFirebaseFirestore_47 extends _i1.SmartFake
-    implements _i18.FirebaseFirestore {
-  _FakeFirebaseFirestore_47(Object parent, Invocation parentInvocation)
+class _FakeSnapshotMetadata_45 extends _i1.SmartFake
+    implements _i16.SnapshotMetadata {
+  _FakeSnapshotMetadata_45(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeQuery_48<T extends Object?> extends _i1.SmartFake
-    implements _i18.Query<T> {
-  _FakeQuery_48(Object parent, Invocation parentInvocation)
+class _FakeFirebaseFirestore_46 extends _i1.SmartFake
+    implements _i16.FirebaseFirestore {
+  _FakeFirebaseFirestore_46(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeQuerySnapshot_49<T extends Object?> extends _i1.SmartFake
-    implements _i18.QuerySnapshot<T> {
-  _FakeQuerySnapshot_49(Object parent, Invocation parentInvocation)
+class _FakeQuery_47<T extends Object?> extends _i1.SmartFake
+    implements _i16.Query<T> {
+  _FakeQuery_47(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeAggregateQuery_50 extends _i1.SmartFake
-    implements _i18.AggregateQuery {
-  _FakeAggregateQuery_50(Object parent, Invocation parentInvocation)
+class _FakeQuerySnapshot_48<T extends Object?> extends _i1.SmartFake
+    implements _i16.QuerySnapshot<T> {
+  _FakeQuerySnapshot_48(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeDocumentSnapshot_51<T extends Object?> extends _i1.SmartFake
-    implements _i18.DocumentSnapshot<T> {
-  _FakeDocumentSnapshot_51(Object parent, Invocation parentInvocation)
+class _FakeAggregateQuery_49 extends _i1.SmartFake
+    implements _i16.AggregateQuery {
+  _FakeAggregateQuery_49(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
+}
+
+class _FakeDocumentSnapshot_50<T extends Object?> extends _i1.SmartFake
+    implements _i16.DocumentSnapshot<T> {
+  _FakeDocumentSnapshot_50(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
 /// A class which mocks [AdairFlutterLib].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockAdairFlutterLib extends _i1.Mock implements _i23.AdairFlutterLib {
+class MockAdairFlutterLib extends _i1.Mock implements _i22.AdairFlutterLib {
   MockAdairFlutterLib() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i8.Future<void> init() =>
+  _i21.Future<void> init() =>
       (super.noSuchMethod(
             Invocation.method(#init, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 }
 
 /// A class which mocks [AnalyticsWrapper].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockAnalyticsWrapper extends _i1.Mock implements _i24.AnalyticsWrapper {
+class MockAnalyticsWrapper extends _i1.Mock implements _i23.AnalyticsWrapper {
   MockAnalyticsWrapper() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i8.Future<void> setAnalyticsCollectionEnabled(bool? enabled) =>
+  _i21.Future<void> setAnalyticsCollectionEnabled(bool? enabled) =>
       (super.noSuchMethod(
             Invocation.method(#setAnalyticsCollectionEnabled, [enabled]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> logEvent({
+  _i21.Future<void> logEvent({
     required String? name,
     Map<String, Object>? parameters,
   }) =>
@@ -439,43 +433,43 @@ class MockAnalyticsWrapper extends _i1.Mock implements _i24.AnalyticsWrapper {
               #name: name,
               #parameters: parameters,
             }),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 }
 
 /// A class which mocks [AppCheckWrapper].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockAppCheckWrapper extends _i1.Mock implements _i25.AppCheckWrapper {
+class MockAppCheckWrapper extends _i1.Mock implements _i24.AppCheckWrapper {
   MockAppCheckWrapper() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i8.Future<void> activate({
-    _i26.AndroidAppCheckProvider? providerAndroid =
-        const _i26.AndroidPlayIntegrityProvider(),
-    _i26.AppleAppCheckProvider? providerApple =
-        const _i26.AppleAppAttestWithDeviceCheckFallbackProvider(),
+  _i21.Future<void> activate({
+    _i25.AndroidAppCheckProvider? providerAndroid =
+        const _i25.AndroidPlayIntegrityProvider(),
+    _i25.AppleAppCheckProvider? providerApple =
+        const _i25.AppleAppAttestWithDeviceCheckFallbackProvider(),
   }) =>
       (super.noSuchMethod(
             Invocation.method(#activate, [], {
               #providerAndroid: providerAndroid,
               #providerApple: providerApple,
             }),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 }
 
 /// A class which mocks [AdairFlutterLibAppConfig].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockAdairFlutterLibAppConfig extends _i1.Mock
-    implements _i27.AdairFlutterLibAppConfig {
+    implements _i26.AdairFlutterLibAppConfig {
   MockAdairFlutterLibAppConfig() {
     _i1.throwOnMissingStub(this);
   }
@@ -484,7 +478,7 @@ class MockAdairFlutterLibAppConfig extends _i1.Mock
   String get appName =>
       (super.noSuchMethod(
             Invocation.getter(#appName),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#appName),
             ),
@@ -523,7 +517,7 @@ class MockAdairFlutterLibAppConfig extends _i1.Mock
   String get logPrefix =>
       (super.noSuchMethod(
             Invocation.getter(#logPrefix),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#logPrefix),
             ),
@@ -534,7 +528,7 @@ class MockAdairFlutterLibAppConfig extends _i1.Mock
   String get signInLogo =>
       (super.noSuchMethod(
             Invocation.getter(#signInLogo),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#signInLogo),
             ),
@@ -545,7 +539,7 @@ class MockAdairFlutterLibAppConfig extends _i1.Mock
   String get landingLogo =>
       (super.noSuchMethod(
             Invocation.getter(#landingLogo),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#landingLogo),
             ),
@@ -556,7 +550,7 @@ class MockAdairFlutterLibAppConfig extends _i1.Mock
   String get proLogo =>
       (super.noSuchMethod(
             Invocation.getter(#proLogo),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#proLogo),
             ),
@@ -567,7 +561,7 @@ class MockAdairFlutterLibAppConfig extends _i1.Mock
   String get appStoreId =>
       (super.noSuchMethod(
             Invocation.getter(#appStoreId),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#appStoreId),
             ),
@@ -642,19 +636,19 @@ class MockAdairFlutterLibAppConfig extends _i1.Mock
 /// A class which mocks [AppReviewManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockAppReviewManager extends _i1.Mock implements _i29.AppReviewManager {
+class MockAppReviewManager extends _i1.Mock implements _i28.AppReviewManager {
   MockAppReviewManager() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i8.Future<void> init() =>
+  _i21.Future<void> init() =>
       (super.noSuchMethod(
             Invocation.method(#init, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
   void configure({required int? eventThreshold}) => super.noSuchMethod(
@@ -663,43 +657,43 @@ class MockAppReviewManager extends _i1.Mock implements _i29.AppReviewManager {
   );
 
   @override
-  _i8.Future<void> onQualifyingEventOccurred({bool? skip = false}) =>
+  _i21.Future<void> onQualifyingEventOccurred({bool? skip = false}) =>
       (super.noSuchMethod(
             Invocation.method(#onQualifyingEventOccurred, [], {#skip: skip}),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> onSignOut() =>
+  _i21.Future<void> onSignOut() =>
       (super.noSuchMethod(
             Invocation.method(#onSignOut, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 }
 
 /// A class which mocks [AuthManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockAuthManager extends _i1.Mock implements _i30.AuthManager {
+class MockAuthManager extends _i1.Mock implements _i29.AuthManager {
   MockAuthManager() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  set managers(List<_i31.Manager>? managers) => super.noSuchMethod(
+  set managers(List<_i30.Manager>? managers) => super.noSuchMethod(
     Invocation.setter(#managers, managers),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i8.Future<String?> signIn({
+  _i21.Future<String?> signIn({
     required String? email,
     required String? password,
-    _i8.Future<String?> Function()? verification,
+    _i21.Future<String?> Function()? verification,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#signIn, [], {
@@ -707,149 +701,149 @@ class MockAuthManager extends _i1.Mock implements _i30.AuthManager {
               #password: password,
               #verification: verification,
             }),
-            returnValue: _i8.Future<String?>.value(),
+            returnValue: _i21.Future<String?>.value(),
           )
-          as _i8.Future<String?>);
+          as _i21.Future<String?>);
 
   @override
-  _i8.Future<String?> verifyCurrentUser(
-    _i8.Future<String?> Function()? verification,
+  _i21.Future<String?> verifyCurrentUser(
+    _i21.Future<String?> Function()? verification,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#verifyCurrentUser, [verification]),
-            returnValue: _i8.Future<String?>.value(),
+            returnValue: _i21.Future<String?>.value(),
           )
-          as _i8.Future<String?>);
+          as _i21.Future<String?>);
 
   @override
-  _i8.Future<void> signOut() =>
+  _i21.Future<void> signOut() =>
       (super.noSuchMethod(
             Invocation.method(#signOut, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 }
 
 /// A class which mocks [ConnectionWrapper].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockConnectionWrapper extends _i1.Mock implements _i32.ConnectionWrapper {
+class MockConnectionWrapper extends _i1.Mock implements _i31.ConnectionWrapper {
   MockConnectionWrapper() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i8.Future<bool> hasInternetAccess({List<Uri>? uris}) =>
+  _i21.Future<bool> hasInternetAccess({List<Uri>? uris}) =>
       (super.noSuchMethod(
             Invocation.method(#hasInternetAccess, [], {#uris: uris}),
-            returnValue: _i8.Future<bool>.value(false),
+            returnValue: _i21.Future<bool>.value(false),
           )
-          as _i8.Future<bool>);
+          as _i21.Future<bool>);
 }
 
 /// A class which mocks [ContactInfoManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockContactInfoManager extends _i1.Mock
-    implements _i33.ContactInfoManager {
+    implements _i32.ContactInfoManager {
   MockContactInfoManager() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i8.Future<void> init() =>
+  _i21.Future<void> init() =>
       (super.noSuchMethod(
             Invocation.method(#init, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> setName(String? name) =>
+  _i21.Future<void> setName(String? name) =>
       (super.noSuchMethod(
             Invocation.method(#setName, [name]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> setEmail(String? email) =>
+  _i21.Future<void> setEmail(String? email) =>
       (super.noSuchMethod(
             Invocation.method(#setEmail, [email]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> migrate({String? name, String? email}) =>
+  _i21.Future<void> migrate({String? name, String? email}) =>
       (super.noSuchMethod(
             Invocation.method(#migrate, [], {#name: name, #email: email}),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> onSignOut() =>
+  _i21.Future<void> onSignOut() =>
       (super.noSuchMethod(
             Invocation.method(#onSignOut, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 }
 
 /// A class which mocks [CrashlyticsWrapper].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockCrashlyticsWrapper extends _i1.Mock
-    implements _i34.CrashlyticsWrapper {
+    implements _i33.CrashlyticsWrapper {
   MockCrashlyticsWrapper() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i8.Future<void> setCrashlyticsCollectionEnabled(bool? enabled) =>
+  _i21.Future<void> setCrashlyticsCollectionEnabled(bool? enabled) =>
       (super.noSuchMethod(
             Invocation.method(#setCrashlyticsCollectionEnabled, [enabled]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> log(String? message) =>
+  _i21.Future<void> log(String? message) =>
       (super.noSuchMethod(
             Invocation.method(#log, [message]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> setUserId(String? identifier) =>
+  _i21.Future<void> setUserId(String? identifier) =>
       (super.noSuchMethod(
             Invocation.method(#setUserId, [identifier]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> setCustomKey(String? key, Object? value) =>
+  _i21.Future<void> setCustomKey(String? key, Object? value) =>
       (super.noSuchMethod(
             Invocation.method(#setCustomKey, [key, value]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> recordError(
+  _i21.Future<void> recordError(
     dynamic message,
     StackTrace? stack, {
     dynamic reason,
@@ -868,16 +862,16 @@ class MockCrashlyticsWrapper extends _i1.Mock
                 #fatal: fatal,
               },
             ),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 }
 
 /// A class which mocks [CustomerInfo].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockCustomerInfo extends _i1.Mock implements _i9.CustomerInfo {
+class MockCustomerInfo extends _i1.Mock implements _i8.CustomerInfo {
   MockCustomerInfo() {
     _i1.throwOnMissingStub(this);
   }
@@ -918,18 +912,18 @@ class MockCustomerInfo extends _i1.Mock implements _i9.CustomerInfo {
           as List<String>);
 
   @override
-  List<_i35.StoreTransaction> get nonSubscriptionTransactions =>
+  List<_i34.StoreTransaction> get nonSubscriptionTransactions =>
       (super.noSuchMethod(
             Invocation.getter(#nonSubscriptionTransactions),
-            returnValue: <_i35.StoreTransaction>[],
+            returnValue: <_i34.StoreTransaction>[],
           )
-          as List<_i35.StoreTransaction>);
+          as List<_i34.StoreTransaction>);
 
   @override
   String get firstSeen =>
       (super.noSuchMethod(
             Invocation.getter(#firstSeen),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#firstSeen),
             ),
@@ -940,7 +934,7 @@ class MockCustomerInfo extends _i1.Mock implements _i9.CustomerInfo {
   String get originalAppUserId =>
       (super.noSuchMethod(
             Invocation.getter(#originalAppUserId),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#originalAppUserId),
             ),
@@ -959,7 +953,7 @@ class MockCustomerInfo extends _i1.Mock implements _i9.CustomerInfo {
   String get requestDate =>
       (super.noSuchMethod(
             Invocation.getter(#requestDate),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#requestDate),
             ),
@@ -967,12 +961,12 @@ class MockCustomerInfo extends _i1.Mock implements _i9.CustomerInfo {
           as String);
 
   @override
-  Map<String, _i36.SubscriptionInfo> get subscriptionsByProductIdentifier =>
+  Map<String, _i35.SubscriptionInfo> get subscriptionsByProductIdentifier =>
       (super.noSuchMethod(
             Invocation.getter(#subscriptionsByProductIdentifier),
-            returnValue: <String, _i36.SubscriptionInfo>{},
+            returnValue: <String, _i35.SubscriptionInfo>{},
           )
-          as Map<String, _i36.SubscriptionInfo>);
+          as Map<String, _i35.SubscriptionInfo>);
 
   @override
   List<Object?> get props =>
@@ -983,49 +977,49 @@ class MockCustomerInfo extends _i1.Mock implements _i9.CustomerInfo {
 /// A class which mocks [DeviceInfoWrapper].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockDeviceInfoWrapper extends _i1.Mock implements _i37.DeviceInfoWrapper {
+class MockDeviceInfoWrapper extends _i1.Mock implements _i36.DeviceInfoWrapper {
   MockDeviceInfoWrapper() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i8.Future<_i5.AndroidDeviceInfo> get androidInfo =>
+  _i21.Future<_i5.AndroidDeviceInfo> get androidInfo =>
       (super.noSuchMethod(
             Invocation.getter(#androidInfo),
-            returnValue: _i8.Future<_i5.AndroidDeviceInfo>.value(
+            returnValue: _i21.Future<_i5.AndroidDeviceInfo>.value(
               _FakeAndroidDeviceInfo_3(this, Invocation.getter(#androidInfo)),
             ),
           )
-          as _i8.Future<_i5.AndroidDeviceInfo>);
+          as _i21.Future<_i5.AndroidDeviceInfo>);
 
   @override
-  _i8.Future<_i5.IosDeviceInfo> get iosInfo =>
+  _i21.Future<_i5.IosDeviceInfo> get iosInfo =>
       (super.noSuchMethod(
             Invocation.getter(#iosInfo),
-            returnValue: _i8.Future<_i5.IosDeviceInfo>.value(
+            returnValue: _i21.Future<_i5.IosDeviceInfo>.value(
               _FakeIosDeviceInfo_4(this, Invocation.getter(#iosInfo)),
             ),
           )
-          as _i8.Future<_i5.IosDeviceInfo>);
+          as _i21.Future<_i5.IosDeviceInfo>);
 }
 
 /// A class which mocks [EmailManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockEmailManager extends _i1.Mock implements _i38.EmailManager {
+class MockEmailManager extends _i1.Mock implements _i37.EmailManager {
   MockEmailManager() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i8.Future<_i38.EmailSendResult> send({
+  _i21.Future<_i37.EmailSendResult> send({
     required String? appName,
     required String? replyToEmail,
     required String? replyToName,
     required String? subject,
     required String? text,
     required String? userMessage,
-    List<_i38.EmailAttachment>? attachments = const [],
+    List<_i37.EmailAttachment>? attachments = const [],
     bool? isSpamFilterEnabled = true,
   }) =>
       (super.noSuchMethod(
@@ -1039,17 +1033,17 @@ class MockEmailManager extends _i1.Mock implements _i38.EmailManager {
               #attachments: attachments,
               #isSpamFilterEnabled: isSpamFilterEnabled,
             }),
-            returnValue: _i8.Future<_i38.EmailSendResult>.value(
-              _i38.EmailSendResult.sent,
+            returnValue: _i21.Future<_i37.EmailSendResult>.value(
+              _i37.EmailSendResult.sent,
             ),
           )
-          as _i8.Future<_i38.EmailSendResult>);
+          as _i21.Future<_i37.EmailSendResult>);
 }
 
 /// A class which mocks [EntitlementInfo].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockEntitlementInfo extends _i1.Mock implements _i39.EntitlementInfo {
+class MockEntitlementInfo extends _i1.Mock implements _i38.EntitlementInfo {
   MockEntitlementInfo() {
     _i1.throwOnMissingStub(this);
   }
@@ -1058,7 +1052,7 @@ class MockEntitlementInfo extends _i1.Mock implements _i39.EntitlementInfo {
   String get identifier =>
       (super.noSuchMethod(
             Invocation.getter(#identifier),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#identifier),
             ),
@@ -1079,7 +1073,7 @@ class MockEntitlementInfo extends _i1.Mock implements _i39.EntitlementInfo {
   String get latestPurchaseDate =>
       (super.noSuchMethod(
             Invocation.getter(#latestPurchaseDate),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#latestPurchaseDate),
             ),
@@ -1090,7 +1084,7 @@ class MockEntitlementInfo extends _i1.Mock implements _i39.EntitlementInfo {
   String get originalPurchaseDate =>
       (super.noSuchMethod(
             Invocation.getter(#originalPurchaseDate),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#originalPurchaseDate),
             ),
@@ -1101,7 +1095,7 @@ class MockEntitlementInfo extends _i1.Mock implements _i39.EntitlementInfo {
   String get productIdentifier =>
       (super.noSuchMethod(
             Invocation.getter(#productIdentifier),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#productIdentifier),
             ),
@@ -1114,36 +1108,36 @@ class MockEntitlementInfo extends _i1.Mock implements _i39.EntitlementInfo {
           as bool);
 
   @override
-  _i39.OwnershipType get ownershipType =>
+  _i38.OwnershipType get ownershipType =>
       (super.noSuchMethod(
             Invocation.getter(#ownershipType),
-            returnValue: _i39.OwnershipType.purchased,
+            returnValue: _i38.OwnershipType.purchased,
           )
-          as _i39.OwnershipType);
+          as _i38.OwnershipType);
 
   @override
-  _i40.Store get store =>
+  _i39.Store get store =>
       (super.noSuchMethod(
             Invocation.getter(#store),
-            returnValue: _i40.Store.appStore,
+            returnValue: _i39.Store.appStore,
           )
-          as _i40.Store);
+          as _i39.Store);
 
   @override
-  _i39.PeriodType get periodType =>
+  _i38.PeriodType get periodType =>
       (super.noSuchMethod(
             Invocation.getter(#periodType),
-            returnValue: _i39.PeriodType.intro,
+            returnValue: _i38.PeriodType.intro,
           )
-          as _i39.PeriodType);
+          as _i38.PeriodType);
 
   @override
-  _i41.VerificationResult get verification =>
+  _i40.VerificationResult get verification =>
       (super.noSuchMethod(
             Invocation.getter(#verification),
-            returnValue: _i41.VerificationResult.notRequested,
+            returnValue: _i40.VerificationResult.notRequested,
           )
-          as _i41.VerificationResult);
+          as _i40.VerificationResult);
 
   @override
   List<Object?> get props =>
@@ -1160,28 +1154,28 @@ class MockEntitlementInfos extends _i1.Mock implements _i4.EntitlementInfos {
   }
 
   @override
-  Map<String, _i39.EntitlementInfo> get all =>
+  Map<String, _i38.EntitlementInfo> get all =>
       (super.noSuchMethod(
             Invocation.getter(#all),
-            returnValue: <String, _i39.EntitlementInfo>{},
+            returnValue: <String, _i38.EntitlementInfo>{},
           )
-          as Map<String, _i39.EntitlementInfo>);
+          as Map<String, _i38.EntitlementInfo>);
 
   @override
-  Map<String, _i39.EntitlementInfo> get active =>
+  Map<String, _i38.EntitlementInfo> get active =>
       (super.noSuchMethod(
             Invocation.getter(#active),
-            returnValue: <String, _i39.EntitlementInfo>{},
+            returnValue: <String, _i38.EntitlementInfo>{},
           )
-          as Map<String, _i39.EntitlementInfo>);
+          as Map<String, _i38.EntitlementInfo>);
 
   @override
-  _i41.VerificationResult get verification =>
+  _i40.VerificationResult get verification =>
       (super.noSuchMethod(
             Invocation.getter(#verification),
-            returnValue: _i41.VerificationResult.notRequested,
+            returnValue: _i40.VerificationResult.notRequested,
           )
-          as _i41.VerificationResult);
+          as _i40.VerificationResult);
 
   @override
   List<Object?> get props =>
@@ -1199,11 +1193,11 @@ class MockFlutterLocalNotificationsPlugin extends _i1.Mock
   }
 
   @override
-  _i8.Future<bool?> initialize(
-    _i42.InitializationSettings? initializationSettings, {
-    _i43.DidReceiveNotificationResponseCallback?
+  _i21.Future<bool?> initialize(
+    _i41.InitializationSettings? initializationSettings, {
+    _i42.DidReceiveNotificationResponseCallback?
     onDidReceiveNotificationResponse,
-    _i43.DidReceiveBackgroundNotificationResponseCallback?
+    _i42.DidReceiveBackgroundNotificationResponseCallback?
     onDidReceiveBackgroundNotificationResponse,
   }) =>
       (super.noSuchMethod(
@@ -1217,25 +1211,26 @@ class MockFlutterLocalNotificationsPlugin extends _i1.Mock
                     onDidReceiveBackgroundNotificationResponse,
               },
             ),
-            returnValue: _i8.Future<bool?>.value(),
+            returnValue: _i21.Future<bool?>.value(),
           )
-          as _i8.Future<bool?>);
+          as _i21.Future<bool?>);
 
   @override
-  _i8.Future<_i43.NotificationAppLaunchDetails?>
+  _i21.Future<_i42.NotificationAppLaunchDetails?>
   getNotificationAppLaunchDetails() =>
       (super.noSuchMethod(
             Invocation.method(#getNotificationAppLaunchDetails, []),
-            returnValue: _i8.Future<_i43.NotificationAppLaunchDetails?>.value(),
+            returnValue:
+                _i21.Future<_i42.NotificationAppLaunchDetails?>.value(),
           )
-          as _i8.Future<_i43.NotificationAppLaunchDetails?>);
+          as _i21.Future<_i42.NotificationAppLaunchDetails?>);
 
   @override
-  _i8.Future<void> show(
+  _i21.Future<void> show(
     int? id,
     String? title,
     String? body,
-    _i44.NotificationDetails? notificationDetails, {
+    _i43.NotificationDetails? notificationDetails, {
     String? payload,
   }) =>
       (super.noSuchMethod(
@@ -1244,48 +1239,48 @@ class MockFlutterLocalNotificationsPlugin extends _i1.Mock
               [id, title, body, notificationDetails],
               {#payload: payload},
             ),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> cancel(int? id, {String? tag}) =>
+  _i21.Future<void> cancel(int? id, {String? tag}) =>
       (super.noSuchMethod(
             Invocation.method(#cancel, [id], {#tag: tag}),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> cancelAll() =>
+  _i21.Future<void> cancelAll() =>
       (super.noSuchMethod(
             Invocation.method(#cancelAll, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> cancelAllPendingNotifications() =>
+  _i21.Future<void> cancelAllPendingNotifications() =>
       (super.noSuchMethod(
             Invocation.method(#cancelAllPendingNotifications, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> zonedSchedule(
+  _i21.Future<void> zonedSchedule(
     int? id,
     String? title,
     String? body,
-    _i14.TZDateTime? scheduledDate,
-    _i44.NotificationDetails? notificationDetails, {
-    required _i45.AndroidScheduleMode? androidScheduleMode,
+    _i12.TZDateTime? scheduledDate,
+    _i43.NotificationDetails? notificationDetails, {
+    required _i44.AndroidScheduleMode? androidScheduleMode,
     String? payload,
-    _i46.DateTimeComponents? matchDateTimeComponents,
+    _i45.DateTimeComponents? matchDateTimeComponents,
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -1297,19 +1292,19 @@ class MockFlutterLocalNotificationsPlugin extends _i1.Mock
                 #matchDateTimeComponents: matchDateTimeComponents,
               },
             ),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> periodicallyShow(
+  _i21.Future<void> periodicallyShow(
     int? id,
     String? title,
     String? body,
-    _i43.RepeatInterval? repeatInterval,
-    _i44.NotificationDetails? notificationDetails, {
-    required _i45.AndroidScheduleMode? androidScheduleMode,
+    _i42.RepeatInterval? repeatInterval,
+    _i43.NotificationDetails? notificationDetails, {
+    required _i44.AndroidScheduleMode? androidScheduleMode,
     String? payload,
   }) =>
       (super.noSuchMethod(
@@ -1318,20 +1313,20 @@ class MockFlutterLocalNotificationsPlugin extends _i1.Mock
               [id, title, body, repeatInterval, notificationDetails],
               {#androidScheduleMode: androidScheduleMode, #payload: payload},
             ),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> periodicallyShowWithDuration(
+  _i21.Future<void> periodicallyShowWithDuration(
     int? id,
     String? title,
     String? body,
     Duration? repeatDurationInterval,
-    _i44.NotificationDetails? notificationDetails, {
-    _i45.AndroidScheduleMode? androidScheduleMode =
-        _i45.AndroidScheduleMode.exact,
+    _i43.NotificationDetails? notificationDetails, {
+    _i44.AndroidScheduleMode? androidScheduleMode =
+        _i44.AndroidScheduleMode.exact,
     String? payload,
   }) =>
       (super.noSuchMethod(
@@ -1340,74 +1335,74 @@ class MockFlutterLocalNotificationsPlugin extends _i1.Mock
               [id, title, body, repeatDurationInterval, notificationDetails],
               {#androidScheduleMode: androidScheduleMode, #payload: payload},
             ),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<List<_i43.PendingNotificationRequest>>
+  _i21.Future<List<_i42.PendingNotificationRequest>>
   pendingNotificationRequests() =>
       (super.noSuchMethod(
             Invocation.method(#pendingNotificationRequests, []),
             returnValue:
-                _i8.Future<List<_i43.PendingNotificationRequest>>.value(
-                  <_i43.PendingNotificationRequest>[],
+                _i21.Future<List<_i42.PendingNotificationRequest>>.value(
+                  <_i42.PendingNotificationRequest>[],
                 ),
           )
-          as _i8.Future<List<_i43.PendingNotificationRequest>>);
+          as _i21.Future<List<_i42.PendingNotificationRequest>>);
 
   @override
-  _i8.Future<List<_i43.ActiveNotification>> getActiveNotifications() =>
+  _i21.Future<List<_i42.ActiveNotification>> getActiveNotifications() =>
       (super.noSuchMethod(
             Invocation.method(#getActiveNotifications, []),
-            returnValue: _i8.Future<List<_i43.ActiveNotification>>.value(
-              <_i43.ActiveNotification>[],
+            returnValue: _i21.Future<List<_i42.ActiveNotification>>.value(
+              <_i42.ActiveNotification>[],
             ),
           )
-          as _i8.Future<List<_i43.ActiveNotification>>);
+          as _i21.Future<List<_i42.ActiveNotification>>);
 }
 
 /// A class which mocks [InAppReviewWrapper].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockInAppReviewWrapper extends _i1.Mock
-    implements _i47.InAppReviewWrapper {
+    implements _i46.InAppReviewWrapper {
   MockInAppReviewWrapper() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i8.Future<bool> isAvailable() =>
+  _i21.Future<bool> isAvailable() =>
       (super.noSuchMethod(
             Invocation.method(#isAvailable, []),
-            returnValue: _i8.Future<bool>.value(false),
+            returnValue: _i21.Future<bool>.value(false),
           )
-          as _i8.Future<bool>);
+          as _i21.Future<bool>);
 
   @override
-  _i8.Future<void> requestReview() =>
+  _i21.Future<void> requestReview() =>
       (super.noSuchMethod(
             Invocation.method(#requestReview, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> openStoreListing({String? appStoreId}) =>
+  _i21.Future<void> openStoreListing({String? appStoreId}) =>
       (super.noSuchMethod(
             Invocation.method(#openStoreListing, [], {#appStoreId: appStoreId}),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 }
 
 /// A class which mocks [IoWrapper].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockIoWrapper extends _i1.Mock implements _i48.IoWrapper {
+class MockIoWrapper extends _i1.Mock implements _i47.IoWrapper {
   MockIoWrapper() {
     _i1.throwOnMissingStub(this);
   }
@@ -1430,11 +1425,6 @@ class MockIoWrapper extends _i1.Mock implements _i48.IoWrapper {
   @override
   bool get isMacOS =>
       (super.noSuchMethod(Invocation.getter(#isMacOS), returnValue: false)
-          as bool);
-
-  @override
-  bool get isWeb =>
-      (super.noSuchMethod(Invocation.getter(#isWeb), returnValue: false)
           as bool);
 
   @override
@@ -1470,20 +1460,20 @@ class MockIoWrapper extends _i1.Mock implements _i48.IoWrapper {
           as _i6.File);
 
   @override
-  _i8.Future<List<_i6.InternetAddress>> lookup(String? host) =>
+  _i21.Future<List<_i6.InternetAddress>> lookup(String? host) =>
       (super.noSuchMethod(
             Invocation.method(#lookup, [host]),
-            returnValue: _i8.Future<List<_i6.InternetAddress>>.value(
+            returnValue: _i21.Future<List<_i6.InternetAddress>>.value(
               <_i6.InternetAddress>[],
             ),
           )
-          as _i8.Future<List<_i6.InternetAddress>>);
+          as _i21.Future<List<_i6.InternetAddress>>);
 }
 
 /// A class which mocks [IntroductoryPrice].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockIntroductoryPrice extends _i1.Mock implements _i9.IntroductoryPrice {
+class MockIntroductoryPrice extends _i1.Mock implements _i8.IntroductoryPrice {
   MockIntroductoryPrice() {
     _i1.throwOnMissingStub(this);
   }
@@ -1497,7 +1487,7 @@ class MockIntroductoryPrice extends _i1.Mock implements _i9.IntroductoryPrice {
   String get priceString =>
       (super.noSuchMethod(
             Invocation.getter(#priceString),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#priceString),
             ),
@@ -1508,7 +1498,7 @@ class MockIntroductoryPrice extends _i1.Mock implements _i9.IntroductoryPrice {
   String get period =>
       (super.noSuchMethod(
             Invocation.getter(#period),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#period),
             ),
@@ -1520,12 +1510,12 @@ class MockIntroductoryPrice extends _i1.Mock implements _i9.IntroductoryPrice {
       (super.noSuchMethod(Invocation.getter(#cycles), returnValue: 0) as int);
 
   @override
-  _i49.PeriodUnit get periodUnit =>
+  _i48.PeriodUnit get periodUnit =>
       (super.noSuchMethod(
             Invocation.getter(#periodUnit),
-            returnValue: _i49.PeriodUnit.day,
+            returnValue: _i48.PeriodUnit.day,
           )
-          as _i49.PeriodUnit);
+          as _i48.PeriodUnit);
 
   @override
   int get periodNumberOfUnits =>
@@ -1545,7 +1535,7 @@ class MockIntroductoryPrice extends _i1.Mock implements _i9.IntroductoryPrice {
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockLocalNotificationsWrapper extends _i1.Mock
-    implements _i50.LocalNotificationsWrapper {
+    implements _i49.LocalNotificationsWrapper {
   MockLocalNotificationsWrapper() {
     _i1.throwOnMissingStub(this);
   }
@@ -1565,7 +1555,7 @@ class MockLocalNotificationsWrapper extends _i1.Mock
 /// A class which mocks [Log].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockLog extends _i1.Mock implements _i51.Log {
+class MockLog extends _i1.Mock implements _i50.Log {
   MockLog() {
     _i1.throwOnMissingStub(this);
   }
@@ -1610,7 +1600,7 @@ class MockLog extends _i1.Mock implements _i51.Log {
               [tag, msThreshold, work],
               {#describe: describe},
             ),
-            returnValue: _i28.dummyValue<T>(
+            returnValue: _i27.dummyValue<T>(
               this,
               Invocation.method(
                 #sync,
@@ -1620,48 +1610,12 @@ class MockLog extends _i1.Mock implements _i51.Log {
             ),
           )
           as T);
-
-  @override
-  _i8.Future<T> async<T>(
-    String? tag,
-    int? msThreshold,
-    _i8.Future<T>? work, {
-    String Function(T)? describe,
-  }) =>
-      (super.noSuchMethod(
-            Invocation.method(
-              #async,
-              [tag, msThreshold, work],
-              {#describe: describe},
-            ),
-            returnValue:
-                _i28.ifNotNull(
-                  _i28.dummyValueOrNull<T>(
-                    this,
-                    Invocation.method(
-                      #async,
-                      [tag, msThreshold, work],
-                      {#describe: describe},
-                    ),
-                  ),
-                  (T v) => _i8.Future<T>.value(v),
-                ) ??
-                _FakeFuture_8<T>(
-                  this,
-                  Invocation.method(
-                    #async,
-                    [tag, msThreshold, work],
-                    {#describe: describe},
-                  ),
-                ),
-          )
-          as _i8.Future<T>);
 }
 
 /// A class which mocks [LogInResult].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockLogInResult extends _i1.Mock implements _i12.LogInResult {
+class MockLogInResult extends _i1.Mock implements _i51.LogInResult {
   MockLogInResult() {
     _i1.throwOnMissingStub(this);
   }
@@ -1672,48 +1626,48 @@ class MockLogInResult extends _i1.Mock implements _i12.LogInResult {
           as bool);
 
   @override
-  _i9.CustomerInfo get customerInfo =>
+  _i8.CustomerInfo get customerInfo =>
       (super.noSuchMethod(
             Invocation.getter(#customerInfo),
-            returnValue: _FakeCustomerInfo_9(
+            returnValue: _FakeCustomerInfo_8(
               this,
               Invocation.getter(#customerInfo),
             ),
           )
-          as _i9.CustomerInfo);
+          as _i8.CustomerInfo);
 }
 
 /// A class which mocks [Manager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockManager extends _i1.Mock implements _i31.Manager {
+class MockManager extends _i1.Mock implements _i30.Manager {
   MockManager() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i8.Future<void> init() =>
+  _i21.Future<void> init() =>
       (super.noSuchMethod(
             Invocation.method(#init, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> onSignOut() =>
+  _i21.Future<void> onSignOut() =>
       (super.noSuchMethod(
             Invocation.method(#onSignOut, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 }
 
 /// A class which mocks [MethodChannel].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockMethodChannel extends _i1.Mock implements _i10.MethodChannel {
+class MockMethodChannel extends _i1.Mock implements _i9.MethodChannel {
   MockMethodChannel() {
     _i1.throwOnMissingStub(this);
   }
@@ -1722,7 +1676,7 @@ class MockMethodChannel extends _i1.Mock implements _i10.MethodChannel {
   String get name =>
       (super.noSuchMethod(
             Invocation.getter(#name),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#name),
             ),
@@ -1730,57 +1684,57 @@ class MockMethodChannel extends _i1.Mock implements _i10.MethodChannel {
           as String);
 
   @override
-  _i10.MethodCodec get codec =>
+  _i9.MethodCodec get codec =>
       (super.noSuchMethod(
             Invocation.getter(#codec),
-            returnValue: _FakeMethodCodec_10(this, Invocation.getter(#codec)),
+            returnValue: _FakeMethodCodec_9(this, Invocation.getter(#codec)),
           )
-          as _i10.MethodCodec);
+          as _i9.MethodCodec);
 
   @override
-  _i10.BinaryMessenger get binaryMessenger =>
+  _i9.BinaryMessenger get binaryMessenger =>
       (super.noSuchMethod(
             Invocation.getter(#binaryMessenger),
-            returnValue: _FakeBinaryMessenger_11(
+            returnValue: _FakeBinaryMessenger_10(
               this,
               Invocation.getter(#binaryMessenger),
             ),
           )
-          as _i10.BinaryMessenger);
+          as _i9.BinaryMessenger);
 
   @override
-  _i8.Future<T?> invokeMethod<T>(String? method, [dynamic arguments]) =>
+  _i21.Future<T?> invokeMethod<T>(String? method, [dynamic arguments]) =>
       (super.noSuchMethod(
             Invocation.method(#invokeMethod, [method, arguments]),
-            returnValue: _i8.Future<T?>.value(),
+            returnValue: _i21.Future<T?>.value(),
           )
-          as _i8.Future<T?>);
+          as _i21.Future<T?>);
 
   @override
-  _i8.Future<List<T>?> invokeListMethod<T>(
+  _i21.Future<List<T>?> invokeListMethod<T>(
     String? method, [
     dynamic arguments,
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#invokeListMethod, [method, arguments]),
-            returnValue: _i8.Future<List<T>?>.value(),
+            returnValue: _i21.Future<List<T>?>.value(),
           )
-          as _i8.Future<List<T>?>);
+          as _i21.Future<List<T>?>);
 
   @override
-  _i8.Future<Map<K, V>?> invokeMapMethod<K, V>(
+  _i21.Future<Map<K, V>?> invokeMapMethod<K, V>(
     String? method, [
     dynamic arguments,
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#invokeMapMethod, [method, arguments]),
-            returnValue: _i8.Future<Map<K, V>?>.value(),
+            returnValue: _i21.Future<Map<K, V>?>.value(),
           )
-          as _i8.Future<Map<K, V>?>);
+          as _i21.Future<Map<K, V>?>);
 
   @override
   void setMethodCallHandler(
-    _i8.Future<dynamic> Function(_i10.MethodCall)? handler,
+    _i21.Future<dynamic> Function(_i9.MethodCall)? handler,
   ) => super.noSuchMethod(
     Invocation.method(#setMethodCallHandler, [handler]),
     returnValueForMissingStub: null,
@@ -1797,15 +1751,15 @@ class MockMethodChannelWrapper extends _i1.Mock
   }
 
   @override
-  _i10.MethodChannel channel(String? name) =>
+  _i9.MethodChannel channel(String? name) =>
       (super.noSuchMethod(
             Invocation.method(#channel, [name]),
-            returnValue: _FakeMethodChannel_12(
+            returnValue: _FakeMethodChannel_11(
               this,
               Invocation.method(#channel, [name]),
             ),
           )
-          as _i10.MethodChannel);
+          as _i9.MethodChannel);
 }
 
 /// A class which mocks [NativeTimeZoneWrapper].
@@ -1818,25 +1772,25 @@ class MockNativeTimeZoneWrapper extends _i1.Mock
   }
 
   @override
-  _i8.Future<List<String>> getAvailableTimeZones() =>
+  _i21.Future<List<String>> getAvailableTimeZones() =>
       (super.noSuchMethod(
             Invocation.method(#getAvailableTimeZones, []),
-            returnValue: _i8.Future<List<String>>.value(<String>[]),
+            returnValue: _i21.Future<List<String>>.value(<String>[]),
           )
-          as _i8.Future<List<String>>);
+          as _i21.Future<List<String>>);
 
   @override
-  _i8.Future<String> getLocalTimeZone() =>
+  _i21.Future<String> getLocalTimeZone() =>
       (super.noSuchMethod(
             Invocation.method(#getLocalTimeZone, []),
-            returnValue: _i8.Future<String>.value(
-              _i28.dummyValue<String>(
+            returnValue: _i21.Future<String>.value(
+              _i27.dummyValue<String>(
                 this,
                 Invocation.method(#getLocalTimeZone, []),
               ),
             ),
           )
-          as _i8.Future<String>);
+          as _i21.Future<String>);
 }
 
 /// A class which mocks [PackageInfoWrapper].
@@ -1849,14 +1803,14 @@ class MockPackageInfoWrapper extends _i1.Mock
   }
 
   @override
-  _i8.Future<_i11.PackageInfo> fromPlatform() =>
+  _i21.Future<_i10.PackageInfo> fromPlatform() =>
       (super.noSuchMethod(
             Invocation.method(#fromPlatform, []),
-            returnValue: _i8.Future<_i11.PackageInfo>.value(
-              _FakePackageInfo_13(this, Invocation.method(#fromPlatform, [])),
+            returnValue: _i21.Future<_i10.PackageInfo>.value(
+              _FakePackageInfo_12(this, Invocation.method(#fromPlatform, [])),
             ),
           )
-          as _i8.Future<_i11.PackageInfo>);
+          as _i21.Future<_i10.PackageInfo>);
 }
 
 /// A class which mocks [PathProviderWrapper].
@@ -1869,33 +1823,33 @@ class MockPathProviderWrapper extends _i1.Mock
   }
 
   @override
-  _i8.Future<String> get appDocumentsPath =>
+  _i21.Future<String> get appDocumentsPath =>
       (super.noSuchMethod(
             Invocation.getter(#appDocumentsPath),
-            returnValue: _i8.Future<String>.value(
-              _i28.dummyValue<String>(
+            returnValue: _i21.Future<String>.value(
+              _i27.dummyValue<String>(
                 this,
                 Invocation.getter(#appDocumentsPath),
               ),
             ),
           )
-          as _i8.Future<String>);
+          as _i21.Future<String>);
 
   @override
-  _i8.Future<String> get temporaryPath =>
+  _i21.Future<String> get temporaryPath =>
       (super.noSuchMethod(
             Invocation.getter(#temporaryPath),
-            returnValue: _i8.Future<String>.value(
-              _i28.dummyValue<String>(this, Invocation.getter(#temporaryPath)),
+            returnValue: _i21.Future<String>.value(
+              _i27.dummyValue<String>(this, Invocation.getter(#temporaryPath)),
             ),
           )
-          as _i8.Future<String>);
+          as _i21.Future<String>);
 }
 
 /// A class which mocks [Offering].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockOffering extends _i1.Mock implements _i9.Offering {
+class MockOffering extends _i1.Mock implements _i8.Offering {
   MockOffering() {
     _i1.throwOnMissingStub(this);
   }
@@ -1904,7 +1858,7 @@ class MockOffering extends _i1.Mock implements _i9.Offering {
   String get identifier =>
       (super.noSuchMethod(
             Invocation.getter(#identifier),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#identifier),
             ),
@@ -1915,7 +1869,7 @@ class MockOffering extends _i1.Mock implements _i9.Offering {
   String get serverDescription =>
       (super.noSuchMethod(
             Invocation.getter(#serverDescription),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#serverDescription),
             ),
@@ -1931,12 +1885,12 @@ class MockOffering extends _i1.Mock implements _i9.Offering {
           as Map<String, Object>);
 
   @override
-  List<_i9.Package> get availablePackages =>
+  List<_i8.Package> get availablePackages =>
       (super.noSuchMethod(
             Invocation.getter(#availablePackages),
-            returnValue: <_i9.Package>[],
+            returnValue: <_i8.Package>[],
           )
-          as List<_i9.Package>);
+          as List<_i8.Package>);
 
   @override
   List<Object?> get props =>
@@ -1944,26 +1898,26 @@ class MockOffering extends _i1.Mock implements _i9.Offering {
           as List<Object?>);
 
   @override
-  _i9.Package? getPackage(String? identifier) =>
+  _i8.Package? getPackage(String? identifier) =>
       (super.noSuchMethod(Invocation.method(#getPackage, [identifier]))
-          as _i9.Package?);
+          as _i8.Package?);
 }
 
 /// A class which mocks [Offerings].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockOfferings extends _i1.Mock implements _i9.Offerings {
+class MockOfferings extends _i1.Mock implements _i8.Offerings {
   MockOfferings() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  Map<String, _i9.Offering> get all =>
+  Map<String, _i8.Offering> get all =>
       (super.noSuchMethod(
             Invocation.getter(#all),
-            returnValue: <String, _i9.Offering>{},
+            returnValue: <String, _i8.Offering>{},
           )
-          as Map<String, _i9.Offering>);
+          as Map<String, _i8.Offering>);
 
   @override
   List<Object?> get props =>
@@ -1971,15 +1925,15 @@ class MockOfferings extends _i1.Mock implements _i9.Offerings {
           as List<Object?>);
 
   @override
-  _i9.Offering? getOffering(String? identifier) =>
+  _i8.Offering? getOffering(String? identifier) =>
       (super.noSuchMethod(Invocation.method(#getOffering, [identifier]))
-          as _i9.Offering?);
+          as _i8.Offering?);
 }
 
 /// A class which mocks [Package].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockPackage extends _i1.Mock implements _i9.Package {
+class MockPackage extends _i1.Mock implements _i8.Package {
   MockPackage() {
     _i1.throwOnMissingStub(this);
   }
@@ -1988,7 +1942,7 @@ class MockPackage extends _i1.Mock implements _i9.Package {
   String get identifier =>
       (super.noSuchMethod(
             Invocation.getter(#identifier),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#identifier),
             ),
@@ -1996,34 +1950,34 @@ class MockPackage extends _i1.Mock implements _i9.Package {
           as String);
 
   @override
-  _i9.PackageType get packageType =>
+  _i8.PackageType get packageType =>
       (super.noSuchMethod(
             Invocation.getter(#packageType),
-            returnValue: _i9.PackageType.unknown,
+            returnValue: _i8.PackageType.unknown,
           )
-          as _i9.PackageType);
+          as _i8.PackageType);
 
   @override
-  _i9.StoreProduct get storeProduct =>
+  _i8.StoreProduct get storeProduct =>
       (super.noSuchMethod(
             Invocation.getter(#storeProduct),
-            returnValue: _FakeStoreProduct_14(
+            returnValue: _FakeStoreProduct_13(
               this,
               Invocation.getter(#storeProduct),
             ),
           )
-          as _i9.StoreProduct);
+          as _i8.StoreProduct);
 
   @override
-  _i9.PresentedOfferingContext get presentedOfferingContext =>
+  _i8.PresentedOfferingContext get presentedOfferingContext =>
       (super.noSuchMethod(
             Invocation.getter(#presentedOfferingContext),
-            returnValue: _FakePresentedOfferingContext_15(
+            returnValue: _FakePresentedOfferingContext_14(
               this,
               Invocation.getter(#presentedOfferingContext),
             ),
           )
-          as _i9.PresentedOfferingContext);
+          as _i8.PresentedOfferingContext);
 
   @override
   List<Object?> get props =>
@@ -2041,92 +1995,84 @@ class MockPermissionHandlerWrapper extends _i1.Mock
   }
 
   @override
-  _i8.Future<bool> get isLocationGranted =>
+  _i21.Future<bool> get isLocationGranted =>
       (super.noSuchMethod(
             Invocation.getter(#isLocationGranted),
-            returnValue: _i8.Future<bool>.value(false),
+            returnValue: _i21.Future<bool>.value(false),
           )
-          as _i8.Future<bool>);
+          as _i21.Future<bool>);
 
   @override
-  _i8.Future<bool> get isLocationAlwaysGranted =>
+  _i21.Future<bool> get isLocationAlwaysGranted =>
       (super.noSuchMethod(
             Invocation.getter(#isLocationAlwaysGranted),
-            returnValue: _i8.Future<bool>.value(false),
+            returnValue: _i21.Future<bool>.value(false),
           )
-          as _i8.Future<bool>);
+          as _i21.Future<bool>);
 
   @override
-  _i8.Future<bool> get isNotificationDenied =>
+  _i21.Future<bool> get isNotificationDenied =>
       (super.noSuchMethod(
             Invocation.getter(#isNotificationDenied),
-            returnValue: _i8.Future<bool>.value(false),
+            returnValue: _i21.Future<bool>.value(false),
           )
-          as _i8.Future<bool>);
+          as _i21.Future<bool>);
 
   @override
-  _i8.Future<bool> get isNotificationGranted =>
+  _i21.Future<bool> get isNotificationGranted =>
       (super.noSuchMethod(
             Invocation.getter(#isNotificationGranted),
-            returnValue: _i8.Future<bool>.value(false),
+            returnValue: _i21.Future<bool>.value(false),
           )
-          as _i8.Future<bool>);
+          as _i21.Future<bool>);
 
   @override
-  _i8.Future<bool> requestLocation() =>
+  _i21.Future<bool> requestLocation() =>
       (super.noSuchMethod(
             Invocation.method(#requestLocation, []),
-            returnValue: _i8.Future<bool>.value(false),
+            returnValue: _i21.Future<bool>.value(false),
           )
-          as _i8.Future<bool>);
+          as _i21.Future<bool>);
 
   @override
-  _i8.Future<bool> requestLocationAlways() =>
+  _i21.Future<bool> requestLocationAlways() =>
       (super.noSuchMethod(
             Invocation.method(#requestLocationAlways, []),
-            returnValue: _i8.Future<bool>.value(false),
+            returnValue: _i21.Future<bool>.value(false),
           )
-          as _i8.Future<bool>);
+          as _i21.Future<bool>);
 
   @override
-  _i8.Future<bool> requestAccessMediaLocation() =>
+  _i21.Future<bool> requestAccessMediaLocation() =>
       (super.noSuchMethod(
             Invocation.method(#requestAccessMediaLocation, []),
-            returnValue: _i8.Future<bool>.value(false),
+            returnValue: _i21.Future<bool>.value(false),
           )
-          as _i8.Future<bool>);
+          as _i21.Future<bool>);
 
   @override
-  _i8.Future<bool> requestStorage() =>
-      (super.noSuchMethod(
-            Invocation.method(#requestStorage, []),
-            returnValue: _i8.Future<bool>.value(false),
-          )
-          as _i8.Future<bool>);
-
-  @override
-  _i8.Future<bool> requestPhotos() =>
+  _i21.Future<bool> requestPhotos() =>
       (super.noSuchMethod(
             Invocation.method(#requestPhotos, []),
-            returnValue: _i8.Future<bool>.value(false),
+            returnValue: _i21.Future<bool>.value(false),
           )
-          as _i8.Future<bool>);
+          as _i21.Future<bool>);
 
   @override
-  _i8.Future<bool> requestNotification() =>
+  _i21.Future<bool> requestNotification() =>
       (super.noSuchMethod(
             Invocation.method(#requestNotification, []),
-            returnValue: _i8.Future<bool>.value(false),
+            returnValue: _i21.Future<bool>.value(false),
           )
-          as _i8.Future<bool>);
+          as _i21.Future<bool>);
 
   @override
-  _i8.Future<bool> openSettings() =>
+  _i21.Future<bool> openSettings() =>
       (super.noSuchMethod(
             Invocation.method(#openSettings, []),
-            returnValue: _i8.Future<bool>.value(false),
+            returnValue: _i21.Future<bool>.value(false),
           )
-          as _i8.Future<bool>);
+          as _i21.Future<bool>);
 }
 
 /// A class which mocks [PermissionsManager].
@@ -2139,50 +2085,42 @@ class MockPermissionsManager extends _i1.Mock
   }
 
   @override
-  _i8.Future<bool> requestPhotos() =>
+  _i21.Future<bool> requestPhotos() =>
       (super.noSuchMethod(
             Invocation.method(#requestPhotos, []),
-            returnValue: _i8.Future<bool>.value(false),
+            returnValue: _i21.Future<bool>.value(false),
           )
-          as _i8.Future<bool>);
+          as _i21.Future<bool>);
 
   @override
-  _i8.Future<bool> requestNotification() =>
+  _i21.Future<bool> requestNotification() =>
       (super.noSuchMethod(
             Invocation.method(#requestNotification, []),
-            returnValue: _i8.Future<bool>.value(false),
+            returnValue: _i21.Future<bool>.value(false),
           )
-          as _i8.Future<bool>);
+          as _i21.Future<bool>);
 
   @override
-  _i8.Future<bool> requestLocation() =>
+  _i21.Future<bool> requestLocation() =>
       (super.noSuchMethod(
             Invocation.method(#requestLocation, []),
-            returnValue: _i8.Future<bool>.value(false),
+            returnValue: _i21.Future<bool>.value(false),
           )
-          as _i8.Future<bool>);
+          as _i21.Future<bool>);
 
   @override
-  _i8.Future<bool> requestLocationAlways() =>
+  _i21.Future<bool> requestLocationAlways() =>
       (super.noSuchMethod(
             Invocation.method(#requestLocationAlways, []),
-            returnValue: _i8.Future<bool>.value(false),
+            returnValue: _i21.Future<bool>.value(false),
           )
-          as _i8.Future<bool>);
-
-  @override
-  _i8.Future<bool> requestStorage() =>
-      (super.noSuchMethod(
-            Invocation.method(#requestStorage, []),
-            returnValue: _i8.Future<bool>.value(false),
-          )
-          as _i8.Future<bool>);
+          as _i21.Future<bool>);
 }
 
 /// A class which mocks [PlatformException].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockPlatformException extends _i1.Mock implements _i10.PlatformException {
+class MockPlatformException extends _i1.Mock implements _i9.PlatformException {
   MockPlatformException() {
     _i1.throwOnMissingStub(this);
   }
@@ -2191,7 +2129,7 @@ class MockPlatformException extends _i1.Mock implements _i10.PlatformException {
   String get code =>
       (super.noSuchMethod(
             Invocation.getter(#code),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#code),
             ),
@@ -2211,7 +2149,7 @@ class MockPropertiesManager extends _i1.Mock implements _i58.PropertiesManager {
   String get clientSenderEmail =>
       (super.noSuchMethod(
             Invocation.getter(#clientSenderEmail),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#clientSenderEmail),
             ),
@@ -2222,7 +2160,7 @@ class MockPropertiesManager extends _i1.Mock implements _i58.PropertiesManager {
   String get revenueCatGoogleApiKey =>
       (super.noSuchMethod(
             Invocation.getter(#revenueCatGoogleApiKey),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#revenueCatGoogleApiKey),
             ),
@@ -2233,7 +2171,7 @@ class MockPropertiesManager extends _i1.Mock implements _i58.PropertiesManager {
   String get revenueCatAppleApiKey =>
       (super.noSuchMethod(
             Invocation.getter(#revenueCatAppleApiKey),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#revenueCatAppleApiKey),
             ),
@@ -2244,7 +2182,7 @@ class MockPropertiesManager extends _i1.Mock implements _i58.PropertiesManager {
   String get supportEmail =>
       (super.noSuchMethod(
             Invocation.getter(#supportEmail),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#supportEmail),
             ),
@@ -2255,7 +2193,7 @@ class MockPropertiesManager extends _i1.Mock implements _i58.PropertiesManager {
   String get mailjetApiKey =>
       (super.noSuchMethod(
             Invocation.getter(#mailjetApiKey),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#mailjetApiKey),
             ),
@@ -2266,7 +2204,7 @@ class MockPropertiesManager extends _i1.Mock implements _i58.PropertiesManager {
   String get mailjetSecretKey =>
       (super.noSuchMethod(
             Invocation.getter(#mailjetSecretKey),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#mailjetSecretKey),
             ),
@@ -2274,19 +2212,19 @@ class MockPropertiesManager extends _i1.Mock implements _i58.PropertiesManager {
           as String);
 
   @override
-  _i8.Future<void> init() =>
+  _i21.Future<void> init() =>
       (super.noSuchMethod(
             Invocation.method(#init, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
   String stringForKey(String? key) =>
       (super.noSuchMethod(
             Invocation.method(#stringForKey, [key]),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.method(#stringForKey, [key]),
             ),
@@ -2294,13 +2232,13 @@ class MockPropertiesManager extends _i1.Mock implements _i58.PropertiesManager {
           as String);
 
   @override
-  _i8.Future<void> onSignOut() =>
+  _i21.Future<void> onSignOut() =>
       (super.noSuchMethod(
             Invocation.method(#onSignOut, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 }
 
 /// A class which mocks [PurchasesWrapper].
@@ -2312,113 +2250,85 @@ class MockPurchasesWrapper extends _i1.Mock implements _i59.PurchasesWrapper {
   }
 
   @override
-  _i8.Future<bool> get isAnonymous =>
-      (super.noSuchMethod(
-            Invocation.getter(#isAnonymous),
-            returnValue: _i8.Future<bool>.value(false),
-          )
-          as _i8.Future<bool>);
-
-  @override
   void addCustomerInfoUpdateListener(
-    dynamic Function(_i9.CustomerInfo)? listener,
+    dynamic Function(_i8.CustomerInfo)? listener,
   ) => super.noSuchMethod(
     Invocation.method(#addCustomerInfoUpdateListener, [listener]),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i8.Future<void> configure(String? apiKey) =>
+  _i21.Future<void> configure(String? apiKey) =>
       (super.noSuchMethod(
             Invocation.method(#configure, [apiKey]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  void setLogLevel(_i12.LogLevel? level) => super.noSuchMethod(
+  void setLogLevel(_i51.LogLevel? level) => super.noSuchMethod(
     Invocation.method(#setLogLevel, [level]),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i8.Future<_i9.Offerings> getOfferings() =>
+  _i21.Future<_i8.Offerings> getOfferings() =>
       (super.noSuchMethod(
             Invocation.method(#getOfferings, []),
-            returnValue: _i8.Future<_i9.Offerings>.value(
-              _FakeOfferings_16(this, Invocation.method(#getOfferings, [])),
+            returnValue: _i21.Future<_i8.Offerings>.value(
+              _FakeOfferings_15(this, Invocation.method(#getOfferings, [])),
             ),
           )
-          as _i8.Future<_i9.Offerings>);
+          as _i21.Future<_i8.Offerings>);
 
   @override
-  _i8.Future<_i9.CustomerInfo> getCustomerInfo() =>
+  _i21.Future<_i8.CustomerInfo> getCustomerInfo() =>
       (super.noSuchMethod(
             Invocation.method(#getCustomerInfo, []),
-            returnValue: _i8.Future<_i9.CustomerInfo>.value(
-              _FakeCustomerInfo_9(
+            returnValue: _i21.Future<_i8.CustomerInfo>.value(
+              _FakeCustomerInfo_8(
                 this,
                 Invocation.method(#getCustomerInfo, []),
               ),
             ),
           )
-          as _i8.Future<_i9.CustomerInfo>);
+          as _i21.Future<_i8.CustomerInfo>);
 
   @override
-  _i8.Future<void> invalidateCustomerInfoCache() =>
+  _i21.Future<void> invalidateCustomerInfoCache() =>
       (super.noSuchMethod(
             Invocation.method(#invalidateCustomerInfoCache, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<_i12.LogInResult> logIn(String? appUserId) =>
-      (super.noSuchMethod(
-            Invocation.method(#logIn, [appUserId]),
-            returnValue: _i8.Future<_i12.LogInResult>.value(
-              _FakeLogInResult_17(this, Invocation.method(#logIn, [appUserId])),
-            ),
-          )
-          as _i8.Future<_i12.LogInResult>);
-
-  @override
-  _i8.Future<_i9.PurchaseResult> purchasePackage(_i9.Package? package) =>
+  _i21.Future<_i8.PurchaseResult> purchasePackage(_i8.Package? package) =>
       (super.noSuchMethod(
             Invocation.method(#purchasePackage, [package]),
-            returnValue: _i8.Future<_i9.PurchaseResult>.value(
-              _FakePurchaseResult_18(
+            returnValue: _i21.Future<_i8.PurchaseResult>.value(
+              _FakePurchaseResult_16(
                 this,
                 Invocation.method(#purchasePackage, [package]),
               ),
             ),
           )
-          as _i8.Future<_i9.PurchaseResult>);
+          as _i21.Future<_i8.PurchaseResult>);
 
   @override
-  _i8.Future<_i9.CustomerInfo> logOut() =>
-      (super.noSuchMethod(
-            Invocation.method(#logOut, []),
-            returnValue: _i8.Future<_i9.CustomerInfo>.value(
-              _FakeCustomerInfo_9(this, Invocation.method(#logOut, [])),
-            ),
-          )
-          as _i8.Future<_i9.CustomerInfo>);
-
-  @override
-  _i8.Future<_i9.CustomerInfo> restorePurchases() =>
+  _i21.Future<_i8.CustomerInfo> restorePurchases() =>
       (super.noSuchMethod(
             Invocation.method(#restorePurchases, []),
-            returnValue: _i8.Future<_i9.CustomerInfo>.value(
-              _FakeCustomerInfo_9(
+            returnValue: _i21.Future<_i8.CustomerInfo>.value(
+              _FakeCustomerInfo_8(
                 this,
                 Invocation.method(#restorePurchases, []),
               ),
             ),
           )
-          as _i8.Future<_i9.CustomerInfo>);
+          as _i21.Future<_i8.CustomerInfo>);
 }
 
 /// A class which mocks [SharedPreferencesAsync].
@@ -2426,139 +2336,139 @@ class MockPurchasesWrapper extends _i1.Mock implements _i59.PurchasesWrapper {
 /// See the documentation for Mockito's code generation for more information.
 // ignore: must_be_immutable
 class MockSharedPreferencesAsync extends _i1.Mock
-    implements _i13.SharedPreferencesAsync {
+    implements _i11.SharedPreferencesAsync {
   MockSharedPreferencesAsync() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i8.Future<Set<String>> getKeys({Set<String>? allowList}) =>
+  _i21.Future<Set<String>> getKeys({Set<String>? allowList}) =>
       (super.noSuchMethod(
             Invocation.method(#getKeys, [], {#allowList: allowList}),
-            returnValue: _i8.Future<Set<String>>.value(<String>{}),
+            returnValue: _i21.Future<Set<String>>.value(<String>{}),
           )
-          as _i8.Future<Set<String>>);
+          as _i21.Future<Set<String>>);
 
   @override
-  _i8.Future<Map<String, Object?>> getAll({Set<String>? allowList}) =>
+  _i21.Future<Map<String, Object?>> getAll({Set<String>? allowList}) =>
       (super.noSuchMethod(
             Invocation.method(#getAll, [], {#allowList: allowList}),
-            returnValue: _i8.Future<Map<String, Object?>>.value(
+            returnValue: _i21.Future<Map<String, Object?>>.value(
               <String, Object?>{},
             ),
           )
-          as _i8.Future<Map<String, Object?>>);
+          as _i21.Future<Map<String, Object?>>);
 
   @override
-  _i8.Future<bool?> getBool(String? key) =>
+  _i21.Future<bool?> getBool(String? key) =>
       (super.noSuchMethod(
             Invocation.method(#getBool, [key]),
-            returnValue: _i8.Future<bool?>.value(),
+            returnValue: _i21.Future<bool?>.value(),
           )
-          as _i8.Future<bool?>);
+          as _i21.Future<bool?>);
 
   @override
-  _i8.Future<int?> getInt(String? key) =>
+  _i21.Future<int?> getInt(String? key) =>
       (super.noSuchMethod(
             Invocation.method(#getInt, [key]),
-            returnValue: _i8.Future<int?>.value(),
+            returnValue: _i21.Future<int?>.value(),
           )
-          as _i8.Future<int?>);
+          as _i21.Future<int?>);
 
   @override
-  _i8.Future<double?> getDouble(String? key) =>
+  _i21.Future<double?> getDouble(String? key) =>
       (super.noSuchMethod(
             Invocation.method(#getDouble, [key]),
-            returnValue: _i8.Future<double?>.value(),
+            returnValue: _i21.Future<double?>.value(),
           )
-          as _i8.Future<double?>);
+          as _i21.Future<double?>);
 
   @override
-  _i8.Future<String?> getString(String? key) =>
+  _i21.Future<String?> getString(String? key) =>
       (super.noSuchMethod(
             Invocation.method(#getString, [key]),
-            returnValue: _i8.Future<String?>.value(),
+            returnValue: _i21.Future<String?>.value(),
           )
-          as _i8.Future<String?>);
+          as _i21.Future<String?>);
 
   @override
-  _i8.Future<List<String>?> getStringList(String? key) =>
+  _i21.Future<List<String>?> getStringList(String? key) =>
       (super.noSuchMethod(
             Invocation.method(#getStringList, [key]),
-            returnValue: _i8.Future<List<String>?>.value(),
+            returnValue: _i21.Future<List<String>?>.value(),
           )
-          as _i8.Future<List<String>?>);
+          as _i21.Future<List<String>?>);
 
   @override
-  _i8.Future<bool> containsKey(String? key) =>
+  _i21.Future<bool> containsKey(String? key) =>
       (super.noSuchMethod(
             Invocation.method(#containsKey, [key]),
-            returnValue: _i8.Future<bool>.value(false),
+            returnValue: _i21.Future<bool>.value(false),
           )
-          as _i8.Future<bool>);
+          as _i21.Future<bool>);
 
   @override
-  _i8.Future<void> setBool(String? key, bool? value) =>
+  _i21.Future<void> setBool(String? key, bool? value) =>
       (super.noSuchMethod(
             Invocation.method(#setBool, [key, value]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> setInt(String? key, int? value) =>
+  _i21.Future<void> setInt(String? key, int? value) =>
       (super.noSuchMethod(
             Invocation.method(#setInt, [key, value]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> setDouble(String? key, double? value) =>
+  _i21.Future<void> setDouble(String? key, double? value) =>
       (super.noSuchMethod(
             Invocation.method(#setDouble, [key, value]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> setString(String? key, String? value) =>
+  _i21.Future<void> setString(String? key, String? value) =>
       (super.noSuchMethod(
             Invocation.method(#setString, [key, value]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> setStringList(String? key, List<String>? value) =>
+  _i21.Future<void> setStringList(String? key, List<String>? value) =>
       (super.noSuchMethod(
             Invocation.method(#setStringList, [key, value]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> remove(String? key) =>
+  _i21.Future<void> remove(String? key) =>
       (super.noSuchMethod(
             Invocation.method(#remove, [key]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> clear({Set<String>? allowList}) =>
+  _i21.Future<void> clear({Set<String>? allowList}) =>
       (super.noSuchMethod(
             Invocation.method(#clear, [], {#allowList: allowList}),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 }
 
 /// A class which mocks [SharedPreferencesWrapper].
@@ -2571,26 +2481,26 @@ class MockSharedPreferencesWrapper extends _i1.Mock
   }
 
   @override
-  _i13.SharedPreferencesAsync sharedPreferencesAsync({
+  _i11.SharedPreferencesAsync sharedPreferencesAsync({
     _i61.SharedPreferencesOptions? options =
         const _i61.SharedPreferencesOptions(),
   }) =>
       (super.noSuchMethod(
             Invocation.method(#sharedPreferencesAsync, [], {#options: options}),
-            returnValue: _FakeSharedPreferencesAsync_19(
+            returnValue: _FakeSharedPreferencesAsync_17(
               this,
               Invocation.method(#sharedPreferencesAsync, [], {
                 #options: options,
               }),
             ),
           )
-          as _i13.SharedPreferencesAsync);
+          as _i11.SharedPreferencesAsync);
 }
 
 /// A class which mocks [StoreProduct].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockStoreProduct extends _i1.Mock implements _i9.StoreProduct {
+class MockStoreProduct extends _i1.Mock implements _i8.StoreProduct {
   MockStoreProduct() {
     _i1.throwOnMissingStub(this);
   }
@@ -2599,7 +2509,7 @@ class MockStoreProduct extends _i1.Mock implements _i9.StoreProduct {
   String get identifier =>
       (super.noSuchMethod(
             Invocation.getter(#identifier),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#identifier),
             ),
@@ -2610,7 +2520,7 @@ class MockStoreProduct extends _i1.Mock implements _i9.StoreProduct {
   String get description =>
       (super.noSuchMethod(
             Invocation.getter(#description),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#description),
             ),
@@ -2621,7 +2531,7 @@ class MockStoreProduct extends _i1.Mock implements _i9.StoreProduct {
   String get title =>
       (super.noSuchMethod(
             Invocation.getter(#title),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#title),
             ),
@@ -2637,7 +2547,7 @@ class MockStoreProduct extends _i1.Mock implements _i9.StoreProduct {
   String get priceString =>
       (super.noSuchMethod(
             Invocation.getter(#priceString),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#priceString),
             ),
@@ -2648,7 +2558,7 @@ class MockStoreProduct extends _i1.Mock implements _i9.StoreProduct {
   String get currencyCode =>
       (super.noSuchMethod(
             Invocation.getter(#currencyCode),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#currencyCode),
             ),
@@ -2681,104 +2591,94 @@ class MockSubscriptionManager extends _i1.Mock
           as bool);
 
   @override
-  _i8.Stream<void> get stream =>
+  _i21.Stream<void> get stream =>
       (super.noSuchMethod(
             Invocation.getter(#stream),
-            returnValue: _i8.Stream<void>.empty(),
+            returnValue: _i21.Stream<void>.empty(),
           )
-          as _i8.Stream<void>);
+          as _i21.Stream<void>);
 
   @override
-  _i8.Future<String> get userId =>
-      (super.noSuchMethod(
-            Invocation.getter(#userId),
-            returnValue: _i8.Future<String>.value(
-              _i28.dummyValue<String>(this, Invocation.getter(#userId)),
-            ),
-          )
-          as _i8.Future<String>);
-
-  @override
-  _i8.Future<void> init() =>
+  _i21.Future<void> init() =>
       (super.noSuchMethod(
             Invocation.method(#init, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> purchaseSubscription(_i62.Subscription? sub) =>
+  _i21.Future<void> purchaseSubscription(_i62.Subscription? sub) =>
       (super.noSuchMethod(
             Invocation.method(#purchaseSubscription, [sub]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<_i62.RestoreSubscriptionResult> restoreSubscription() =>
+  _i21.Future<_i62.RestoreSubscriptionResult> restoreSubscription() =>
       (super.noSuchMethod(
             Invocation.method(#restoreSubscription, []),
-            returnValue: _i8.Future<_i62.RestoreSubscriptionResult>.value(
+            returnValue: _i21.Future<_i62.RestoreSubscriptionResult>.value(
               _i62.RestoreSubscriptionResult.noSubscriptionsFound,
             ),
           )
-          as _i8.Future<_i62.RestoreSubscriptionResult>);
+          as _i21.Future<_i62.RestoreSubscriptionResult>);
 
   @override
-  _i8.Future<_i62.Subscriptions?> subscriptions() =>
+  _i21.Future<_i62.Subscriptions?> subscriptions() =>
       (super.noSuchMethod(
             Invocation.method(#subscriptions, []),
-            returnValue: _i8.Future<_i62.Subscriptions?>.value(),
+            returnValue: _i21.Future<_i62.Subscriptions?>.value(),
           )
-          as _i8.Future<_i62.Subscriptions?>);
+          as _i21.Future<_i62.Subscriptions?>);
 
   @override
-  _i8.Future<void> onSignOut() =>
+  _i21.Future<void> onSignOut() =>
       (super.noSuchMethod(
             Invocation.method(#onSignOut, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 }
 
 /// A class which mocks [TimeManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockTimeManager extends _i1.Mock implements _i15.TimeManager {
+class MockTimeManager extends _i1.Mock implements _i13.TimeManager {
   MockTimeManager() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i14.TZDateTime get currentDateTime =>
+  _i12.TZDateTime get currentDateTime =>
       (super.noSuchMethod(
             Invocation.getter(#currentDateTime),
-            returnValue: _FakeTZDateTime_20(
+            returnValue: _FakeTZDateTime_18(
               this,
               Invocation.getter(#currentDateTime),
             ),
           )
-          as _i14.TZDateTime);
+          as _i12.TZDateTime);
 
   @override
-  _i15.TimeZoneLocation get currentLocation =>
+  _i13.TimeZoneLocation get currentLocation =>
       (super.noSuchMethod(
             Invocation.getter(#currentLocation),
-            returnValue: _FakeTimeZoneLocation_21(
+            returnValue: _FakeTimeZoneLocation_19(
               this,
               Invocation.getter(#currentLocation),
             ),
           )
-          as _i15.TimeZoneLocation);
+          as _i13.TimeZoneLocation);
 
   @override
   _i2.TimeOfDay get currentTime =>
       (super.noSuchMethod(
             Invocation.getter(#currentTime),
-            returnValue: _FakeTimeOfDay_22(
+            returnValue: _FakeTimeOfDay_20(
               this,
               Invocation.getter(#currentTime),
             ),
@@ -2794,7 +2694,7 @@ class MockTimeManager extends _i1.Mock implements _i15.TimeManager {
   String get currentTimeZone =>
       (super.noSuchMethod(
             Invocation.getter(#currentTimeZone),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#currentTimeZone),
             ),
@@ -2802,38 +2702,38 @@ class MockTimeManager extends _i1.Mock implements _i15.TimeManager {
           as String);
 
   @override
-  _i8.Future<void> init() =>
+  _i21.Future<void> init() =>
       (super.noSuchMethod(
             Invocation.method(#init, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  List<_i15.TimeZoneLocation> filteredLocations(
+  List<_i13.TimeZoneLocation> filteredLocations(
     String? query, {
-    _i15.TimeZoneLocation? exclude,
+    _i13.TimeZoneLocation? exclude,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#filteredLocations, [query], {#exclude: exclude}),
-            returnValue: <_i15.TimeZoneLocation>[],
+            returnValue: <_i13.TimeZoneLocation>[],
           )
-          as List<_i15.TimeZoneLocation>);
+          as List<_i13.TimeZoneLocation>);
 
   @override
-  _i14.TZDateTime dateTime(int? timestamp, [String? timeZone]) =>
+  _i12.TZDateTime dateTime(int? timestamp, [String? timeZone]) =>
       (super.noSuchMethod(
             Invocation.method(#dateTime, [timestamp, timeZone]),
-            returnValue: _FakeTZDateTime_20(
+            returnValue: _FakeTZDateTime_18(
               this,
               Invocation.method(#dateTime, [timestamp, timeZone]),
             ),
           )
-          as _i14.TZDateTime);
+          as _i12.TZDateTime);
 
   @override
-  _i14.TZDateTime dateTimeFromSeconds(
+  _i12.TZDateTime dateTimeFromSeconds(
     int? timestampSeconds, [
     String? timeZone,
   ]) =>
@@ -2842,7 +2742,7 @@ class MockTimeManager extends _i1.Mock implements _i15.TimeManager {
               timestampSeconds,
               timeZone,
             ]),
-            returnValue: _FakeTZDateTime_20(
+            returnValue: _FakeTZDateTime_18(
               this,
               Invocation.method(#dateTimeFromSeconds, [
                 timestampSeconds,
@@ -2850,10 +2750,10 @@ class MockTimeManager extends _i1.Mock implements _i15.TimeManager {
               ]),
             ),
           )
-          as _i14.TZDateTime);
+          as _i12.TZDateTime);
 
   @override
-  _i14.TZDateTime dateTimeFromValues(
+  _i12.TZDateTime dateTimeFromValues(
     int? year, [
     int? month = 1,
     int? day = 1,
@@ -2876,7 +2776,7 @@ class MockTimeManager extends _i1.Mock implements _i15.TimeManager {
               microsecond,
               timeZone,
             ]),
-            returnValue: _FakeTZDateTime_20(
+            returnValue: _FakeTZDateTime_18(
               this,
               Invocation.method(#dateTimeFromValues, [
                 year,
@@ -2891,65 +2791,65 @@ class MockTimeManager extends _i1.Mock implements _i15.TimeManager {
               ]),
             ),
           )
-          as _i14.TZDateTime);
+          as _i12.TZDateTime);
 
   @override
-  _i14.TZDateTime dateTimeToTz(DateTime? dateTime) =>
+  _i12.TZDateTime dateTimeToTz(DateTime? dateTime) =>
       (super.noSuchMethod(
             Invocation.method(#dateTimeToTz, [dateTime]),
-            returnValue: _FakeTZDateTime_20(
+            returnValue: _FakeTZDateTime_18(
               this,
               Invocation.method(#dateTimeToTz, [dateTime]),
             ),
           )
-          as _i14.TZDateTime);
+          as _i12.TZDateTime);
 
   @override
-  _i14.TZDateTime now([String? timeZone]) =>
+  _i12.TZDateTime now([String? timeZone]) =>
       (super.noSuchMethod(
             Invocation.method(#now, [timeZone]),
-            returnValue: _FakeTZDateTime_20(
+            returnValue: _FakeTZDateTime_18(
               this,
               Invocation.method(#now, [timeZone]),
             ),
           )
-          as _i14.TZDateTime);
+          as _i12.TZDateTime);
 
   @override
-  _i8.Future<void> onSignOut() =>
+  _i21.Future<void> onSignOut() =>
       (super.noSuchMethod(
             Invocation.method(#onSignOut, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 }
 
 /// A class which mocks [TimeZoneLocation].
 ///
 /// See the documentation for Mockito's code generation for more information.
 // ignore: must_be_immutable
-class MockTimeZoneLocation extends _i1.Mock implements _i15.TimeZoneLocation {
+class MockTimeZoneLocation extends _i1.Mock implements _i13.TimeZoneLocation {
   MockTimeZoneLocation() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i14.TimeZone get currentTimeZone =>
+  _i12.TimeZone get currentTimeZone =>
       (super.noSuchMethod(
             Invocation.getter(#currentTimeZone),
-            returnValue: _FakeTimeZone_23(
+            returnValue: _FakeTimeZone_21(
               this,
               Invocation.getter(#currentTimeZone),
             ),
           )
-          as _i14.TimeZone);
+          as _i12.TimeZone);
 
   @override
   String get name =>
       (super.noSuchMethod(
             Invocation.getter(#name),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#name),
             ),
@@ -2960,7 +2860,7 @@ class MockTimeZoneLocation extends _i1.Mock implements _i15.TimeZoneLocation {
   String get displayName =>
       (super.noSuchMethod(
             Invocation.getter(#displayName),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#displayName),
             ),
@@ -2971,7 +2871,7 @@ class MockTimeZoneLocation extends _i1.Mock implements _i15.TimeZoneLocation {
   String get displayNameUtc =>
       (super.noSuchMethod(
             Invocation.getter(#displayNameUtc),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#displayNameUtc),
             ),
@@ -2982,7 +2882,7 @@ class MockTimeZoneLocation extends _i1.Mock implements _i15.TimeZoneLocation {
   String get displayUtc =>
       (super.noSuchMethod(
             Invocation.getter(#displayUtc),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#displayUtc),
             ),
@@ -2990,12 +2890,12 @@ class MockTimeZoneLocation extends _i1.Mock implements _i15.TimeZoneLocation {
           as String);
 
   @override
-  _i14.Location get value =>
+  _i12.Location get value =>
       (super.noSuchMethod(
             Invocation.getter(#value),
-            returnValue: _FakeLocation_24(this, Invocation.getter(#value)),
+            returnValue: _FakeLocation_22(this, Invocation.getter(#value)),
           )
-          as _i14.Location);
+          as _i12.Location);
 
   @override
   bool matchesFilter(String? filter) =>
@@ -3016,15 +2916,15 @@ class MockUrlLauncherWrapper extends _i1.Mock
   }
 
   @override
-  _i8.Future<bool> canLaunch(String? url) =>
+  _i21.Future<bool> canLaunch(String? url) =>
       (super.noSuchMethod(
             Invocation.method(#canLaunch, [url]),
-            returnValue: _i8.Future<bool>.value(false),
+            returnValue: _i21.Future<bool>.value(false),
           )
-          as _i8.Future<bool>);
+          as _i21.Future<bool>);
 
   @override
-  _i8.Future<bool> launch(
+  _i21.Future<bool> launch(
     String? url, {
     _i64.LaunchMode? mode = _i64.LaunchMode.platformDefault,
     _i64.WebViewConfiguration? webViewConfiguration =
@@ -3044,9 +2944,9 @@ class MockUrlLauncherWrapper extends _i1.Mock
                 #webOnlyWindowName: webOnlyWindowName,
               },
             ),
-            returnValue: _i8.Future<bool>.value(false),
+            returnValue: _i21.Future<bool>.value(false),
           )
-          as _i8.Future<bool>);
+          as _i21.Future<bool>);
 }
 
 /// A class which mocks [AndroidBuildVersion].
@@ -3062,7 +2962,7 @@ class MockAndroidBuildVersion extends _i1.Mock
   String get codename =>
       (super.noSuchMethod(
             Invocation.getter(#codename),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#codename),
             ),
@@ -3073,7 +2973,7 @@ class MockAndroidBuildVersion extends _i1.Mock
   String get incremental =>
       (super.noSuchMethod(
             Invocation.getter(#incremental),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#incremental),
             ),
@@ -3084,7 +2984,7 @@ class MockAndroidBuildVersion extends _i1.Mock
   String get release =>
       (super.noSuchMethod(
             Invocation.getter(#release),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#release),
             ),
@@ -3116,7 +3016,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   _i5.AndroidBuildVersion get version =>
       (super.noSuchMethod(
             Invocation.getter(#version),
-            returnValue: _FakeAndroidBuildVersion_25(
+            returnValue: _FakeAndroidBuildVersion_23(
               this,
               Invocation.getter(#version),
             ),
@@ -3127,7 +3027,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get board =>
       (super.noSuchMethod(
             Invocation.getter(#board),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#board),
             ),
@@ -3138,7 +3038,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get bootloader =>
       (super.noSuchMethod(
             Invocation.getter(#bootloader),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#bootloader),
             ),
@@ -3149,7 +3049,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get brand =>
       (super.noSuchMethod(
             Invocation.getter(#brand),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#brand),
             ),
@@ -3160,7 +3060,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get device =>
       (super.noSuchMethod(
             Invocation.getter(#device),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#device),
             ),
@@ -3171,7 +3071,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get display =>
       (super.noSuchMethod(
             Invocation.getter(#display),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#display),
             ),
@@ -3182,7 +3082,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get fingerprint =>
       (super.noSuchMethod(
             Invocation.getter(#fingerprint),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#fingerprint),
             ),
@@ -3193,7 +3093,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get hardware =>
       (super.noSuchMethod(
             Invocation.getter(#hardware),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#hardware),
             ),
@@ -3204,7 +3104,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get host =>
       (super.noSuchMethod(
             Invocation.getter(#host),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#host),
             ),
@@ -3215,7 +3115,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get id =>
       (super.noSuchMethod(
             Invocation.getter(#id),
-            returnValue: _i28.dummyValue<String>(this, Invocation.getter(#id)),
+            returnValue: _i27.dummyValue<String>(this, Invocation.getter(#id)),
           )
           as String);
 
@@ -3223,7 +3123,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get manufacturer =>
       (super.noSuchMethod(
             Invocation.getter(#manufacturer),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#manufacturer),
             ),
@@ -3234,7 +3134,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get model =>
       (super.noSuchMethod(
             Invocation.getter(#model),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#model),
             ),
@@ -3245,7 +3145,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get product =>
       (super.noSuchMethod(
             Invocation.getter(#product),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#product),
             ),
@@ -3256,7 +3156,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get name =>
       (super.noSuchMethod(
             Invocation.getter(#name),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#name),
             ),
@@ -3291,7 +3191,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get tags =>
       (super.noSuchMethod(
             Invocation.getter(#tags),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#tags),
             ),
@@ -3302,7 +3202,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get type =>
       (super.noSuchMethod(
             Invocation.getter(#type),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#type),
             ),
@@ -3339,7 +3239,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get serialNumber =>
       (super.noSuchMethod(
             Invocation.getter(#serialNumber),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#serialNumber),
             ),
@@ -3393,7 +3293,7 @@ class MockIosDeviceInfo extends _i1.Mock implements _i5.IosDeviceInfo {
   String get name =>
       (super.noSuchMethod(
             Invocation.getter(#name),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#name),
             ),
@@ -3404,7 +3304,7 @@ class MockIosDeviceInfo extends _i1.Mock implements _i5.IosDeviceInfo {
   String get systemName =>
       (super.noSuchMethod(
             Invocation.getter(#systemName),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#systemName),
             ),
@@ -3415,7 +3315,7 @@ class MockIosDeviceInfo extends _i1.Mock implements _i5.IosDeviceInfo {
   String get systemVersion =>
       (super.noSuchMethod(
             Invocation.getter(#systemVersion),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#systemVersion),
             ),
@@ -3426,7 +3326,7 @@ class MockIosDeviceInfo extends _i1.Mock implements _i5.IosDeviceInfo {
   String get model =>
       (super.noSuchMethod(
             Invocation.getter(#model),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#model),
             ),
@@ -3437,7 +3337,7 @@ class MockIosDeviceInfo extends _i1.Mock implements _i5.IosDeviceInfo {
   String get modelName =>
       (super.noSuchMethod(
             Invocation.getter(#modelName),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#modelName),
             ),
@@ -3448,7 +3348,7 @@ class MockIosDeviceInfo extends _i1.Mock implements _i5.IosDeviceInfo {
   String get localizedModel =>
       (super.noSuchMethod(
             Invocation.getter(#localizedModel),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#localizedModel),
             ),
@@ -3482,7 +3382,7 @@ class MockIosDeviceInfo extends _i1.Mock implements _i5.IosDeviceInfo {
   _i5.IosUtsname get utsname =>
       (super.noSuchMethod(
             Invocation.getter(#utsname),
-            returnValue: _FakeIosUtsname_26(this, Invocation.getter(#utsname)),
+            returnValue: _FakeIosUtsname_24(this, Invocation.getter(#utsname)),
           )
           as _i5.IosUtsname);
 
@@ -3522,7 +3422,7 @@ class MockFilePickerWrapper extends _i1.Mock implements _i65.FilePickerWrapper {
   }
 
   @override
-  _i8.Future<_i66.FilePickerResult?> pickFiles({
+  _i21.Future<_i66.FilePickerResult?> pickFiles({
     _i66.FileType? type = _i66.FileType.any,
     List<String>? allowedExtensions,
     bool? allowMultiple = false,
@@ -3535,9 +3435,9 @@ class MockFilePickerWrapper extends _i1.Mock implements _i65.FilePickerWrapper {
               #allowMultiple: allowMultiple,
               #withData: withData,
             }),
-            returnValue: _i8.Future<_i66.FilePickerResult?>.value(),
+            returnValue: _i21.Future<_i66.FilePickerResult?>.value(),
           )
-          as _i8.Future<_i66.FilePickerResult?>);
+          as _i21.Future<_i66.FilePickerResult?>);
 }
 
 /// A class which mocks [StorageWrapper].
@@ -3549,46 +3449,46 @@ class MockStorageWrapper extends _i1.Mock implements _i67.StorageWrapper {
   }
 
   @override
-  _i8.Future<void> putData(String? path, _i68.Uint8List? bytes) =>
+  _i21.Future<void> putData(String? path, _i68.Uint8List? bytes) =>
       (super.noSuchMethod(
             Invocation.method(#putData, [path, bytes]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i16.UploadTask putFile(String? path, _i6.File? file) =>
+  _i14.UploadTask putFile(String? path, _i6.File? file) =>
       (super.noSuchMethod(
             Invocation.method(#putFile, [path, file]),
-            returnValue: _FakeUploadTask_27(
+            returnValue: _FakeUploadTask_25(
               this,
               Invocation.method(#putFile, [path, file]),
             ),
           )
-          as _i16.UploadTask);
+          as _i14.UploadTask);
 
   @override
-  _i8.Future<String> getDownloadURL(String? path) =>
+  _i21.Future<String> getDownloadURL(String? path) =>
       (super.noSuchMethod(
             Invocation.method(#getDownloadURL, [path]),
-            returnValue: _i8.Future<String>.value(
-              _i28.dummyValue<String>(
+            returnValue: _i21.Future<String>.value(
+              _i27.dummyValue<String>(
                 this,
                 Invocation.method(#getDownloadURL, [path]),
               ),
             ),
           )
-          as _i8.Future<String>);
+          as _i21.Future<String>);
 
   @override
-  _i8.Future<void> delete(String? path) =>
+  _i21.Future<void> delete(String? path) =>
       (super.noSuchMethod(
             Invocation.method(#delete, [path]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 }
 
 /// A class which mocks [FirebaseAuthWrapper].
@@ -3601,23 +3501,15 @@ class MockFirebaseAuthWrapper extends _i1.Mock
   }
 
   @override
-  _i8.Stream<_i17.User?> authStateChanges() =>
+  _i21.Stream<_i15.User?> authStateChanges() =>
       (super.noSuchMethod(
             Invocation.method(#authStateChanges, []),
-            returnValue: _i8.Stream<_i17.User?>.empty(),
+            returnValue: _i21.Stream<_i15.User?>.empty(),
           )
-          as _i8.Stream<_i17.User?>);
+          as _i21.Stream<_i15.User?>);
 
   @override
-  _i8.Stream<_i17.User?> idTokenChanges() =>
-      (super.noSuchMethod(
-            Invocation.method(#idTokenChanges, []),
-            returnValue: _i8.Stream<_i17.User?>.empty(),
-          )
-          as _i8.Stream<_i17.User?>);
-
-  @override
-  _i8.Future<_i17.UserCredential> signInWithEmailAndPassword({
+  _i21.Future<_i15.UserCredential> signInWithEmailAndPassword({
     required String? email,
     required String? password,
   }) =>
@@ -3626,8 +3518,8 @@ class MockFirebaseAuthWrapper extends _i1.Mock
               #email: email,
               #password: password,
             }),
-            returnValue: _i8.Future<_i17.UserCredential>.value(
-              _FakeUserCredential_28(
+            returnValue: _i21.Future<_i15.UserCredential>.value(
+              _FakeUserCredential_26(
                 this,
                 Invocation.method(#signInWithEmailAndPassword, [], {
                   #email: email,
@@ -3636,31 +3528,31 @@ class MockFirebaseAuthWrapper extends _i1.Mock
               ),
             ),
           )
-          as _i8.Future<_i17.UserCredential>);
+          as _i21.Future<_i15.UserCredential>);
 
   @override
-  _i8.Future<void> signOut() =>
+  _i21.Future<void> signOut() =>
       (super.noSuchMethod(
             Invocation.method(#signOut, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> sendPasswordResetEmail({required String? email}) =>
+  _i21.Future<void> sendPasswordResetEmail({required String? email}) =>
       (super.noSuchMethod(
             Invocation.method(#sendPasswordResetEmail, [], {#email: email}),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 }
 
 /// A class which mocks [IdTokenResult].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockIdTokenResult extends _i1.Mock implements _i17.IdTokenResult {
+class MockIdTokenResult extends _i1.Mock implements _i15.IdTokenResult {
   MockIdTokenResult() {
     _i1.throwOnMissingStub(this);
   }
@@ -3675,13 +3567,13 @@ class MockFirebaseWrapper extends _i1.Mock implements _i70.FirebaseWrapper {
   }
 
   @override
-  _i8.Future<void> initializeApp({_i71.FirebaseOptions? options}) =>
+  _i21.Future<void> initializeApp({_i71.FirebaseOptions? options}) =>
       (super.noSuchMethod(
             Invocation.method(#initializeApp, [], {#options: options}),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 }
 
 /// A class which mocks [FirestoreWrapper].
@@ -3693,37 +3585,37 @@ class MockFirestoreWrapper extends _i1.Mock implements _i72.FirestoreWrapper {
   }
 
   @override
-  _i18.DocumentReference<Map<String, dynamic>> doc(String? path) =>
+  _i16.DocumentReference<Map<String, dynamic>> doc(String? path) =>
       (super.noSuchMethod(
             Invocation.method(#doc, [path]),
-            returnValue: _FakeDocumentReference_29<Map<String, dynamic>>(
+            returnValue: _FakeDocumentReference_27<Map<String, dynamic>>(
               this,
               Invocation.method(#doc, [path]),
             ),
           )
-          as _i18.DocumentReference<Map<String, dynamic>>);
+          as _i16.DocumentReference<Map<String, dynamic>>);
 
   @override
-  _i18.CollectionReference<Map<String, dynamic>> collection(String? path) =>
+  _i16.CollectionReference<Map<String, dynamic>> collection(String? path) =>
       (super.noSuchMethod(
             Invocation.method(#collection, [path]),
-            returnValue: _FakeCollectionReference_30<Map<String, dynamic>>(
+            returnValue: _FakeCollectionReference_28<Map<String, dynamic>>(
               this,
               Invocation.method(#collection, [path]),
             ),
           )
-          as _i18.CollectionReference<Map<String, dynamic>>);
+          as _i16.CollectionReference<Map<String, dynamic>>);
 
   @override
-  _i18.WriteBatch batch() =>
+  _i16.WriteBatch batch() =>
       (super.noSuchMethod(
             Invocation.method(#batch, []),
-            returnValue: _FakeWriteBatch_31(
+            returnValue: _FakeWriteBatch_29(
               this,
               Invocation.method(#batch, []),
             ),
           )
-          as _i18.WriteBatch);
+          as _i16.WriteBatch);
 }
 
 /// A class which mocks [FunctionsWrapper].
@@ -3735,18 +3627,18 @@ class MockFunctionsWrapper extends _i1.Mock implements _i73.FunctionsWrapper {
   }
 
   @override
-  _i19.HttpsCallable httpCallable(
+  _i17.HttpsCallable httpCallable(
     String? name, {
-    _i19.HttpsCallableOptions? options,
+    _i17.HttpsCallableOptions? options,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#httpCallable, [name], {#options: options}),
-            returnValue: _FakeHttpsCallable_32(
+            returnValue: _FakeHttpsCallable_30(
               this,
               Invocation.method(#httpCallable, [name], {#options: options}),
             ),
           )
-          as _i19.HttpsCallable);
+          as _i17.HttpsCallable);
 }
 
 /// A class which mocks [HttpWrapper].
@@ -3758,31 +3650,34 @@ class MockHttpWrapper extends _i1.Mock implements _i74.HttpWrapper {
   }
 
   @override
-  _i20.Client newClient() =>
+  _i18.Client newClient() =>
       (super.noSuchMethod(
             Invocation.method(#newClient, []),
-            returnValue: _FakeClient_33(
+            returnValue: _FakeClient_31(
               this,
               Invocation.method(#newClient, []),
             ),
           )
-          as _i20.Client);
+          as _i18.Client);
 
   @override
-  _i8.Future<_i20.Response> httpGet(Uri? url, {Map<String, String>? headers}) =>
+  _i21.Future<_i18.Response> httpGet(
+    Uri? url, {
+    Map<String, String>? headers,
+  }) =>
       (super.noSuchMethod(
             Invocation.method(#httpGet, [url], {#headers: headers}),
-            returnValue: _i8.Future<_i20.Response>.value(
-              _FakeResponse_34(
+            returnValue: _i21.Future<_i18.Response>.value(
+              _FakeResponse_32(
                 this,
                 Invocation.method(#httpGet, [url], {#headers: headers}),
               ),
             ),
           )
-          as _i8.Future<_i20.Response>);
+          as _i21.Future<_i18.Response>);
 
   @override
-  _i8.Future<_i20.Response> post(
+  _i21.Future<_i18.Response> post(
     Uri? url, {
     Map<String, String>? headers,
     Object? body,
@@ -3794,8 +3689,8 @@ class MockHttpWrapper extends _i1.Mock implements _i74.HttpWrapper {
               [url],
               {#headers: headers, #body: body, #encoding: encoding},
             ),
-            returnValue: _i8.Future<_i20.Response>.value(
-              _FakeResponse_34(
+            returnValue: _i21.Future<_i18.Response>.value(
+              _FakeResponse_32(
                 this,
                 Invocation.method(
                   #post,
@@ -3805,10 +3700,10 @@ class MockHttpWrapper extends _i1.Mock implements _i74.HttpWrapper {
               ),
             ),
           )
-          as _i8.Future<_i20.Response>);
+          as _i21.Future<_i18.Response>);
 
   @override
-  _i8.Future<_i20.Response> put(
+  _i21.Future<_i18.Response> put(
     Uri? url, {
     Map<String, String>? headers,
     Object? body,
@@ -3820,8 +3715,8 @@ class MockHttpWrapper extends _i1.Mock implements _i74.HttpWrapper {
               [url],
               {#headers: headers, #body: body, #encoding: encoding},
             ),
-            returnValue: _i8.Future<_i20.Response>.value(
-              _FakeResponse_34(
+            returnValue: _i21.Future<_i18.Response>.value(
+              _FakeResponse_32(
                 this,
                 Invocation.method(
                   #put,
@@ -3831,7 +3726,7 @@ class MockHttpWrapper extends _i1.Mock implements _i74.HttpWrapper {
               ),
             ),
           )
-          as _i8.Future<_i20.Response>);
+          as _i21.Future<_i18.Response>);
 }
 
 /// A class which mocks [ShareWrapper].
@@ -3843,75 +3738,75 @@ class MockShareWrapper extends _i1.Mock implements _i76.ShareWrapper {
   }
 
   @override
-  _i8.Future<_i21.ShareResult> share(_i21.ShareParams? params) =>
+  _i21.Future<_i19.ShareResult> share(_i19.ShareParams? params) =>
       (super.noSuchMethod(
             Invocation.method(#share, [params]),
-            returnValue: _i8.Future<_i21.ShareResult>.value(
-              _FakeShareResult_35(this, Invocation.method(#share, [params])),
+            returnValue: _i21.Future<_i19.ShareResult>.value(
+              _FakeShareResult_33(this, Invocation.method(#share, [params])),
             ),
           )
-          as _i8.Future<_i21.ShareResult>);
+          as _i21.Future<_i19.ShareResult>);
 }
 
 /// A class which mocks [HttpsCallable].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockHttpsCallable extends _i1.Mock implements _i19.HttpsCallable {
+class MockHttpsCallable extends _i1.Mock implements _i17.HttpsCallable {
   MockHttpsCallable() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i22.HttpsCallablePlatform get delegate =>
+  _i20.HttpsCallablePlatform get delegate =>
       (super.noSuchMethod(
             Invocation.getter(#delegate),
-            returnValue: _FakeHttpsCallablePlatform_36(
+            returnValue: _FakeHttpsCallablePlatform_34(
               this,
               Invocation.getter(#delegate),
             ),
           )
-          as _i22.HttpsCallablePlatform);
+          as _i20.HttpsCallablePlatform);
 
   @override
-  _i8.Future<_i19.HttpsCallableResult<T>> call<T>([dynamic parameters]) =>
+  _i21.Future<_i17.HttpsCallableResult<T>> call<T>([dynamic parameters]) =>
       (super.noSuchMethod(
             Invocation.method(#call, [parameters]),
-            returnValue: _i8.Future<_i19.HttpsCallableResult<T>>.value(
-              _FakeHttpsCallableResult_37<T>(
+            returnValue: _i21.Future<_i17.HttpsCallableResult<T>>.value(
+              _FakeHttpsCallableResult_35<T>(
                 this,
                 Invocation.method(#call, [parameters]),
               ),
             ),
           )
-          as _i8.Future<_i19.HttpsCallableResult<T>>);
+          as _i21.Future<_i17.HttpsCallableResult<T>>);
 
   @override
-  _i8.Stream<_i19.StreamResponse<T, R>> stream<T, R>([Object? input]) =>
+  _i21.Stream<_i17.StreamResponse<T, R>> stream<T, R>([Object? input]) =>
       (super.noSuchMethod(
             Invocation.method(#stream, [input]),
-            returnValue: _i8.Stream<_i19.StreamResponse<T, R>>.empty(),
+            returnValue: _i21.Stream<_i17.StreamResponse<T, R>>.empty(),
           )
-          as _i8.Stream<_i19.StreamResponse<T, R>>);
+          as _i21.Stream<_i17.StreamResponse<T, R>>);
 }
 
 /// A class which mocks [TaskSnapshot].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockTaskSnapshot extends _i1.Mock implements _i16.TaskSnapshot {
+class MockTaskSnapshot extends _i1.Mock implements _i14.TaskSnapshot {
   MockTaskSnapshot() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i16.FirebaseStorage get storage =>
+  _i14.FirebaseStorage get storage =>
       (super.noSuchMethod(
             Invocation.getter(#storage),
-            returnValue: _FakeFirebaseStorage_38(
+            returnValue: _FakeFirebaseStorage_36(
               this,
               Invocation.getter(#storage),
             ),
           )
-          as _i16.FirebaseStorage);
+          as _i14.FirebaseStorage);
 
   @override
   int get bytesTransferred =>
@@ -3919,20 +3814,20 @@ class MockTaskSnapshot extends _i1.Mock implements _i16.TaskSnapshot {
           as int);
 
   @override
-  _i16.Reference get ref =>
+  _i14.Reference get ref =>
       (super.noSuchMethod(
             Invocation.getter(#ref),
-            returnValue: _FakeReference_39(this, Invocation.getter(#ref)),
+            returnValue: _FakeReference_37(this, Invocation.getter(#ref)),
           )
-          as _i16.Reference);
+          as _i14.Reference);
 
   @override
-  _i16.TaskState get state =>
+  _i14.TaskState get state =>
       (super.noSuchMethod(
             Invocation.getter(#state),
-            returnValue: _i16.TaskState.paused,
+            returnValue: _i14.TaskState.paused,
           )
-          as _i16.TaskState);
+          as _i14.TaskState);
 
   @override
   int get totalBytes =>
@@ -3943,135 +3838,135 @@ class MockTaskSnapshot extends _i1.Mock implements _i16.TaskSnapshot {
 /// A class which mocks [UploadTask].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockUploadTask extends _i1.Mock implements _i16.UploadTask {
+class MockUploadTask extends _i1.Mock implements _i14.UploadTask {
   MockUploadTask() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i16.FirebaseStorage get storage =>
+  _i14.FirebaseStorage get storage =>
       (super.noSuchMethod(
             Invocation.getter(#storage),
-            returnValue: _FakeFirebaseStorage_38(
+            returnValue: _FakeFirebaseStorage_36(
               this,
               Invocation.getter(#storage),
             ),
           )
-          as _i16.FirebaseStorage);
+          as _i14.FirebaseStorage);
 
   @override
-  _i8.Stream<_i16.TaskSnapshot> get snapshotEvents =>
+  _i21.Stream<_i14.TaskSnapshot> get snapshotEvents =>
       (super.noSuchMethod(
             Invocation.getter(#snapshotEvents),
-            returnValue: _i8.Stream<_i16.TaskSnapshot>.empty(),
+            returnValue: _i21.Stream<_i14.TaskSnapshot>.empty(),
           )
-          as _i8.Stream<_i16.TaskSnapshot>);
+          as _i21.Stream<_i14.TaskSnapshot>);
 
   @override
-  _i16.TaskSnapshot get snapshot =>
+  _i14.TaskSnapshot get snapshot =>
       (super.noSuchMethod(
             Invocation.getter(#snapshot),
-            returnValue: _FakeTaskSnapshot_40(
+            returnValue: _FakeTaskSnapshot_38(
               this,
               Invocation.getter(#snapshot),
             ),
           )
-          as _i16.TaskSnapshot);
+          as _i14.TaskSnapshot);
 
   @override
-  _i8.Future<bool> pause() =>
+  _i21.Future<bool> pause() =>
       (super.noSuchMethod(
             Invocation.method(#pause, []),
-            returnValue: _i8.Future<bool>.value(false),
+            returnValue: _i21.Future<bool>.value(false),
           )
-          as _i8.Future<bool>);
+          as _i21.Future<bool>);
 
   @override
-  _i8.Future<bool> resume() =>
+  _i21.Future<bool> resume() =>
       (super.noSuchMethod(
             Invocation.method(#resume, []),
-            returnValue: _i8.Future<bool>.value(false),
+            returnValue: _i21.Future<bool>.value(false),
           )
-          as _i8.Future<bool>);
+          as _i21.Future<bool>);
 
   @override
-  _i8.Future<bool> cancel() =>
+  _i21.Future<bool> cancel() =>
       (super.noSuchMethod(
             Invocation.method(#cancel, []),
-            returnValue: _i8.Future<bool>.value(false),
+            returnValue: _i21.Future<bool>.value(false),
           )
-          as _i8.Future<bool>);
+          as _i21.Future<bool>);
 
   @override
-  _i8.Stream<_i16.TaskSnapshot> asStream() =>
+  _i21.Stream<_i14.TaskSnapshot> asStream() =>
       (super.noSuchMethod(
             Invocation.method(#asStream, []),
-            returnValue: _i8.Stream<_i16.TaskSnapshot>.empty(),
+            returnValue: _i21.Stream<_i14.TaskSnapshot>.empty(),
           )
-          as _i8.Stream<_i16.TaskSnapshot>);
+          as _i21.Stream<_i14.TaskSnapshot>);
 
   @override
-  _i8.Future<_i16.TaskSnapshot> catchError(
+  _i21.Future<_i14.TaskSnapshot> catchError(
     Function? onError, {
     bool Function(Object)? test,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#catchError, [onError], {#test: test}),
-            returnValue: _i8.Future<_i16.TaskSnapshot>.value(
-              _FakeTaskSnapshot_40(
+            returnValue: _i21.Future<_i14.TaskSnapshot>.value(
+              _FakeTaskSnapshot_38(
                 this,
                 Invocation.method(#catchError, [onError], {#test: test}),
               ),
             ),
           )
-          as _i8.Future<_i16.TaskSnapshot>);
+          as _i21.Future<_i14.TaskSnapshot>);
 
   @override
-  _i8.Future<S> then<S>(
-    _i8.FutureOr<S> Function(_i16.TaskSnapshot)? onValue, {
+  _i21.Future<S> then<S>(
+    _i21.FutureOr<S> Function(_i14.TaskSnapshot)? onValue, {
     Function? onError,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#then, [onValue], {#onError: onError}),
             returnValue:
-                _i28.ifNotNull(
-                  _i28.dummyValueOrNull<S>(
+                _i27.ifNotNull(
+                  _i27.dummyValueOrNull<S>(
                     this,
                     Invocation.method(#then, [onValue], {#onError: onError}),
                   ),
-                  (S v) => _i8.Future<S>.value(v),
+                  (S v) => _i21.Future<S>.value(v),
                 ) ??
-                _FakeFuture_8<S>(
+                _FakeFuture_39<S>(
                   this,
                   Invocation.method(#then, [onValue], {#onError: onError}),
                 ),
           )
-          as _i8.Future<S>);
+          as _i21.Future<S>);
 
   @override
-  _i8.Future<_i16.TaskSnapshot> whenComplete(
-    _i8.FutureOr<dynamic> Function()? action,
+  _i21.Future<_i14.TaskSnapshot> whenComplete(
+    _i21.FutureOr<dynamic> Function()? action,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#whenComplete, [action]),
-            returnValue: _i8.Future<_i16.TaskSnapshot>.value(
-              _FakeTaskSnapshot_40(
+            returnValue: _i21.Future<_i14.TaskSnapshot>.value(
+              _FakeTaskSnapshot_38(
                 this,
                 Invocation.method(#whenComplete, [action]),
               ),
             ),
           )
-          as _i8.Future<_i16.TaskSnapshot>);
+          as _i21.Future<_i14.TaskSnapshot>);
 
   @override
-  _i8.Future<_i16.TaskSnapshot> timeout(
+  _i21.Future<_i14.TaskSnapshot> timeout(
     Duration? timeLimit, {
-    _i8.FutureOr<_i16.TaskSnapshot> Function()? onTimeout,
+    _i21.FutureOr<_i14.TaskSnapshot> Function()? onTimeout,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#timeout, [timeLimit], {#onTimeout: onTimeout}),
-            returnValue: _i8.Future<_i16.TaskSnapshot>.value(
-              _FakeTaskSnapshot_40(
+            returnValue: _i21.Future<_i14.TaskSnapshot>.value(
+              _FakeTaskSnapshot_38(
                 this,
                 Invocation.method(
                   #timeout,
@@ -4081,13 +3976,13 @@ class MockUploadTask extends _i1.Mock implements _i16.UploadTask {
               ),
             ),
           )
-          as _i8.Future<_i16.TaskSnapshot>);
+          as _i21.Future<_i14.TaskSnapshot>);
 }
 
 /// A class which mocks [User].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockUser extends _i1.Mock implements _i17.User {
+class MockUser extends _i1.Mock implements _i15.User {
   MockUser() {
     _i1.throwOnMissingStub(this);
   }
@@ -4103,175 +3998,175 @@ class MockUser extends _i1.Mock implements _i17.User {
           as bool);
 
   @override
-  _i17.UserMetadata get metadata =>
+  _i15.UserMetadata get metadata =>
       (super.noSuchMethod(
             Invocation.getter(#metadata),
-            returnValue: _FakeUserMetadata_41(
+            returnValue: _FakeUserMetadata_40(
               this,
               Invocation.getter(#metadata),
             ),
           )
-          as _i17.UserMetadata);
+          as _i15.UserMetadata);
 
   @override
-  List<_i17.UserInfo> get providerData =>
+  List<_i15.UserInfo> get providerData =>
       (super.noSuchMethod(
             Invocation.getter(#providerData),
-            returnValue: <_i17.UserInfo>[],
+            returnValue: <_i15.UserInfo>[],
           )
-          as List<_i17.UserInfo>);
+          as List<_i15.UserInfo>);
 
   @override
   String get uid =>
       (super.noSuchMethod(
             Invocation.getter(#uid),
-            returnValue: _i28.dummyValue<String>(this, Invocation.getter(#uid)),
+            returnValue: _i27.dummyValue<String>(this, Invocation.getter(#uid)),
           )
           as String);
 
   @override
-  _i17.MultiFactor get multiFactor =>
+  _i15.MultiFactor get multiFactor =>
       (super.noSuchMethod(
             Invocation.getter(#multiFactor),
-            returnValue: _FakeMultiFactor_42(
+            returnValue: _FakeMultiFactor_41(
               this,
               Invocation.getter(#multiFactor),
             ),
           )
-          as _i17.MultiFactor);
+          as _i15.MultiFactor);
 
   @override
-  _i8.Future<void> delete() =>
+  _i21.Future<void> delete() =>
       (super.noSuchMethod(
             Invocation.method(#delete, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<String?> getIdToken([bool? forceRefresh = false]) =>
+  _i21.Future<String?> getIdToken([bool? forceRefresh = false]) =>
       (super.noSuchMethod(
             Invocation.method(#getIdToken, [forceRefresh]),
-            returnValue: _i8.Future<String?>.value(),
+            returnValue: _i21.Future<String?>.value(),
           )
-          as _i8.Future<String?>);
+          as _i21.Future<String?>);
 
   @override
-  _i8.Future<_i17.IdTokenResult> getIdTokenResult([
+  _i21.Future<_i15.IdTokenResult> getIdTokenResult([
     bool? forceRefresh = false,
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#getIdTokenResult, [forceRefresh]),
-            returnValue: _i8.Future<_i17.IdTokenResult>.value(
-              _FakeIdTokenResult_43(
+            returnValue: _i21.Future<_i15.IdTokenResult>.value(
+              _FakeIdTokenResult_42(
                 this,
                 Invocation.method(#getIdTokenResult, [forceRefresh]),
               ),
             ),
           )
-          as _i8.Future<_i17.IdTokenResult>);
+          as _i21.Future<_i15.IdTokenResult>);
 
   @override
-  _i8.Future<_i17.UserCredential> linkWithCredential(
-    _i17.AuthCredential? credential,
+  _i21.Future<_i15.UserCredential> linkWithCredential(
+    _i15.AuthCredential? credential,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#linkWithCredential, [credential]),
-            returnValue: _i8.Future<_i17.UserCredential>.value(
-              _FakeUserCredential_28(
+            returnValue: _i21.Future<_i15.UserCredential>.value(
+              _FakeUserCredential_26(
                 this,
                 Invocation.method(#linkWithCredential, [credential]),
               ),
             ),
           )
-          as _i8.Future<_i17.UserCredential>);
+          as _i21.Future<_i15.UserCredential>);
 
   @override
-  _i8.Future<_i17.UserCredential> linkWithProvider(
-    _i17.AuthProvider? provider,
+  _i21.Future<_i15.UserCredential> linkWithProvider(
+    _i15.AuthProvider? provider,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#linkWithProvider, [provider]),
-            returnValue: _i8.Future<_i17.UserCredential>.value(
-              _FakeUserCredential_28(
+            returnValue: _i21.Future<_i15.UserCredential>.value(
+              _FakeUserCredential_26(
                 this,
                 Invocation.method(#linkWithProvider, [provider]),
               ),
             ),
           )
-          as _i8.Future<_i17.UserCredential>);
+          as _i21.Future<_i15.UserCredential>);
 
   @override
-  _i8.Future<_i17.UserCredential> reauthenticateWithProvider(
-    _i17.AuthProvider? provider,
+  _i21.Future<_i15.UserCredential> reauthenticateWithProvider(
+    _i15.AuthProvider? provider,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#reauthenticateWithProvider, [provider]),
-            returnValue: _i8.Future<_i17.UserCredential>.value(
-              _FakeUserCredential_28(
+            returnValue: _i21.Future<_i15.UserCredential>.value(
+              _FakeUserCredential_26(
                 this,
                 Invocation.method(#reauthenticateWithProvider, [provider]),
               ),
             ),
           )
-          as _i8.Future<_i17.UserCredential>);
+          as _i21.Future<_i15.UserCredential>);
 
   @override
-  _i8.Future<_i17.UserCredential> reauthenticateWithPopup(
-    _i17.AuthProvider? provider,
+  _i21.Future<_i15.UserCredential> reauthenticateWithPopup(
+    _i15.AuthProvider? provider,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#reauthenticateWithPopup, [provider]),
-            returnValue: _i8.Future<_i17.UserCredential>.value(
-              _FakeUserCredential_28(
+            returnValue: _i21.Future<_i15.UserCredential>.value(
+              _FakeUserCredential_26(
                 this,
                 Invocation.method(#reauthenticateWithPopup, [provider]),
               ),
             ),
           )
-          as _i8.Future<_i17.UserCredential>);
+          as _i21.Future<_i15.UserCredential>);
 
   @override
-  _i8.Future<void> reauthenticateWithRedirect(_i17.AuthProvider? provider) =>
+  _i21.Future<void> reauthenticateWithRedirect(_i15.AuthProvider? provider) =>
       (super.noSuchMethod(
             Invocation.method(#reauthenticateWithRedirect, [provider]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<_i17.UserCredential> linkWithPopup(_i17.AuthProvider? provider) =>
+  _i21.Future<_i15.UserCredential> linkWithPopup(_i15.AuthProvider? provider) =>
       (super.noSuchMethod(
             Invocation.method(#linkWithPopup, [provider]),
-            returnValue: _i8.Future<_i17.UserCredential>.value(
-              _FakeUserCredential_28(
+            returnValue: _i21.Future<_i15.UserCredential>.value(
+              _FakeUserCredential_26(
                 this,
                 Invocation.method(#linkWithPopup, [provider]),
               ),
             ),
           )
-          as _i8.Future<_i17.UserCredential>);
+          as _i21.Future<_i15.UserCredential>);
 
   @override
-  _i8.Future<void> linkWithRedirect(_i17.AuthProvider? provider) =>
+  _i21.Future<void> linkWithRedirect(_i15.AuthProvider? provider) =>
       (super.noSuchMethod(
             Invocation.method(#linkWithRedirect, [provider]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<_i17.ConfirmationResult> linkWithPhoneNumber(
+  _i21.Future<_i15.ConfirmationResult> linkWithPhoneNumber(
     String? phoneNumber, [
-    _i17.RecaptchaVerifier? verifier,
+    _i15.RecaptchaVerifier? verifier,
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#linkWithPhoneNumber, [phoneNumber, verifier]),
-            returnValue: _i8.Future<_i17.ConfirmationResult>.value(
-              _FakeConfirmationResult_44(
+            returnValue: _i21.Future<_i15.ConfirmationResult>.value(
+              _FakeConfirmationResult_43(
                 this,
                 Invocation.method(#linkWithPhoneNumber, [
                   phoneNumber,
@@ -4280,123 +4175,123 @@ class MockUser extends _i1.Mock implements _i17.User {
               ),
             ),
           )
-          as _i8.Future<_i17.ConfirmationResult>);
+          as _i21.Future<_i15.ConfirmationResult>);
 
   @override
-  _i8.Future<_i17.UserCredential> reauthenticateWithCredential(
-    _i17.AuthCredential? credential,
+  _i21.Future<_i15.UserCredential> reauthenticateWithCredential(
+    _i15.AuthCredential? credential,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#reauthenticateWithCredential, [credential]),
-            returnValue: _i8.Future<_i17.UserCredential>.value(
-              _FakeUserCredential_28(
+            returnValue: _i21.Future<_i15.UserCredential>.value(
+              _FakeUserCredential_26(
                 this,
                 Invocation.method(#reauthenticateWithCredential, [credential]),
               ),
             ),
           )
-          as _i8.Future<_i17.UserCredential>);
+          as _i21.Future<_i15.UserCredential>);
 
   @override
-  _i8.Future<void> reload() =>
+  _i21.Future<void> reload() =>
       (super.noSuchMethod(
             Invocation.method(#reload, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> sendEmailVerification([
-    _i17.ActionCodeSettings? actionCodeSettings,
+  _i21.Future<void> sendEmailVerification([
+    _i15.ActionCodeSettings? actionCodeSettings,
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#sendEmailVerification, [actionCodeSettings]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<_i17.User> unlink(String? providerId) =>
+  _i21.Future<_i15.User> unlink(String? providerId) =>
       (super.noSuchMethod(
             Invocation.method(#unlink, [providerId]),
-            returnValue: _i8.Future<_i17.User>.value(
-              _FakeUser_45(this, Invocation.method(#unlink, [providerId])),
+            returnValue: _i21.Future<_i15.User>.value(
+              _FakeUser_44(this, Invocation.method(#unlink, [providerId])),
             ),
           )
-          as _i8.Future<_i17.User>);
+          as _i21.Future<_i15.User>);
 
   @override
-  _i8.Future<void> updatePassword(String? newPassword) =>
+  _i21.Future<void> updatePassword(String? newPassword) =>
       (super.noSuchMethod(
             Invocation.method(#updatePassword, [newPassword]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> updatePhoneNumber(
-    _i17.PhoneAuthCredential? phoneCredential,
+  _i21.Future<void> updatePhoneNumber(
+    _i15.PhoneAuthCredential? phoneCredential,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#updatePhoneNumber, [phoneCredential]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> updateDisplayName(String? displayName) =>
+  _i21.Future<void> updateDisplayName(String? displayName) =>
       (super.noSuchMethod(
             Invocation.method(#updateDisplayName, [displayName]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> updatePhotoURL(String? photoURL) =>
+  _i21.Future<void> updatePhotoURL(String? photoURL) =>
       (super.noSuchMethod(
             Invocation.method(#updatePhotoURL, [photoURL]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> updateProfile({String? displayName, String? photoURL}) =>
+  _i21.Future<void> updateProfile({String? displayName, String? photoURL}) =>
       (super.noSuchMethod(
             Invocation.method(#updateProfile, [], {
               #displayName: displayName,
               #photoURL: photoURL,
             }),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> verifyBeforeUpdateEmail(
+  _i21.Future<void> verifyBeforeUpdateEmail(
     String? newEmail, [
-    _i17.ActionCodeSettings? actionCodeSettings,
+    _i15.ActionCodeSettings? actionCodeSettings,
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#verifyBeforeUpdateEmail, [
               newEmail,
               actionCodeSettings,
             ]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 }
 
 /// A class which mocks [UserCredential].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockUserCredential extends _i1.Mock implements _i17.UserCredential {
+class MockUserCredential extends _i1.Mock implements _i15.UserCredential {
   MockUserCredential() {
     _i1.throwOnMissingStub(this);
   }
@@ -4406,7 +4301,7 @@ class MockUserCredential extends _i1.Mock implements _i17.UserCredential {
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockDocumentSnapshot extends _i1.Mock
-    implements _i18.DocumentSnapshot<Map<String, dynamic>> {
+    implements _i16.DocumentSnapshot<Map<String, dynamic>> {
   MockDocumentSnapshot() {
     _i1.throwOnMissingStub(this);
   }
@@ -4415,31 +4310,31 @@ class MockDocumentSnapshot extends _i1.Mock
   String get id =>
       (super.noSuchMethod(
             Invocation.getter(#id),
-            returnValue: _i28.dummyValue<String>(this, Invocation.getter(#id)),
+            returnValue: _i27.dummyValue<String>(this, Invocation.getter(#id)),
           )
           as String);
 
   @override
-  _i18.DocumentReference<Map<String, dynamic>> get reference =>
+  _i16.DocumentReference<Map<String, dynamic>> get reference =>
       (super.noSuchMethod(
             Invocation.getter(#reference),
-            returnValue: _FakeDocumentReference_29<Map<String, dynamic>>(
+            returnValue: _FakeDocumentReference_27<Map<String, dynamic>>(
               this,
               Invocation.getter(#reference),
             ),
           )
-          as _i18.DocumentReference<Map<String, dynamic>>);
+          as _i16.DocumentReference<Map<String, dynamic>>);
 
   @override
-  _i18.SnapshotMetadata get metadata =>
+  _i16.SnapshotMetadata get metadata =>
       (super.noSuchMethod(
             Invocation.getter(#metadata),
-            returnValue: _FakeSnapshotMetadata_46(
+            returnValue: _FakeSnapshotMetadata_45(
               this,
               Invocation.getter(#metadata),
             ),
           )
-          as _i18.SnapshotMetadata);
+          as _i16.SnapshotMetadata);
 
   @override
   bool get exists =>
@@ -4460,7 +4355,7 @@ class MockDocumentSnapshot extends _i1.Mock
 /// See the documentation for Mockito's code generation for more information.
 // ignore: must_be_immutable
 class MockCollectionReference extends _i1.Mock
-    implements _i18.CollectionReference<Map<String, dynamic>> {
+    implements _i16.CollectionReference<Map<String, dynamic>> {
   MockCollectionReference() {
     _i1.throwOnMissingStub(this);
   }
@@ -4469,7 +4364,7 @@ class MockCollectionReference extends _i1.Mock
   String get id =>
       (super.noSuchMethod(
             Invocation.getter(#id),
-            returnValue: _i28.dummyValue<String>(this, Invocation.getter(#id)),
+            returnValue: _i27.dummyValue<String>(this, Invocation.getter(#id)),
           )
           as String);
 
@@ -4477,7 +4372,7 @@ class MockCollectionReference extends _i1.Mock
   String get path =>
       (super.noSuchMethod(
             Invocation.getter(#path),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#path),
             ),
@@ -4485,15 +4380,15 @@ class MockCollectionReference extends _i1.Mock
           as String);
 
   @override
-  _i18.FirebaseFirestore get firestore =>
+  _i16.FirebaseFirestore get firestore =>
       (super.noSuchMethod(
             Invocation.getter(#firestore),
-            returnValue: _FakeFirebaseFirestore_47(
+            returnValue: _FakeFirebaseFirestore_46(
               this,
               Invocation.getter(#firestore),
             ),
           )
-          as _i18.FirebaseFirestore);
+          as _i16.FirebaseFirestore);
 
   @override
   Map<String, dynamic> get parameters =>
@@ -4504,43 +4399,43 @@ class MockCollectionReference extends _i1.Mock
           as Map<String, dynamic>);
 
   @override
-  _i8.Future<_i18.DocumentReference<Map<String, dynamic>>> add(
+  _i21.Future<_i16.DocumentReference<Map<String, dynamic>>> add(
     Map<String, dynamic>? data,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#add, [data]),
             returnValue:
-                _i8.Future<_i18.DocumentReference<Map<String, dynamic>>>.value(
-                  _FakeDocumentReference_29<Map<String, dynamic>>(
+                _i21.Future<_i16.DocumentReference<Map<String, dynamic>>>.value(
+                  _FakeDocumentReference_27<Map<String, dynamic>>(
                     this,
                     Invocation.method(#add, [data]),
                   ),
                 ),
           )
-          as _i8.Future<_i18.DocumentReference<Map<String, dynamic>>>);
+          as _i21.Future<_i16.DocumentReference<Map<String, dynamic>>>);
 
   @override
-  _i18.DocumentReference<Map<String, dynamic>> doc([String? path]) =>
+  _i16.DocumentReference<Map<String, dynamic>> doc([String? path]) =>
       (super.noSuchMethod(
             Invocation.method(#doc, [path]),
-            returnValue: _FakeDocumentReference_29<Map<String, dynamic>>(
+            returnValue: _FakeDocumentReference_27<Map<String, dynamic>>(
               this,
               Invocation.method(#doc, [path]),
             ),
           )
-          as _i18.DocumentReference<Map<String, dynamic>>);
+          as _i16.DocumentReference<Map<String, dynamic>>);
 
   @override
-  _i18.CollectionReference<R> withConverter<R extends Object?>({
-    required _i18.FromFirestore<R>? fromFirestore,
-    required _i18.ToFirestore<R>? toFirestore,
+  _i16.CollectionReference<R> withConverter<R extends Object?>({
+    required _i16.FromFirestore<R>? fromFirestore,
+    required _i16.ToFirestore<R>? toFirestore,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#withConverter, [], {
               #fromFirestore: fromFirestore,
               #toFirestore: toFirestore,
             }),
-            returnValue: _FakeCollectionReference_30<R>(
+            returnValue: _FakeCollectionReference_28<R>(
               this,
               Invocation.method(#withConverter, [], {
                 #fromFirestore: fromFirestore,
@@ -4548,98 +4443,98 @@ class MockCollectionReference extends _i1.Mock
               }),
             ),
           )
-          as _i18.CollectionReference<R>);
+          as _i16.CollectionReference<R>);
 
   @override
-  _i18.Query<Map<String, dynamic>> endAtDocument(
-    _i18.DocumentSnapshot<Object?>? documentSnapshot,
+  _i16.Query<Map<String, dynamic>> endAtDocument(
+    _i16.DocumentSnapshot<Object?>? documentSnapshot,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#endAtDocument, [documentSnapshot]),
-            returnValue: _FakeQuery_48<Map<String, dynamic>>(
+            returnValue: _FakeQuery_47<Map<String, dynamic>>(
               this,
               Invocation.method(#endAtDocument, [documentSnapshot]),
             ),
           )
-          as _i18.Query<Map<String, dynamic>>);
+          as _i16.Query<Map<String, dynamic>>);
 
   @override
-  _i18.Query<Map<String, dynamic>> endAt(Iterable<Object?>? values) =>
+  _i16.Query<Map<String, dynamic>> endAt(Iterable<Object?>? values) =>
       (super.noSuchMethod(
             Invocation.method(#endAt, [values]),
-            returnValue: _FakeQuery_48<Map<String, dynamic>>(
+            returnValue: _FakeQuery_47<Map<String, dynamic>>(
               this,
               Invocation.method(#endAt, [values]),
             ),
           )
-          as _i18.Query<Map<String, dynamic>>);
+          as _i16.Query<Map<String, dynamic>>);
 
   @override
-  _i18.Query<Map<String, dynamic>> endBeforeDocument(
-    _i18.DocumentSnapshot<Object?>? documentSnapshot,
+  _i16.Query<Map<String, dynamic>> endBeforeDocument(
+    _i16.DocumentSnapshot<Object?>? documentSnapshot,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#endBeforeDocument, [documentSnapshot]),
-            returnValue: _FakeQuery_48<Map<String, dynamic>>(
+            returnValue: _FakeQuery_47<Map<String, dynamic>>(
               this,
               Invocation.method(#endBeforeDocument, [documentSnapshot]),
             ),
           )
-          as _i18.Query<Map<String, dynamic>>);
+          as _i16.Query<Map<String, dynamic>>);
 
   @override
-  _i18.Query<Map<String, dynamic>> endBefore(Iterable<Object?>? values) =>
+  _i16.Query<Map<String, dynamic>> endBefore(Iterable<Object?>? values) =>
       (super.noSuchMethod(
             Invocation.method(#endBefore, [values]),
-            returnValue: _FakeQuery_48<Map<String, dynamic>>(
+            returnValue: _FakeQuery_47<Map<String, dynamic>>(
               this,
               Invocation.method(#endBefore, [values]),
             ),
           )
-          as _i18.Query<Map<String, dynamic>>);
+          as _i16.Query<Map<String, dynamic>>);
 
   @override
-  _i8.Future<_i18.QuerySnapshot<Map<String, dynamic>>> get([
-    _i18.GetOptions? options,
+  _i21.Future<_i16.QuerySnapshot<Map<String, dynamic>>> get([
+    _i16.GetOptions? options,
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#get, [options]),
             returnValue:
-                _i8.Future<_i18.QuerySnapshot<Map<String, dynamic>>>.value(
-                  _FakeQuerySnapshot_49<Map<String, dynamic>>(
+                _i21.Future<_i16.QuerySnapshot<Map<String, dynamic>>>.value(
+                  _FakeQuerySnapshot_48<Map<String, dynamic>>(
                     this,
                     Invocation.method(#get, [options]),
                   ),
                 ),
           )
-          as _i8.Future<_i18.QuerySnapshot<Map<String, dynamic>>>);
+          as _i21.Future<_i16.QuerySnapshot<Map<String, dynamic>>>);
 
   @override
-  _i18.Query<Map<String, dynamic>> limit(int? limit) =>
+  _i16.Query<Map<String, dynamic>> limit(int? limit) =>
       (super.noSuchMethod(
             Invocation.method(#limit, [limit]),
-            returnValue: _FakeQuery_48<Map<String, dynamic>>(
+            returnValue: _FakeQuery_47<Map<String, dynamic>>(
               this,
               Invocation.method(#limit, [limit]),
             ),
           )
-          as _i18.Query<Map<String, dynamic>>);
+          as _i16.Query<Map<String, dynamic>>);
 
   @override
-  _i18.Query<Map<String, dynamic>> limitToLast(int? limit) =>
+  _i16.Query<Map<String, dynamic>> limitToLast(int? limit) =>
       (super.noSuchMethod(
             Invocation.method(#limitToLast, [limit]),
-            returnValue: _FakeQuery_48<Map<String, dynamic>>(
+            returnValue: _FakeQuery_47<Map<String, dynamic>>(
               this,
               Invocation.method(#limitToLast, [limit]),
             ),
           )
-          as _i18.Query<Map<String, dynamic>>);
+          as _i16.Query<Map<String, dynamic>>);
 
   @override
-  _i8.Stream<_i18.QuerySnapshot<Map<String, dynamic>>> snapshots({
+  _i21.Stream<_i16.QuerySnapshot<Map<String, dynamic>>> snapshots({
     bool? includeMetadataChanges = false,
-    _i18.ListenSource? source = _i18.ListenSource.defaultSource,
+    _i16.ListenSource? source = _i16.ListenSource.defaultSource,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#snapshots, [], {
@@ -4647,74 +4542,74 @@ class MockCollectionReference extends _i1.Mock
               #source: source,
             }),
             returnValue:
-                _i8.Stream<_i18.QuerySnapshot<Map<String, dynamic>>>.empty(),
+                _i21.Stream<_i16.QuerySnapshot<Map<String, dynamic>>>.empty(),
           )
-          as _i8.Stream<_i18.QuerySnapshot<Map<String, dynamic>>>);
+          as _i21.Stream<_i16.QuerySnapshot<Map<String, dynamic>>>);
 
   @override
-  _i18.Query<Map<String, dynamic>> orderBy(
+  _i16.Query<Map<String, dynamic>> orderBy(
     Object? field, {
     bool? descending = false,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#orderBy, [field], {#descending: descending}),
-            returnValue: _FakeQuery_48<Map<String, dynamic>>(
+            returnValue: _FakeQuery_47<Map<String, dynamic>>(
               this,
               Invocation.method(#orderBy, [field], {#descending: descending}),
             ),
           )
-          as _i18.Query<Map<String, dynamic>>);
+          as _i16.Query<Map<String, dynamic>>);
 
   @override
-  _i18.Query<Map<String, dynamic>> startAfterDocument(
-    _i18.DocumentSnapshot<Object?>? documentSnapshot,
+  _i16.Query<Map<String, dynamic>> startAfterDocument(
+    _i16.DocumentSnapshot<Object?>? documentSnapshot,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#startAfterDocument, [documentSnapshot]),
-            returnValue: _FakeQuery_48<Map<String, dynamic>>(
+            returnValue: _FakeQuery_47<Map<String, dynamic>>(
               this,
               Invocation.method(#startAfterDocument, [documentSnapshot]),
             ),
           )
-          as _i18.Query<Map<String, dynamic>>);
+          as _i16.Query<Map<String, dynamic>>);
 
   @override
-  _i18.Query<Map<String, dynamic>> startAfter(Iterable<Object?>? values) =>
+  _i16.Query<Map<String, dynamic>> startAfter(Iterable<Object?>? values) =>
       (super.noSuchMethod(
             Invocation.method(#startAfter, [values]),
-            returnValue: _FakeQuery_48<Map<String, dynamic>>(
+            returnValue: _FakeQuery_47<Map<String, dynamic>>(
               this,
               Invocation.method(#startAfter, [values]),
             ),
           )
-          as _i18.Query<Map<String, dynamic>>);
+          as _i16.Query<Map<String, dynamic>>);
 
   @override
-  _i18.Query<Map<String, dynamic>> startAtDocument(
-    _i18.DocumentSnapshot<Object?>? documentSnapshot,
+  _i16.Query<Map<String, dynamic>> startAtDocument(
+    _i16.DocumentSnapshot<Object?>? documentSnapshot,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#startAtDocument, [documentSnapshot]),
-            returnValue: _FakeQuery_48<Map<String, dynamic>>(
+            returnValue: _FakeQuery_47<Map<String, dynamic>>(
               this,
               Invocation.method(#startAtDocument, [documentSnapshot]),
             ),
           )
-          as _i18.Query<Map<String, dynamic>>);
+          as _i16.Query<Map<String, dynamic>>);
 
   @override
-  _i18.Query<Map<String, dynamic>> startAt(Iterable<Object?>? values) =>
+  _i16.Query<Map<String, dynamic>> startAt(Iterable<Object?>? values) =>
       (super.noSuchMethod(
             Invocation.method(#startAt, [values]),
-            returnValue: _FakeQuery_48<Map<String, dynamic>>(
+            returnValue: _FakeQuery_47<Map<String, dynamic>>(
               this,
               Invocation.method(#startAt, [values]),
             ),
           )
-          as _i18.Query<Map<String, dynamic>>);
+          as _i16.Query<Map<String, dynamic>>);
 
   @override
-  _i18.Query<Map<String, dynamic>> where(
+  _i16.Query<Map<String, dynamic>> where(
     Object? field, {
     Object? isEqualTo,
     Object? isNotEqualTo,
@@ -4746,7 +4641,7 @@ class MockCollectionReference extends _i1.Mock
                 #isNull: isNull,
               },
             ),
-            returnValue: _FakeQuery_48<Map<String, dynamic>>(
+            returnValue: _FakeQuery_47<Map<String, dynamic>>(
               this,
               Invocation.method(
                 #where,
@@ -4767,51 +4662,51 @@ class MockCollectionReference extends _i1.Mock
               ),
             ),
           )
-          as _i18.Query<Map<String, dynamic>>);
+          as _i16.Query<Map<String, dynamic>>);
 
   @override
-  _i18.AggregateQuery count() =>
+  _i16.AggregateQuery count() =>
       (super.noSuchMethod(
             Invocation.method(#count, []),
-            returnValue: _FakeAggregateQuery_50(
+            returnValue: _FakeAggregateQuery_49(
               this,
               Invocation.method(#count, []),
             ),
           )
-          as _i18.AggregateQuery);
+          as _i16.AggregateQuery);
 
   @override
-  _i18.AggregateQuery aggregate(
-    _i18.AggregateField? aggregateField1, [
-    _i18.AggregateField? aggregateField2,
-    _i18.AggregateField? aggregateField3,
-    _i18.AggregateField? aggregateField4,
-    _i18.AggregateField? aggregateField5,
-    _i18.AggregateField? aggregateField6,
-    _i18.AggregateField? aggregateField7,
-    _i18.AggregateField? aggregateField8,
-    _i18.AggregateField? aggregateField9,
-    _i18.AggregateField? aggregateField10,
-    _i18.AggregateField? aggregateField11,
-    _i18.AggregateField? aggregateField12,
-    _i18.AggregateField? aggregateField13,
-    _i18.AggregateField? aggregateField14,
-    _i18.AggregateField? aggregateField15,
-    _i18.AggregateField? aggregateField16,
-    _i18.AggregateField? aggregateField17,
-    _i18.AggregateField? aggregateField18,
-    _i18.AggregateField? aggregateField19,
-    _i18.AggregateField? aggregateField20,
-    _i18.AggregateField? aggregateField21,
-    _i18.AggregateField? aggregateField22,
-    _i18.AggregateField? aggregateField23,
-    _i18.AggregateField? aggregateField24,
-    _i18.AggregateField? aggregateField25,
-    _i18.AggregateField? aggregateField26,
-    _i18.AggregateField? aggregateField27,
-    _i18.AggregateField? aggregateField28,
-    _i18.AggregateField? aggregateField29,
-    _i18.AggregateField? aggregateField30,
+  _i16.AggregateQuery aggregate(
+    _i16.AggregateField? aggregateField1, [
+    _i16.AggregateField? aggregateField2,
+    _i16.AggregateField? aggregateField3,
+    _i16.AggregateField? aggregateField4,
+    _i16.AggregateField? aggregateField5,
+    _i16.AggregateField? aggregateField6,
+    _i16.AggregateField? aggregateField7,
+    _i16.AggregateField? aggregateField8,
+    _i16.AggregateField? aggregateField9,
+    _i16.AggregateField? aggregateField10,
+    _i16.AggregateField? aggregateField11,
+    _i16.AggregateField? aggregateField12,
+    _i16.AggregateField? aggregateField13,
+    _i16.AggregateField? aggregateField14,
+    _i16.AggregateField? aggregateField15,
+    _i16.AggregateField? aggregateField16,
+    _i16.AggregateField? aggregateField17,
+    _i16.AggregateField? aggregateField18,
+    _i16.AggregateField? aggregateField19,
+    _i16.AggregateField? aggregateField20,
+    _i16.AggregateField? aggregateField21,
+    _i16.AggregateField? aggregateField22,
+    _i16.AggregateField? aggregateField23,
+    _i16.AggregateField? aggregateField24,
+    _i16.AggregateField? aggregateField25,
+    _i16.AggregateField? aggregateField26,
+    _i16.AggregateField? aggregateField27,
+    _i16.AggregateField? aggregateField28,
+    _i16.AggregateField? aggregateField29,
+    _i16.AggregateField? aggregateField30,
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#aggregate, [
@@ -4846,7 +4741,7 @@ class MockCollectionReference extends _i1.Mock
               aggregateField29,
               aggregateField30,
             ]),
-            returnValue: _FakeAggregateQuery_50(
+            returnValue: _FakeAggregateQuery_49(
               this,
               Invocation.method(#aggregate, [
                 aggregateField1,
@@ -4882,7 +4777,7 @@ class MockCollectionReference extends _i1.Mock
               ]),
             ),
           )
-          as _i18.AggregateQuery);
+          as _i16.AggregateQuery);
 }
 
 /// A class which mocks [DocumentReference].
@@ -4890,46 +4785,46 @@ class MockCollectionReference extends _i1.Mock
 /// See the documentation for Mockito's code generation for more information.
 // ignore: must_be_immutable
 class MockDocumentReference extends _i1.Mock
-    implements _i18.DocumentReference<Map<String, dynamic>> {
+    implements _i16.DocumentReference<Map<String, dynamic>> {
   MockDocumentReference() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i18.FirebaseFirestore get firestore =>
+  _i16.FirebaseFirestore get firestore =>
       (super.noSuchMethod(
             Invocation.getter(#firestore),
-            returnValue: _FakeFirebaseFirestore_47(
+            returnValue: _FakeFirebaseFirestore_46(
               this,
               Invocation.getter(#firestore),
             ),
           )
-          as _i18.FirebaseFirestore);
+          as _i16.FirebaseFirestore);
 
   @override
   String get id =>
       (super.noSuchMethod(
             Invocation.getter(#id),
-            returnValue: _i28.dummyValue<String>(this, Invocation.getter(#id)),
+            returnValue: _i27.dummyValue<String>(this, Invocation.getter(#id)),
           )
           as String);
 
   @override
-  _i18.CollectionReference<Map<String, dynamic>> get parent =>
+  _i16.CollectionReference<Map<String, dynamic>> get parent =>
       (super.noSuchMethod(
             Invocation.getter(#parent),
-            returnValue: _FakeCollectionReference_30<Map<String, dynamic>>(
+            returnValue: _FakeCollectionReference_28<Map<String, dynamic>>(
               this,
               Invocation.getter(#parent),
             ),
           )
-          as _i18.CollectionReference<Map<String, dynamic>>);
+          as _i16.CollectionReference<Map<String, dynamic>>);
 
   @override
   String get path =>
       (super.noSuchMethod(
             Invocation.getter(#path),
-            returnValue: _i28.dummyValue<String>(
+            returnValue: _i27.dummyValue<String>(
               this,
               Invocation.getter(#path),
             ),
@@ -4937,56 +4832,56 @@ class MockDocumentReference extends _i1.Mock
           as String);
 
   @override
-  _i18.CollectionReference<Map<String, dynamic>> collection(
+  _i16.CollectionReference<Map<String, dynamic>> collection(
     String? collectionPath,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#collection, [collectionPath]),
-            returnValue: _FakeCollectionReference_30<Map<String, dynamic>>(
+            returnValue: _FakeCollectionReference_28<Map<String, dynamic>>(
               this,
               Invocation.method(#collection, [collectionPath]),
             ),
           )
-          as _i18.CollectionReference<Map<String, dynamic>>);
+          as _i16.CollectionReference<Map<String, dynamic>>);
 
   @override
-  _i8.Future<void> delete() =>
+  _i21.Future<void> delete() =>
       (super.noSuchMethod(
             Invocation.method(#delete, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<void> update(Map<Object, Object?>? data) =>
+  _i21.Future<void> update(Map<Object, Object?>? data) =>
       (super.noSuchMethod(
             Invocation.method(#update, [data]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i8.Future<_i18.DocumentSnapshot<Map<String, dynamic>>> get([
-    _i18.GetOptions? options,
+  _i21.Future<_i16.DocumentSnapshot<Map<String, dynamic>>> get([
+    _i16.GetOptions? options,
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#get, [options]),
             returnValue:
-                _i8.Future<_i18.DocumentSnapshot<Map<String, dynamic>>>.value(
-                  _FakeDocumentSnapshot_51<Map<String, dynamic>>(
+                _i21.Future<_i16.DocumentSnapshot<Map<String, dynamic>>>.value(
+                  _FakeDocumentSnapshot_50<Map<String, dynamic>>(
                     this,
                     Invocation.method(#get, [options]),
                   ),
                 ),
           )
-          as _i8.Future<_i18.DocumentSnapshot<Map<String, dynamic>>>);
+          as _i21.Future<_i16.DocumentSnapshot<Map<String, dynamic>>>);
 
   @override
-  _i8.Stream<_i18.DocumentSnapshot<Map<String, dynamic>>> snapshots({
+  _i21.Stream<_i16.DocumentSnapshot<Map<String, dynamic>>> snapshots({
     bool? includeMetadataChanges = false,
-    _i18.ListenSource? source = _i18.ListenSource.defaultSource,
+    _i16.ListenSource? source = _i16.ListenSource.defaultSource,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#snapshots, [], {
@@ -4994,33 +4889,35 @@ class MockDocumentReference extends _i1.Mock
               #source: source,
             }),
             returnValue:
-                _i8.Stream<_i18.DocumentSnapshot<Map<String, dynamic>>>.empty(),
+                _i21.Stream<
+                  _i16.DocumentSnapshot<Map<String, dynamic>>
+                >.empty(),
           )
-          as _i8.Stream<_i18.DocumentSnapshot<Map<String, dynamic>>>);
+          as _i21.Stream<_i16.DocumentSnapshot<Map<String, dynamic>>>);
 
   @override
-  _i8.Future<void> set(
+  _i21.Future<void> set(
     Map<String, dynamic>? data, [
-    _i18.SetOptions? options,
+    _i16.SetOptions? options,
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#set, [data, options]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  _i18.DocumentReference<R> withConverter<R>({
-    required _i18.FromFirestore<R>? fromFirestore,
-    required _i18.ToFirestore<R>? toFirestore,
+  _i16.DocumentReference<R> withConverter<R>({
+    required _i16.FromFirestore<R>? fromFirestore,
+    required _i16.ToFirestore<R>? toFirestore,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#withConverter, [], {
               #fromFirestore: fromFirestore,
               #toFirestore: toFirestore,
             }),
-            returnValue: _FakeDocumentReference_29<R>(
+            returnValue: _FakeDocumentReference_27<R>(
               this,
               Invocation.method(#withConverter, [], {
                 #fromFirestore: fromFirestore,
@@ -5028,44 +4925,44 @@ class MockDocumentReference extends _i1.Mock
               }),
             ),
           )
-          as _i18.DocumentReference<R>);
+          as _i16.DocumentReference<R>);
 }
 
 /// A class which mocks [QuerySnapshot].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockQuerySnapshot extends _i1.Mock
-    implements _i18.QuerySnapshot<Map<String, dynamic>> {
+    implements _i16.QuerySnapshot<Map<String, dynamic>> {
   MockQuerySnapshot() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  List<_i18.QueryDocumentSnapshot<Map<String, dynamic>>> get docs =>
+  List<_i16.QueryDocumentSnapshot<Map<String, dynamic>>> get docs =>
       (super.noSuchMethod(
             Invocation.getter(#docs),
-            returnValue: <_i18.QueryDocumentSnapshot<Map<String, dynamic>>>[],
+            returnValue: <_i16.QueryDocumentSnapshot<Map<String, dynamic>>>[],
           )
-          as List<_i18.QueryDocumentSnapshot<Map<String, dynamic>>>);
+          as List<_i16.QueryDocumentSnapshot<Map<String, dynamic>>>);
 
   @override
-  List<_i18.DocumentChange<Map<String, dynamic>>> get docChanges =>
+  List<_i16.DocumentChange<Map<String, dynamic>>> get docChanges =>
       (super.noSuchMethod(
             Invocation.getter(#docChanges),
-            returnValue: <_i18.DocumentChange<Map<String, dynamic>>>[],
+            returnValue: <_i16.DocumentChange<Map<String, dynamic>>>[],
           )
-          as List<_i18.DocumentChange<Map<String, dynamic>>>);
+          as List<_i16.DocumentChange<Map<String, dynamic>>>);
 
   @override
-  _i18.SnapshotMetadata get metadata =>
+  _i16.SnapshotMetadata get metadata =>
       (super.noSuchMethod(
             Invocation.getter(#metadata),
-            returnValue: _FakeSnapshotMetadata_46(
+            returnValue: _FakeSnapshotMetadata_45(
               this,
               Invocation.getter(#metadata),
             ),
           )
-          as _i18.SnapshotMetadata);
+          as _i16.SnapshotMetadata);
 
   @override
   int get size =>
@@ -5076,7 +4973,7 @@ class MockQuerySnapshot extends _i1.Mock
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockQueryDocumentSnapshot extends _i1.Mock
-    implements _i18.QueryDocumentSnapshot<Map<String, dynamic>> {
+    implements _i16.QueryDocumentSnapshot<Map<String, dynamic>> {
   MockQueryDocumentSnapshot() {
     _i1.throwOnMissingStub(this);
   }
@@ -5085,31 +4982,31 @@ class MockQueryDocumentSnapshot extends _i1.Mock
   String get id =>
       (super.noSuchMethod(
             Invocation.getter(#id),
-            returnValue: _i28.dummyValue<String>(this, Invocation.getter(#id)),
+            returnValue: _i27.dummyValue<String>(this, Invocation.getter(#id)),
           )
           as String);
 
   @override
-  _i18.DocumentReference<Map<String, dynamic>> get reference =>
+  _i16.DocumentReference<Map<String, dynamic>> get reference =>
       (super.noSuchMethod(
             Invocation.getter(#reference),
-            returnValue: _FakeDocumentReference_29<Map<String, dynamic>>(
+            returnValue: _FakeDocumentReference_27<Map<String, dynamic>>(
               this,
               Invocation.getter(#reference),
             ),
           )
-          as _i18.DocumentReference<Map<String, dynamic>>);
+          as _i16.DocumentReference<Map<String, dynamic>>);
 
   @override
-  _i18.SnapshotMetadata get metadata =>
+  _i16.SnapshotMetadata get metadata =>
       (super.noSuchMethod(
             Invocation.getter(#metadata),
-            returnValue: _FakeSnapshotMetadata_46(
+            returnValue: _FakeSnapshotMetadata_45(
               this,
               Invocation.getter(#metadata),
             ),
           )
-          as _i18.SnapshotMetadata);
+          as _i16.SnapshotMetadata);
 
   @override
   bool get exists =>
@@ -5137,18 +5034,18 @@ class MockQueryDocumentSnapshot extends _i1.Mock
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockDocumentChange extends _i1.Mock
-    implements _i18.DocumentChange<Map<String, dynamic>> {
+    implements _i16.DocumentChange<Map<String, dynamic>> {
   MockDocumentChange() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i18.DocumentChangeType get type =>
+  _i16.DocumentChangeType get type =>
       (super.noSuchMethod(
             Invocation.getter(#type),
-            returnValue: _i18.DocumentChangeType.added,
+            returnValue: _i16.DocumentChangeType.added,
           )
-          as _i18.DocumentChangeType);
+          as _i16.DocumentChangeType);
 
   @override
   int get oldIndex =>
@@ -5159,52 +5056,52 @@ class MockDocumentChange extends _i1.Mock
       (super.noSuchMethod(Invocation.getter(#newIndex), returnValue: 0) as int);
 
   @override
-  _i18.DocumentSnapshot<Map<String, dynamic>> get doc =>
+  _i16.DocumentSnapshot<Map<String, dynamic>> get doc =>
       (super.noSuchMethod(
             Invocation.getter(#doc),
-            returnValue: _FakeDocumentSnapshot_51<Map<String, dynamic>>(
+            returnValue: _FakeDocumentSnapshot_50<Map<String, dynamic>>(
               this,
               Invocation.getter(#doc),
             ),
           )
-          as _i18.DocumentSnapshot<Map<String, dynamic>>);
+          as _i16.DocumentSnapshot<Map<String, dynamic>>);
 }
 
 /// A class which mocks [WriteBatch].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockWriteBatch extends _i1.Mock implements _i18.WriteBatch {
+class MockWriteBatch extends _i1.Mock implements _i16.WriteBatch {
   MockWriteBatch() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i8.Future<void> commit() =>
+  _i21.Future<void> commit() =>
       (super.noSuchMethod(
             Invocation.method(#commit, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i21.Future<void>.value(),
+            returnValueForMissingStub: _i21.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i21.Future<void>);
 
   @override
-  void delete(_i18.DocumentReference<Object?>? document) => super.noSuchMethod(
+  void delete(_i16.DocumentReference<Object?>? document) => super.noSuchMethod(
     Invocation.method(#delete, [document]),
     returnValueForMissingStub: null,
   );
 
   @override
   void set<T>(
-    _i18.DocumentReference<T>? document,
+    _i16.DocumentReference<T>? document,
     T? data, [
-    _i18.SetOptions? options,
+    _i16.SetOptions? options,
   ]) => super.noSuchMethod(
     Invocation.method(#set, [document, data, options]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void update<T>(_i18.DocumentReference<T>? document, T? data) =>
+  void update<T>(_i16.DocumentReference<T>? document, T? data) =>
       super.noSuchMethod(
         Invocation.method(#update, [document, data]),
         returnValueForMissingStub: null,

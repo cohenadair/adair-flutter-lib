@@ -21,13 +21,6 @@ const insetsDefault = EdgeInsets.all(paddingDefault);
 const insetsLarge = EdgeInsets.all(paddingLarge);
 const insetsXL = EdgeInsets.all(paddingXL);
 
-const insetsRowDefault = EdgeInsets.only(
-  left: paddingDefault,
-  right: paddingDefault,
-  top: paddingSmall,
-  bottom: paddingSmall,
-);
-
 const insetsVerticalDefault = EdgeInsets.only(
   left: 0,
   top: paddingDefault,
@@ -42,13 +35,6 @@ const insetsVerticalSmall = EdgeInsets.only(
   bottom: paddingSmall,
 );
 
-const insetsVerticalXL = EdgeInsets.only(
-  left: 0,
-  top: paddingXL,
-  right: 0,
-  bottom: paddingXL,
-);
-
 const insetsHorizontalMedium = EdgeInsets.only(
   left: paddingMedium,
   top: 0,
@@ -60,13 +46,6 @@ const insetsHorizontalDefault = EdgeInsets.only(
   left: paddingDefault,
   top: 0,
   right: paddingDefault,
-  bottom: 0,
-);
-
-const insetsHorizontalLarge = EdgeInsets.only(
-  left: paddingLarge,
-  top: 0,
-  right: paddingLarge,
   bottom: 0,
 );
 
@@ -162,7 +141,6 @@ const insetsRightSmall = EdgeInsets.only(right: paddingSmall);
 const insetsRightDefault = EdgeInsets.only(right: paddingDefault);
 
 const iconSizeMedium = 16.0;
-const iconSizeDefault = 24.0;
 const iconSizeLarge = 32.0;
 
 const chartBarHeightDefault = 75.0;

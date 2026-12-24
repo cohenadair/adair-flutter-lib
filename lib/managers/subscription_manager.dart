@@ -55,9 +55,6 @@ class SubscriptionManager extends Manager {
   /// value, unlike the [AsyncSnapshot] passed to the listener function.
   Stream<void> get stream => _controller.stream;
 
-  Future<String> get userId async =>
-      (await PurchasesWrapper.get.getCustomerInfo()).originalAppUserId;
-
   @override
   Future<void> init() async {
     // Setup RevenueCat.

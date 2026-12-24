@@ -283,14 +283,6 @@ void main() {
     );
   });
 
-  test("weekOfYear", () {
-    expect(weekOfYear(TimeManager.get.dateTimeFromValues(2020, 2, 15)), 7);
-  });
-
-  test("dayOfYear", () {
-    expect(dayOfYear(TimeManager.get.dateTimeFromValues(2020, 2, 15)), 46);
-  });
-
   testWidgets("formatTimeOfDay", (tester) async {
     expect(
       formatTimeOfDay(

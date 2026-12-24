@@ -1,5 +1,4 @@
 import 'package:fixnum/fixnum.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quiver/strings.dart';
 import 'package:quiver/time.dart';
@@ -23,10 +22,6 @@ bool isSameYearAndMonth(DateTime a, DateTime b) {
 
 bool isSameDay(TZDateTime a, TZDateTime b) {
   return a.day == b.day;
-}
-
-bool isSameTimeOfDay(TZDateTime a, TZDateTime b) {
-  return TimeOfDay.fromDateTime(a) == TimeOfDay.fromDateTime(b);
 }
 
 /// Returns `true` if `a` is later in the day than `b`.
@@ -128,17 +123,6 @@ TZDateTime startOfMonth(TZDateTime now) {
 /// belongs.
 TZDateTime startOfYear(TZDateTime now) {
   return TZDateTime(now.location, now.year);
-}
-
-/// Calculates week number from a date as per
-/// https://en.wikipedia.org/wiki/ISO_week_date#Calculation.
-int weekOfYear(TZDateTime date) {
-  return ((dayOfYear(date) - date.weekday + 10) / DateTime.daysPerWeek).floor();
-}
-
-/// Returns the day of the year for the given [TZDateTime]. For example, 185.
-int dayOfYear(TZDateTime date) {
-  return int.parse(DateFormat("D").format(date));
 }
 
 /// Returns a formatted [String] for a time of day. The format depends on a
@@ -360,9 +344,5 @@ bool isFrequencyTimerReady({
 extension TZDateTimes on TZDateTime {
   String get locationName => location.name;
 
-  bool get isMidnight => hour == 0 && minute == 0;
-}
-
-extension TimeOfDays on TimeOfDay {
   bool get isMidnight => hour == 0 && minute == 0;
 }

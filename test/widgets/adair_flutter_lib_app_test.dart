@@ -41,7 +41,6 @@ void main() {
 
   setUp(() {
     managers = StubbedManagers.create();
-    when(managers.ioWrapper.isWeb).thenReturn(false);
 
     when(managers.packageInfoWrapper.fromPlatform()).thenAnswer(
       (_) => Future.value(
