@@ -14,6 +14,9 @@ class SharedPreferencesWrapper {
 
   SharedPreferencesWrapper._();
 
+  Future<SharedPreferences> sharedPreferences() =>
+      SharedPreferences.getInstance();
+
   SharedPreferencesAsync sharedPreferencesAsync({
     SharedPreferencesOptions options = const SharedPreferencesOptions(),
   }) {

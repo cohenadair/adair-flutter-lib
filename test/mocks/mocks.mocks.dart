@@ -200,191 +200,197 @@ class _FakePurchaseResult_16 extends _i1.SmartFake
     : super(parent, parentInvocation);
 }
 
-class _FakeSharedPreferencesAsync_17 extends _i1.SmartFake
+class _FakeSharedPreferences_17 extends _i1.SmartFake
+    implements _i11.SharedPreferences {
+  _FakeSharedPreferences_17(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
+}
+
+class _FakeSharedPreferencesAsync_18 extends _i1.SmartFake
     implements _i11.SharedPreferencesAsync {
-  _FakeSharedPreferencesAsync_17(Object parent, Invocation parentInvocation)
+  _FakeSharedPreferencesAsync_18(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeTZDateTime_18 extends _i1.SmartFake implements _i12.TZDateTime {
-  _FakeTZDateTime_18(Object parent, Invocation parentInvocation)
+class _FakeTZDateTime_19 extends _i1.SmartFake implements _i12.TZDateTime {
+  _FakeTZDateTime_19(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeTimeZoneLocation_19 extends _i1.SmartFake
+class _FakeTimeZoneLocation_20 extends _i1.SmartFake
     implements _i13.TimeZoneLocation {
-  _FakeTimeZoneLocation_19(Object parent, Invocation parentInvocation)
+  _FakeTimeZoneLocation_20(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeTimeOfDay_20 extends _i1.SmartFake implements _i2.TimeOfDay {
-  _FakeTimeOfDay_20(Object parent, Invocation parentInvocation)
+class _FakeTimeOfDay_21 extends _i1.SmartFake implements _i2.TimeOfDay {
+  _FakeTimeOfDay_21(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeTimeZone_21 extends _i1.SmartFake implements _i12.TimeZone {
-  _FakeTimeZone_21(Object parent, Invocation parentInvocation)
+class _FakeTimeZone_22 extends _i1.SmartFake implements _i12.TimeZone {
+  _FakeTimeZone_22(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeLocation_22 extends _i1.SmartFake implements _i12.Location {
-  _FakeLocation_22(Object parent, Invocation parentInvocation)
+class _FakeLocation_23 extends _i1.SmartFake implements _i12.Location {
+  _FakeLocation_23(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeAndroidBuildVersion_23 extends _i1.SmartFake
+class _FakeAndroidBuildVersion_24 extends _i1.SmartFake
     implements _i5.AndroidBuildVersion {
-  _FakeAndroidBuildVersion_23(Object parent, Invocation parentInvocation)
+  _FakeAndroidBuildVersion_24(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeIosUtsname_24 extends _i1.SmartFake implements _i5.IosUtsname {
-  _FakeIosUtsname_24(Object parent, Invocation parentInvocation)
+class _FakeIosUtsname_25 extends _i1.SmartFake implements _i5.IosUtsname {
+  _FakeIosUtsname_25(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeUploadTask_25 extends _i1.SmartFake implements _i14.UploadTask {
-  _FakeUploadTask_25(Object parent, Invocation parentInvocation)
+class _FakeUploadTask_26 extends _i1.SmartFake implements _i14.UploadTask {
+  _FakeUploadTask_26(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeUserCredential_26 extends _i1.SmartFake
+class _FakeUserCredential_27 extends _i1.SmartFake
     implements _i15.UserCredential {
-  _FakeUserCredential_26(Object parent, Invocation parentInvocation)
+  _FakeUserCredential_27(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeDocumentReference_27<T extends Object?> extends _i1.SmartFake
+class _FakeDocumentReference_28<T extends Object?> extends _i1.SmartFake
     implements _i16.DocumentReference<T> {
-  _FakeDocumentReference_27(Object parent, Invocation parentInvocation)
+  _FakeDocumentReference_28(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeCollectionReference_28<T extends Object?> extends _i1.SmartFake
+class _FakeCollectionReference_29<T extends Object?> extends _i1.SmartFake
     implements _i16.CollectionReference<T> {
-  _FakeCollectionReference_28(Object parent, Invocation parentInvocation)
+  _FakeCollectionReference_29(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeWriteBatch_29 extends _i1.SmartFake implements _i16.WriteBatch {
-  _FakeWriteBatch_29(Object parent, Invocation parentInvocation)
+class _FakeWriteBatch_30 extends _i1.SmartFake implements _i16.WriteBatch {
+  _FakeWriteBatch_30(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeHttpsCallable_30 extends _i1.SmartFake
+class _FakeHttpsCallable_31 extends _i1.SmartFake
     implements _i17.HttpsCallable {
-  _FakeHttpsCallable_30(Object parent, Invocation parentInvocation)
+  _FakeHttpsCallable_31(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeClient_31 extends _i1.SmartFake implements _i18.Client {
-  _FakeClient_31(Object parent, Invocation parentInvocation)
+class _FakeClient_32 extends _i1.SmartFake implements _i18.Client {
+  _FakeClient_32(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeResponse_32 extends _i1.SmartFake implements _i18.Response {
-  _FakeResponse_32(Object parent, Invocation parentInvocation)
+class _FakeResponse_33 extends _i1.SmartFake implements _i18.Response {
+  _FakeResponse_33(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeShareResult_33 extends _i1.SmartFake implements _i19.ShareResult {
-  _FakeShareResult_33(Object parent, Invocation parentInvocation)
+class _FakeShareResult_34 extends _i1.SmartFake implements _i19.ShareResult {
+  _FakeShareResult_34(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeHttpsCallablePlatform_34 extends _i1.SmartFake
+class _FakeHttpsCallablePlatform_35 extends _i1.SmartFake
     implements _i20.HttpsCallablePlatform {
-  _FakeHttpsCallablePlatform_34(Object parent, Invocation parentInvocation)
+  _FakeHttpsCallablePlatform_35(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeHttpsCallableResult_35<T1> extends _i1.SmartFake
+class _FakeHttpsCallableResult_36<T1> extends _i1.SmartFake
     implements _i17.HttpsCallableResult<T1> {
-  _FakeHttpsCallableResult_35(Object parent, Invocation parentInvocation)
+  _FakeHttpsCallableResult_36(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeFirebaseStorage_36 extends _i1.SmartFake
+class _FakeFirebaseStorage_37 extends _i1.SmartFake
     implements _i14.FirebaseStorage {
-  _FakeFirebaseStorage_36(Object parent, Invocation parentInvocation)
+  _FakeFirebaseStorage_37(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeReference_37 extends _i1.SmartFake implements _i14.Reference {
-  _FakeReference_37(Object parent, Invocation parentInvocation)
+class _FakeReference_38 extends _i1.SmartFake implements _i14.Reference {
+  _FakeReference_38(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeTaskSnapshot_38 extends _i1.SmartFake implements _i14.TaskSnapshot {
-  _FakeTaskSnapshot_38(Object parent, Invocation parentInvocation)
+class _FakeTaskSnapshot_39 extends _i1.SmartFake implements _i14.TaskSnapshot {
+  _FakeTaskSnapshot_39(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeFuture_39<T> extends _i1.SmartFake implements _i21.Future<T> {
-  _FakeFuture_39(Object parent, Invocation parentInvocation)
+class _FakeFuture_40<T> extends _i1.SmartFake implements _i21.Future<T> {
+  _FakeFuture_40(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeUserMetadata_40 extends _i1.SmartFake implements _i15.UserMetadata {
-  _FakeUserMetadata_40(Object parent, Invocation parentInvocation)
+class _FakeUserMetadata_41 extends _i1.SmartFake implements _i15.UserMetadata {
+  _FakeUserMetadata_41(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeMultiFactor_41 extends _i1.SmartFake implements _i15.MultiFactor {
-  _FakeMultiFactor_41(Object parent, Invocation parentInvocation)
+class _FakeMultiFactor_42 extends _i1.SmartFake implements _i15.MultiFactor {
+  _FakeMultiFactor_42(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeIdTokenResult_42 extends _i1.SmartFake
+class _FakeIdTokenResult_43 extends _i1.SmartFake
     implements _i15.IdTokenResult {
-  _FakeIdTokenResult_42(Object parent, Invocation parentInvocation)
+  _FakeIdTokenResult_43(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeConfirmationResult_43 extends _i1.SmartFake
+class _FakeConfirmationResult_44 extends _i1.SmartFake
     implements _i15.ConfirmationResult {
-  _FakeConfirmationResult_43(Object parent, Invocation parentInvocation)
+  _FakeConfirmationResult_44(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeUser_44 extends _i1.SmartFake implements _i15.User {
-  _FakeUser_44(Object parent, Invocation parentInvocation)
+class _FakeUser_45 extends _i1.SmartFake implements _i15.User {
+  _FakeUser_45(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeSnapshotMetadata_45 extends _i1.SmartFake
+class _FakeSnapshotMetadata_46 extends _i1.SmartFake
     implements _i16.SnapshotMetadata {
-  _FakeSnapshotMetadata_45(Object parent, Invocation parentInvocation)
+  _FakeSnapshotMetadata_46(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeFirebaseFirestore_46 extends _i1.SmartFake
+class _FakeFirebaseFirestore_47 extends _i1.SmartFake
     implements _i16.FirebaseFirestore {
-  _FakeFirebaseFirestore_46(Object parent, Invocation parentInvocation)
+  _FakeFirebaseFirestore_47(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeQuery_47<T extends Object?> extends _i1.SmartFake
+class _FakeQuery_48<T extends Object?> extends _i1.SmartFake
     implements _i16.Query<T> {
-  _FakeQuery_47(Object parent, Invocation parentInvocation)
+  _FakeQuery_48(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeQuerySnapshot_48<T extends Object?> extends _i1.SmartFake
+class _FakeQuerySnapshot_49<T extends Object?> extends _i1.SmartFake
     implements _i16.QuerySnapshot<T> {
-  _FakeQuerySnapshot_48(Object parent, Invocation parentInvocation)
+  _FakeQuerySnapshot_49(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeAggregateQuery_49 extends _i1.SmartFake
+class _FakeAggregateQuery_50 extends _i1.SmartFake
     implements _i16.AggregateQuery {
-  _FakeAggregateQuery_49(Object parent, Invocation parentInvocation)
+  _FakeAggregateQuery_50(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeDocumentSnapshot_50<T extends Object?> extends _i1.SmartFake
+class _FakeDocumentSnapshot_51<T extends Object?> extends _i1.SmartFake
     implements _i16.DocumentSnapshot<T> {
-  _FakeDocumentSnapshot_50(Object parent, Invocation parentInvocation)
+  _FakeDocumentSnapshot_51(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
@@ -2481,13 +2487,26 @@ class MockSharedPreferencesWrapper extends _i1.Mock
   }
 
   @override
+  _i21.Future<_i11.SharedPreferences> sharedPreferences() =>
+      (super.noSuchMethod(
+            Invocation.method(#sharedPreferences, []),
+            returnValue: _i21.Future<_i11.SharedPreferences>.value(
+              _FakeSharedPreferences_17(
+                this,
+                Invocation.method(#sharedPreferences, []),
+              ),
+            ),
+          )
+          as _i21.Future<_i11.SharedPreferences>);
+
+  @override
   _i11.SharedPreferencesAsync sharedPreferencesAsync({
     _i61.SharedPreferencesOptions? options =
         const _i61.SharedPreferencesOptions(),
   }) =>
       (super.noSuchMethod(
             Invocation.method(#sharedPreferencesAsync, [], {#options: options}),
-            returnValue: _FakeSharedPreferencesAsync_17(
+            returnValue: _FakeSharedPreferencesAsync_18(
               this,
               Invocation.method(#sharedPreferencesAsync, [], {
                 #options: options,
@@ -2656,7 +2675,7 @@ class MockTimeManager extends _i1.Mock implements _i13.TimeManager {
   _i12.TZDateTime get currentDateTime =>
       (super.noSuchMethod(
             Invocation.getter(#currentDateTime),
-            returnValue: _FakeTZDateTime_18(
+            returnValue: _FakeTZDateTime_19(
               this,
               Invocation.getter(#currentDateTime),
             ),
@@ -2667,7 +2686,7 @@ class MockTimeManager extends _i1.Mock implements _i13.TimeManager {
   _i13.TimeZoneLocation get currentLocation =>
       (super.noSuchMethod(
             Invocation.getter(#currentLocation),
-            returnValue: _FakeTimeZoneLocation_19(
+            returnValue: _FakeTimeZoneLocation_20(
               this,
               Invocation.getter(#currentLocation),
             ),
@@ -2678,7 +2697,7 @@ class MockTimeManager extends _i1.Mock implements _i13.TimeManager {
   _i2.TimeOfDay get currentTime =>
       (super.noSuchMethod(
             Invocation.getter(#currentTime),
-            returnValue: _FakeTimeOfDay_20(
+            returnValue: _FakeTimeOfDay_21(
               this,
               Invocation.getter(#currentTime),
             ),
@@ -2725,7 +2744,7 @@ class MockTimeManager extends _i1.Mock implements _i13.TimeManager {
   _i12.TZDateTime dateTime(int? timestamp, [String? timeZone]) =>
       (super.noSuchMethod(
             Invocation.method(#dateTime, [timestamp, timeZone]),
-            returnValue: _FakeTZDateTime_18(
+            returnValue: _FakeTZDateTime_19(
               this,
               Invocation.method(#dateTime, [timestamp, timeZone]),
             ),
@@ -2742,7 +2761,7 @@ class MockTimeManager extends _i1.Mock implements _i13.TimeManager {
               timestampSeconds,
               timeZone,
             ]),
-            returnValue: _FakeTZDateTime_18(
+            returnValue: _FakeTZDateTime_19(
               this,
               Invocation.method(#dateTimeFromSeconds, [
                 timestampSeconds,
@@ -2776,7 +2795,7 @@ class MockTimeManager extends _i1.Mock implements _i13.TimeManager {
               microsecond,
               timeZone,
             ]),
-            returnValue: _FakeTZDateTime_18(
+            returnValue: _FakeTZDateTime_19(
               this,
               Invocation.method(#dateTimeFromValues, [
                 year,
@@ -2797,7 +2816,7 @@ class MockTimeManager extends _i1.Mock implements _i13.TimeManager {
   _i12.TZDateTime dateTimeToTz(DateTime? dateTime) =>
       (super.noSuchMethod(
             Invocation.method(#dateTimeToTz, [dateTime]),
-            returnValue: _FakeTZDateTime_18(
+            returnValue: _FakeTZDateTime_19(
               this,
               Invocation.method(#dateTimeToTz, [dateTime]),
             ),
@@ -2808,7 +2827,7 @@ class MockTimeManager extends _i1.Mock implements _i13.TimeManager {
   _i12.TZDateTime now([String? timeZone]) =>
       (super.noSuchMethod(
             Invocation.method(#now, [timeZone]),
-            returnValue: _FakeTZDateTime_18(
+            returnValue: _FakeTZDateTime_19(
               this,
               Invocation.method(#now, [timeZone]),
             ),
@@ -2838,7 +2857,7 @@ class MockTimeZoneLocation extends _i1.Mock implements _i13.TimeZoneLocation {
   _i12.TimeZone get currentTimeZone =>
       (super.noSuchMethod(
             Invocation.getter(#currentTimeZone),
-            returnValue: _FakeTimeZone_21(
+            returnValue: _FakeTimeZone_22(
               this,
               Invocation.getter(#currentTimeZone),
             ),
@@ -2893,7 +2912,7 @@ class MockTimeZoneLocation extends _i1.Mock implements _i13.TimeZoneLocation {
   _i12.Location get value =>
       (super.noSuchMethod(
             Invocation.getter(#value),
-            returnValue: _FakeLocation_22(this, Invocation.getter(#value)),
+            returnValue: _FakeLocation_23(this, Invocation.getter(#value)),
           )
           as _i12.Location);
 
@@ -3016,7 +3035,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   _i5.AndroidBuildVersion get version =>
       (super.noSuchMethod(
             Invocation.getter(#version),
-            returnValue: _FakeAndroidBuildVersion_23(
+            returnValue: _FakeAndroidBuildVersion_24(
               this,
               Invocation.getter(#version),
             ),
@@ -3382,7 +3401,7 @@ class MockIosDeviceInfo extends _i1.Mock implements _i5.IosDeviceInfo {
   _i5.IosUtsname get utsname =>
       (super.noSuchMethod(
             Invocation.getter(#utsname),
-            returnValue: _FakeIosUtsname_24(this, Invocation.getter(#utsname)),
+            returnValue: _FakeIosUtsname_25(this, Invocation.getter(#utsname)),
           )
           as _i5.IosUtsname);
 
@@ -3461,7 +3480,7 @@ class MockStorageWrapper extends _i1.Mock implements _i67.StorageWrapper {
   _i14.UploadTask putFile(String? path, _i6.File? file) =>
       (super.noSuchMethod(
             Invocation.method(#putFile, [path, file]),
-            returnValue: _FakeUploadTask_25(
+            returnValue: _FakeUploadTask_26(
               this,
               Invocation.method(#putFile, [path, file]),
             ),
@@ -3519,7 +3538,7 @@ class MockFirebaseAuthWrapper extends _i1.Mock
               #password: password,
             }),
             returnValue: _i21.Future<_i15.UserCredential>.value(
-              _FakeUserCredential_26(
+              _FakeUserCredential_27(
                 this,
                 Invocation.method(#signInWithEmailAndPassword, [], {
                   #email: email,
@@ -3588,7 +3607,7 @@ class MockFirestoreWrapper extends _i1.Mock implements _i72.FirestoreWrapper {
   _i16.DocumentReference<Map<String, dynamic>> doc(String? path) =>
       (super.noSuchMethod(
             Invocation.method(#doc, [path]),
-            returnValue: _FakeDocumentReference_27<Map<String, dynamic>>(
+            returnValue: _FakeDocumentReference_28<Map<String, dynamic>>(
               this,
               Invocation.method(#doc, [path]),
             ),
@@ -3599,7 +3618,7 @@ class MockFirestoreWrapper extends _i1.Mock implements _i72.FirestoreWrapper {
   _i16.CollectionReference<Map<String, dynamic>> collection(String? path) =>
       (super.noSuchMethod(
             Invocation.method(#collection, [path]),
-            returnValue: _FakeCollectionReference_28<Map<String, dynamic>>(
+            returnValue: _FakeCollectionReference_29<Map<String, dynamic>>(
               this,
               Invocation.method(#collection, [path]),
             ),
@@ -3610,7 +3629,7 @@ class MockFirestoreWrapper extends _i1.Mock implements _i72.FirestoreWrapper {
   _i16.WriteBatch batch() =>
       (super.noSuchMethod(
             Invocation.method(#batch, []),
-            returnValue: _FakeWriteBatch_29(
+            returnValue: _FakeWriteBatch_30(
               this,
               Invocation.method(#batch, []),
             ),
@@ -3633,7 +3652,7 @@ class MockFunctionsWrapper extends _i1.Mock implements _i73.FunctionsWrapper {
   }) =>
       (super.noSuchMethod(
             Invocation.method(#httpCallable, [name], {#options: options}),
-            returnValue: _FakeHttpsCallable_30(
+            returnValue: _FakeHttpsCallable_31(
               this,
               Invocation.method(#httpCallable, [name], {#options: options}),
             ),
@@ -3653,7 +3672,7 @@ class MockHttpWrapper extends _i1.Mock implements _i74.HttpWrapper {
   _i18.Client newClient() =>
       (super.noSuchMethod(
             Invocation.method(#newClient, []),
-            returnValue: _FakeClient_31(
+            returnValue: _FakeClient_32(
               this,
               Invocation.method(#newClient, []),
             ),
@@ -3668,7 +3687,7 @@ class MockHttpWrapper extends _i1.Mock implements _i74.HttpWrapper {
       (super.noSuchMethod(
             Invocation.method(#httpGet, [url], {#headers: headers}),
             returnValue: _i21.Future<_i18.Response>.value(
-              _FakeResponse_32(
+              _FakeResponse_33(
                 this,
                 Invocation.method(#httpGet, [url], {#headers: headers}),
               ),
@@ -3690,7 +3709,7 @@ class MockHttpWrapper extends _i1.Mock implements _i74.HttpWrapper {
               {#headers: headers, #body: body, #encoding: encoding},
             ),
             returnValue: _i21.Future<_i18.Response>.value(
-              _FakeResponse_32(
+              _FakeResponse_33(
                 this,
                 Invocation.method(
                   #post,
@@ -3716,7 +3735,7 @@ class MockHttpWrapper extends _i1.Mock implements _i74.HttpWrapper {
               {#headers: headers, #body: body, #encoding: encoding},
             ),
             returnValue: _i21.Future<_i18.Response>.value(
-              _FakeResponse_32(
+              _FakeResponse_33(
                 this,
                 Invocation.method(
                   #put,
@@ -3742,7 +3761,7 @@ class MockShareWrapper extends _i1.Mock implements _i76.ShareWrapper {
       (super.noSuchMethod(
             Invocation.method(#share, [params]),
             returnValue: _i21.Future<_i19.ShareResult>.value(
-              _FakeShareResult_33(this, Invocation.method(#share, [params])),
+              _FakeShareResult_34(this, Invocation.method(#share, [params])),
             ),
           )
           as _i21.Future<_i19.ShareResult>);
@@ -3760,7 +3779,7 @@ class MockHttpsCallable extends _i1.Mock implements _i17.HttpsCallable {
   _i20.HttpsCallablePlatform get delegate =>
       (super.noSuchMethod(
             Invocation.getter(#delegate),
-            returnValue: _FakeHttpsCallablePlatform_34(
+            returnValue: _FakeHttpsCallablePlatform_35(
               this,
               Invocation.getter(#delegate),
             ),
@@ -3772,7 +3791,7 @@ class MockHttpsCallable extends _i1.Mock implements _i17.HttpsCallable {
       (super.noSuchMethod(
             Invocation.method(#call, [parameters]),
             returnValue: _i21.Future<_i17.HttpsCallableResult<T>>.value(
-              _FakeHttpsCallableResult_35<T>(
+              _FakeHttpsCallableResult_36<T>(
                 this,
                 Invocation.method(#call, [parameters]),
               ),
@@ -3801,7 +3820,7 @@ class MockTaskSnapshot extends _i1.Mock implements _i14.TaskSnapshot {
   _i14.FirebaseStorage get storage =>
       (super.noSuchMethod(
             Invocation.getter(#storage),
-            returnValue: _FakeFirebaseStorage_36(
+            returnValue: _FakeFirebaseStorage_37(
               this,
               Invocation.getter(#storage),
             ),
@@ -3817,7 +3836,7 @@ class MockTaskSnapshot extends _i1.Mock implements _i14.TaskSnapshot {
   _i14.Reference get ref =>
       (super.noSuchMethod(
             Invocation.getter(#ref),
-            returnValue: _FakeReference_37(this, Invocation.getter(#ref)),
+            returnValue: _FakeReference_38(this, Invocation.getter(#ref)),
           )
           as _i14.Reference);
 
@@ -3847,7 +3866,7 @@ class MockUploadTask extends _i1.Mock implements _i14.UploadTask {
   _i14.FirebaseStorage get storage =>
       (super.noSuchMethod(
             Invocation.getter(#storage),
-            returnValue: _FakeFirebaseStorage_36(
+            returnValue: _FakeFirebaseStorage_37(
               this,
               Invocation.getter(#storage),
             ),
@@ -3866,7 +3885,7 @@ class MockUploadTask extends _i1.Mock implements _i14.UploadTask {
   _i14.TaskSnapshot get snapshot =>
       (super.noSuchMethod(
             Invocation.getter(#snapshot),
-            returnValue: _FakeTaskSnapshot_38(
+            returnValue: _FakeTaskSnapshot_39(
               this,
               Invocation.getter(#snapshot),
             ),
@@ -3913,7 +3932,7 @@ class MockUploadTask extends _i1.Mock implements _i14.UploadTask {
       (super.noSuchMethod(
             Invocation.method(#catchError, [onError], {#test: test}),
             returnValue: _i21.Future<_i14.TaskSnapshot>.value(
-              _FakeTaskSnapshot_38(
+              _FakeTaskSnapshot_39(
                 this,
                 Invocation.method(#catchError, [onError], {#test: test}),
               ),
@@ -3936,7 +3955,7 @@ class MockUploadTask extends _i1.Mock implements _i14.UploadTask {
                   ),
                   (S v) => _i21.Future<S>.value(v),
                 ) ??
-                _FakeFuture_39<S>(
+                _FakeFuture_40<S>(
                   this,
                   Invocation.method(#then, [onValue], {#onError: onError}),
                 ),
@@ -3950,7 +3969,7 @@ class MockUploadTask extends _i1.Mock implements _i14.UploadTask {
       (super.noSuchMethod(
             Invocation.method(#whenComplete, [action]),
             returnValue: _i21.Future<_i14.TaskSnapshot>.value(
-              _FakeTaskSnapshot_38(
+              _FakeTaskSnapshot_39(
                 this,
                 Invocation.method(#whenComplete, [action]),
               ),
@@ -3966,7 +3985,7 @@ class MockUploadTask extends _i1.Mock implements _i14.UploadTask {
       (super.noSuchMethod(
             Invocation.method(#timeout, [timeLimit], {#onTimeout: onTimeout}),
             returnValue: _i21.Future<_i14.TaskSnapshot>.value(
-              _FakeTaskSnapshot_38(
+              _FakeTaskSnapshot_39(
                 this,
                 Invocation.method(
                   #timeout,
@@ -4001,7 +4020,7 @@ class MockUser extends _i1.Mock implements _i15.User {
   _i15.UserMetadata get metadata =>
       (super.noSuchMethod(
             Invocation.getter(#metadata),
-            returnValue: _FakeUserMetadata_40(
+            returnValue: _FakeUserMetadata_41(
               this,
               Invocation.getter(#metadata),
             ),
@@ -4028,7 +4047,7 @@ class MockUser extends _i1.Mock implements _i15.User {
   _i15.MultiFactor get multiFactor =>
       (super.noSuchMethod(
             Invocation.getter(#multiFactor),
-            returnValue: _FakeMultiFactor_41(
+            returnValue: _FakeMultiFactor_42(
               this,
               Invocation.getter(#multiFactor),
             ),
@@ -4059,7 +4078,7 @@ class MockUser extends _i1.Mock implements _i15.User {
       (super.noSuchMethod(
             Invocation.method(#getIdTokenResult, [forceRefresh]),
             returnValue: _i21.Future<_i15.IdTokenResult>.value(
-              _FakeIdTokenResult_42(
+              _FakeIdTokenResult_43(
                 this,
                 Invocation.method(#getIdTokenResult, [forceRefresh]),
               ),
@@ -4074,7 +4093,7 @@ class MockUser extends _i1.Mock implements _i15.User {
       (super.noSuchMethod(
             Invocation.method(#linkWithCredential, [credential]),
             returnValue: _i21.Future<_i15.UserCredential>.value(
-              _FakeUserCredential_26(
+              _FakeUserCredential_27(
                 this,
                 Invocation.method(#linkWithCredential, [credential]),
               ),
@@ -4089,7 +4108,7 @@ class MockUser extends _i1.Mock implements _i15.User {
       (super.noSuchMethod(
             Invocation.method(#linkWithProvider, [provider]),
             returnValue: _i21.Future<_i15.UserCredential>.value(
-              _FakeUserCredential_26(
+              _FakeUserCredential_27(
                 this,
                 Invocation.method(#linkWithProvider, [provider]),
               ),
@@ -4104,7 +4123,7 @@ class MockUser extends _i1.Mock implements _i15.User {
       (super.noSuchMethod(
             Invocation.method(#reauthenticateWithProvider, [provider]),
             returnValue: _i21.Future<_i15.UserCredential>.value(
-              _FakeUserCredential_26(
+              _FakeUserCredential_27(
                 this,
                 Invocation.method(#reauthenticateWithProvider, [provider]),
               ),
@@ -4119,7 +4138,7 @@ class MockUser extends _i1.Mock implements _i15.User {
       (super.noSuchMethod(
             Invocation.method(#reauthenticateWithPopup, [provider]),
             returnValue: _i21.Future<_i15.UserCredential>.value(
-              _FakeUserCredential_26(
+              _FakeUserCredential_27(
                 this,
                 Invocation.method(#reauthenticateWithPopup, [provider]),
               ),
@@ -4141,7 +4160,7 @@ class MockUser extends _i1.Mock implements _i15.User {
       (super.noSuchMethod(
             Invocation.method(#linkWithPopup, [provider]),
             returnValue: _i21.Future<_i15.UserCredential>.value(
-              _FakeUserCredential_26(
+              _FakeUserCredential_27(
                 this,
                 Invocation.method(#linkWithPopup, [provider]),
               ),
@@ -4166,7 +4185,7 @@ class MockUser extends _i1.Mock implements _i15.User {
       (super.noSuchMethod(
             Invocation.method(#linkWithPhoneNumber, [phoneNumber, verifier]),
             returnValue: _i21.Future<_i15.ConfirmationResult>.value(
-              _FakeConfirmationResult_43(
+              _FakeConfirmationResult_44(
                 this,
                 Invocation.method(#linkWithPhoneNumber, [
                   phoneNumber,
@@ -4184,7 +4203,7 @@ class MockUser extends _i1.Mock implements _i15.User {
       (super.noSuchMethod(
             Invocation.method(#reauthenticateWithCredential, [credential]),
             returnValue: _i21.Future<_i15.UserCredential>.value(
-              _FakeUserCredential_26(
+              _FakeUserCredential_27(
                 this,
                 Invocation.method(#reauthenticateWithCredential, [credential]),
               ),
@@ -4217,7 +4236,7 @@ class MockUser extends _i1.Mock implements _i15.User {
       (super.noSuchMethod(
             Invocation.method(#unlink, [providerId]),
             returnValue: _i21.Future<_i15.User>.value(
-              _FakeUser_44(this, Invocation.method(#unlink, [providerId])),
+              _FakeUser_45(this, Invocation.method(#unlink, [providerId])),
             ),
           )
           as _i21.Future<_i15.User>);
@@ -4318,7 +4337,7 @@ class MockDocumentSnapshot extends _i1.Mock
   _i16.DocumentReference<Map<String, dynamic>> get reference =>
       (super.noSuchMethod(
             Invocation.getter(#reference),
-            returnValue: _FakeDocumentReference_27<Map<String, dynamic>>(
+            returnValue: _FakeDocumentReference_28<Map<String, dynamic>>(
               this,
               Invocation.getter(#reference),
             ),
@@ -4329,7 +4348,7 @@ class MockDocumentSnapshot extends _i1.Mock
   _i16.SnapshotMetadata get metadata =>
       (super.noSuchMethod(
             Invocation.getter(#metadata),
-            returnValue: _FakeSnapshotMetadata_45(
+            returnValue: _FakeSnapshotMetadata_46(
               this,
               Invocation.getter(#metadata),
             ),
@@ -4383,7 +4402,7 @@ class MockCollectionReference extends _i1.Mock
   _i16.FirebaseFirestore get firestore =>
       (super.noSuchMethod(
             Invocation.getter(#firestore),
-            returnValue: _FakeFirebaseFirestore_46(
+            returnValue: _FakeFirebaseFirestore_47(
               this,
               Invocation.getter(#firestore),
             ),
@@ -4406,7 +4425,7 @@ class MockCollectionReference extends _i1.Mock
             Invocation.method(#add, [data]),
             returnValue:
                 _i21.Future<_i16.DocumentReference<Map<String, dynamic>>>.value(
-                  _FakeDocumentReference_27<Map<String, dynamic>>(
+                  _FakeDocumentReference_28<Map<String, dynamic>>(
                     this,
                     Invocation.method(#add, [data]),
                   ),
@@ -4418,7 +4437,7 @@ class MockCollectionReference extends _i1.Mock
   _i16.DocumentReference<Map<String, dynamic>> doc([String? path]) =>
       (super.noSuchMethod(
             Invocation.method(#doc, [path]),
-            returnValue: _FakeDocumentReference_27<Map<String, dynamic>>(
+            returnValue: _FakeDocumentReference_28<Map<String, dynamic>>(
               this,
               Invocation.method(#doc, [path]),
             ),
@@ -4435,7 +4454,7 @@ class MockCollectionReference extends _i1.Mock
               #fromFirestore: fromFirestore,
               #toFirestore: toFirestore,
             }),
-            returnValue: _FakeCollectionReference_28<R>(
+            returnValue: _FakeCollectionReference_29<R>(
               this,
               Invocation.method(#withConverter, [], {
                 #fromFirestore: fromFirestore,
@@ -4451,7 +4470,7 @@ class MockCollectionReference extends _i1.Mock
   ) =>
       (super.noSuchMethod(
             Invocation.method(#endAtDocument, [documentSnapshot]),
-            returnValue: _FakeQuery_47<Map<String, dynamic>>(
+            returnValue: _FakeQuery_48<Map<String, dynamic>>(
               this,
               Invocation.method(#endAtDocument, [documentSnapshot]),
             ),
@@ -4462,7 +4481,7 @@ class MockCollectionReference extends _i1.Mock
   _i16.Query<Map<String, dynamic>> endAt(Iterable<Object?>? values) =>
       (super.noSuchMethod(
             Invocation.method(#endAt, [values]),
-            returnValue: _FakeQuery_47<Map<String, dynamic>>(
+            returnValue: _FakeQuery_48<Map<String, dynamic>>(
               this,
               Invocation.method(#endAt, [values]),
             ),
@@ -4475,7 +4494,7 @@ class MockCollectionReference extends _i1.Mock
   ) =>
       (super.noSuchMethod(
             Invocation.method(#endBeforeDocument, [documentSnapshot]),
-            returnValue: _FakeQuery_47<Map<String, dynamic>>(
+            returnValue: _FakeQuery_48<Map<String, dynamic>>(
               this,
               Invocation.method(#endBeforeDocument, [documentSnapshot]),
             ),
@@ -4486,7 +4505,7 @@ class MockCollectionReference extends _i1.Mock
   _i16.Query<Map<String, dynamic>> endBefore(Iterable<Object?>? values) =>
       (super.noSuchMethod(
             Invocation.method(#endBefore, [values]),
-            returnValue: _FakeQuery_47<Map<String, dynamic>>(
+            returnValue: _FakeQuery_48<Map<String, dynamic>>(
               this,
               Invocation.method(#endBefore, [values]),
             ),
@@ -4501,7 +4520,7 @@ class MockCollectionReference extends _i1.Mock
             Invocation.method(#get, [options]),
             returnValue:
                 _i21.Future<_i16.QuerySnapshot<Map<String, dynamic>>>.value(
-                  _FakeQuerySnapshot_48<Map<String, dynamic>>(
+                  _FakeQuerySnapshot_49<Map<String, dynamic>>(
                     this,
                     Invocation.method(#get, [options]),
                   ),
@@ -4513,7 +4532,7 @@ class MockCollectionReference extends _i1.Mock
   _i16.Query<Map<String, dynamic>> limit(int? limit) =>
       (super.noSuchMethod(
             Invocation.method(#limit, [limit]),
-            returnValue: _FakeQuery_47<Map<String, dynamic>>(
+            returnValue: _FakeQuery_48<Map<String, dynamic>>(
               this,
               Invocation.method(#limit, [limit]),
             ),
@@ -4524,7 +4543,7 @@ class MockCollectionReference extends _i1.Mock
   _i16.Query<Map<String, dynamic>> limitToLast(int? limit) =>
       (super.noSuchMethod(
             Invocation.method(#limitToLast, [limit]),
-            returnValue: _FakeQuery_47<Map<String, dynamic>>(
+            returnValue: _FakeQuery_48<Map<String, dynamic>>(
               this,
               Invocation.method(#limitToLast, [limit]),
             ),
@@ -4553,7 +4572,7 @@ class MockCollectionReference extends _i1.Mock
   }) =>
       (super.noSuchMethod(
             Invocation.method(#orderBy, [field], {#descending: descending}),
-            returnValue: _FakeQuery_47<Map<String, dynamic>>(
+            returnValue: _FakeQuery_48<Map<String, dynamic>>(
               this,
               Invocation.method(#orderBy, [field], {#descending: descending}),
             ),
@@ -4566,7 +4585,7 @@ class MockCollectionReference extends _i1.Mock
   ) =>
       (super.noSuchMethod(
             Invocation.method(#startAfterDocument, [documentSnapshot]),
-            returnValue: _FakeQuery_47<Map<String, dynamic>>(
+            returnValue: _FakeQuery_48<Map<String, dynamic>>(
               this,
               Invocation.method(#startAfterDocument, [documentSnapshot]),
             ),
@@ -4577,7 +4596,7 @@ class MockCollectionReference extends _i1.Mock
   _i16.Query<Map<String, dynamic>> startAfter(Iterable<Object?>? values) =>
       (super.noSuchMethod(
             Invocation.method(#startAfter, [values]),
-            returnValue: _FakeQuery_47<Map<String, dynamic>>(
+            returnValue: _FakeQuery_48<Map<String, dynamic>>(
               this,
               Invocation.method(#startAfter, [values]),
             ),
@@ -4590,7 +4609,7 @@ class MockCollectionReference extends _i1.Mock
   ) =>
       (super.noSuchMethod(
             Invocation.method(#startAtDocument, [documentSnapshot]),
-            returnValue: _FakeQuery_47<Map<String, dynamic>>(
+            returnValue: _FakeQuery_48<Map<String, dynamic>>(
               this,
               Invocation.method(#startAtDocument, [documentSnapshot]),
             ),
@@ -4601,7 +4620,7 @@ class MockCollectionReference extends _i1.Mock
   _i16.Query<Map<String, dynamic>> startAt(Iterable<Object?>? values) =>
       (super.noSuchMethod(
             Invocation.method(#startAt, [values]),
-            returnValue: _FakeQuery_47<Map<String, dynamic>>(
+            returnValue: _FakeQuery_48<Map<String, dynamic>>(
               this,
               Invocation.method(#startAt, [values]),
             ),
@@ -4641,7 +4660,7 @@ class MockCollectionReference extends _i1.Mock
                 #isNull: isNull,
               },
             ),
-            returnValue: _FakeQuery_47<Map<String, dynamic>>(
+            returnValue: _FakeQuery_48<Map<String, dynamic>>(
               this,
               Invocation.method(
                 #where,
@@ -4668,7 +4687,7 @@ class MockCollectionReference extends _i1.Mock
   _i16.AggregateQuery count() =>
       (super.noSuchMethod(
             Invocation.method(#count, []),
-            returnValue: _FakeAggregateQuery_49(
+            returnValue: _FakeAggregateQuery_50(
               this,
               Invocation.method(#count, []),
             ),
@@ -4741,7 +4760,7 @@ class MockCollectionReference extends _i1.Mock
               aggregateField29,
               aggregateField30,
             ]),
-            returnValue: _FakeAggregateQuery_49(
+            returnValue: _FakeAggregateQuery_50(
               this,
               Invocation.method(#aggregate, [
                 aggregateField1,
@@ -4794,7 +4813,7 @@ class MockDocumentReference extends _i1.Mock
   _i16.FirebaseFirestore get firestore =>
       (super.noSuchMethod(
             Invocation.getter(#firestore),
-            returnValue: _FakeFirebaseFirestore_46(
+            returnValue: _FakeFirebaseFirestore_47(
               this,
               Invocation.getter(#firestore),
             ),
@@ -4813,7 +4832,7 @@ class MockDocumentReference extends _i1.Mock
   _i16.CollectionReference<Map<String, dynamic>> get parent =>
       (super.noSuchMethod(
             Invocation.getter(#parent),
-            returnValue: _FakeCollectionReference_28<Map<String, dynamic>>(
+            returnValue: _FakeCollectionReference_29<Map<String, dynamic>>(
               this,
               Invocation.getter(#parent),
             ),
@@ -4837,7 +4856,7 @@ class MockDocumentReference extends _i1.Mock
   ) =>
       (super.noSuchMethod(
             Invocation.method(#collection, [collectionPath]),
-            returnValue: _FakeCollectionReference_28<Map<String, dynamic>>(
+            returnValue: _FakeCollectionReference_29<Map<String, dynamic>>(
               this,
               Invocation.method(#collection, [collectionPath]),
             ),
@@ -4870,7 +4889,7 @@ class MockDocumentReference extends _i1.Mock
             Invocation.method(#get, [options]),
             returnValue:
                 _i21.Future<_i16.DocumentSnapshot<Map<String, dynamic>>>.value(
-                  _FakeDocumentSnapshot_50<Map<String, dynamic>>(
+                  _FakeDocumentSnapshot_51<Map<String, dynamic>>(
                     this,
                     Invocation.method(#get, [options]),
                   ),
@@ -4917,7 +4936,7 @@ class MockDocumentReference extends _i1.Mock
               #fromFirestore: fromFirestore,
               #toFirestore: toFirestore,
             }),
-            returnValue: _FakeDocumentReference_27<R>(
+            returnValue: _FakeDocumentReference_28<R>(
               this,
               Invocation.method(#withConverter, [], {
                 #fromFirestore: fromFirestore,
@@ -4957,7 +4976,7 @@ class MockQuerySnapshot extends _i1.Mock
   _i16.SnapshotMetadata get metadata =>
       (super.noSuchMethod(
             Invocation.getter(#metadata),
-            returnValue: _FakeSnapshotMetadata_45(
+            returnValue: _FakeSnapshotMetadata_46(
               this,
               Invocation.getter(#metadata),
             ),
@@ -4990,7 +5009,7 @@ class MockQueryDocumentSnapshot extends _i1.Mock
   _i16.DocumentReference<Map<String, dynamic>> get reference =>
       (super.noSuchMethod(
             Invocation.getter(#reference),
-            returnValue: _FakeDocumentReference_27<Map<String, dynamic>>(
+            returnValue: _FakeDocumentReference_28<Map<String, dynamic>>(
               this,
               Invocation.getter(#reference),
             ),
@@ -5001,7 +5020,7 @@ class MockQueryDocumentSnapshot extends _i1.Mock
   _i16.SnapshotMetadata get metadata =>
       (super.noSuchMethod(
             Invocation.getter(#metadata),
-            returnValue: _FakeSnapshotMetadata_45(
+            returnValue: _FakeSnapshotMetadata_46(
               this,
               Invocation.getter(#metadata),
             ),
@@ -5059,7 +5078,7 @@ class MockDocumentChange extends _i1.Mock
   _i16.DocumentSnapshot<Map<String, dynamic>> get doc =>
       (super.noSuchMethod(
             Invocation.getter(#doc),
-            returnValue: _FakeDocumentSnapshot_50<Map<String, dynamic>>(
+            returnValue: _FakeDocumentSnapshot_51<Map<String, dynamic>>(
               this,
               Invocation.getter(#doc),
             ),
